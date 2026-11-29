@@ -17,6 +17,9 @@
 #   Scripts/testflight.sh --build 1 --edition enterprise --channel custom
 #                                                     # the same for a Custom App (ENTERPRISE_CUSTOM_APP:
 #                                                     # the signed licence key decides, LICENSING.md)
+#   Scripts/testflight.sh --build 5 --edition enterprise --version 4.0
+#                                                     # override the version (MARKETING_VERSION) when the
+#                                                     # App Store Connect version differs from the project's
 #
 # The build number is passed to xcodebuild (CURRENT_PROJECT_VERSION), so the
 # project file is never edited; App Store Connect requires a new number for
@@ -48,6 +51,7 @@ BUILD=""
 PLATFORM=both
 UPLOAD=0
 RUN_TESTS=0
+VERSION=""
 while (( $# )); do
     case "$1" in
         --build) BUILD="$2"; shift 2 ;;
@@ -56,7 +60,8 @@ while (( $# )); do
         --tests) RUN_TESTS=1; shift ;;
         --edition) EDITION="$2"; shift 2 ;;
         --channel) CHANNEL="$2"; shift 2 ;;
-        -h|--help) sed -n '3,20p' "$0"; exit 0 ;;
+        --version) VERSION="$2"; shift 2 ;;
+        -h|--help) sed -n '3,23p' "$0"; exit 0 ;;
         *) echo "unknown option: $1"; exit 2 ;;
     esac
 done
@@ -87,6 +92,7 @@ case "$EDITION" in
     *) echo "--edition must be public or enterprise"; exit 2 ;;
 esac
 [[ "$EDITION" == enterprise || "$CHANNEL" == store ]] || { echo "--channel is for --edition enterprise"; exit 2; }
+[[ -z "$VERSION" ]] || EDITION_SETTINGS+=(MARKETING_VERSION=$VERSION)
 
 OUT="$ROOT/build-testflight/$BUILD"
 [[ "$EDITION" == enterprise ]] && OUT="$ROOT/build-testflight/$BUILD-enterprise-$CHANNEL"
@@ -155,6 +161,7 @@ verify_archive() {
     say "$platform archive: $bid $ver ($bld)"
     [[ "$bid" == "$BUNDLE_ID" ]] || fail "$platform: bundle id is $bid, expected $BUNDLE_ID"
     [[ "$bld" == "$BUILD" ]] || fail "$platform: build is $bld, expected $BUILD"
+    [[ -z "$VERSION" || "$ver" == "$VERSION" ]] || fail "$platform: version is $ver, expected $VERSION"
     local ents
     ents=$(codesign -d --entitlements - --xml "$app" 2>/dev/null | plutil -convert xml1 -o - - 2>/dev/null)
     if [[ "$platform" == macos ]]; then
