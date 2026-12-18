@@ -461,7 +461,7 @@ struct EmailDetailView: View {
     private var subjectView: some View {
         Text(highlightedBody(subjectLine))
             .font(.title2).fontWeight(.bold)
-            .transition(.opacity.combined(with: .move(edge: .top)))
+            .motionSafeTransition(.opacity.combined(with: .move(edge: .top)))
             .accessibilityAddTraits(.isHeader)
     }
 

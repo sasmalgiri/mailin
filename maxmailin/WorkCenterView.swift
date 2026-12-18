@@ -559,7 +559,7 @@ struct WorkCenterView: View {
                     }
                     .help("Quote this number anywhere — the record behind it is always one lookup away")
                     .contentShape(Rectangle())
-                    .onTapGesture { Task { await toggleDocDetail(doc.number) } }
+                    .accessibleTap { Task { await toggleDocDetail(doc.number) } }
 
                     if expandedDoc == doc.number {
                         documentDetail(doc)

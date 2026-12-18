@@ -406,7 +406,7 @@ struct ContentView: View {
             VStack(alignment: .trailing, spacing: Spacing.xSmall) {
                 if collabManager.isEnabled && collabManager.newImportCount > 0 {
                     collaborationBanner
-                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                        .motionSafeTransition(.move(edge: .trailing).combined(with: .opacity))
                         .animation(.easeInOut, value: collabManager.newImportCount)
                 }
             }
@@ -3042,7 +3042,7 @@ struct ContentView: View {
             .frame(height: max(bottomPanelHeight - 40, 100))
         }
         .background(AppColors.backgroundPrimary)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .motionSafeTransition(.move(edge: .bottom).combined(with: .opacity))
         // Switching AI Insights off while the Topics panel is open closes it
         // (and clears any cluster filter it applied), like every other
         // AI-owned surface.

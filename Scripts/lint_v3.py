@@ -32,6 +32,8 @@ LINE_RULES = {
     "fixedFontSize":        r"\.system\(size:",
     "lowContrastForeground": r"\.foreground(?:Color|Style)\([^)\n]*(?<![\w.])(?:Color)?\.(?:orange|green|yellow|teal|cyan|mint)\b",
     "fadedText":            r"\.foreground(?:Color|Style)\([^\n]*(?:secondary|primary)\.opacity\(",
+    "unsafeMotionTransition": r"\.transition\([^\n]*(?:\.move\(edge:|\.slide\b|\.push\(from:)",
+    "bareTapGesture":       r"\.onTapGesture\b",
 }
 # Pair rules: a line matching `first` with a line matching `second` within N lines after it.
 PAIR_RULES = {

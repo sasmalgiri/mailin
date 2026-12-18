@@ -561,7 +561,7 @@ struct RelationshipGraphView: View {
                 graphSize = newSize
             }
             .contentShape(Rectangle())
-            .onTapGesture { location in
+            .onTapGesture { location in   // lint:allow graph taps by position; nodes need their own accessibility elements (follow-up)
                 handleTap(at: location)
             }
             .accessibilityElement(children: .ignore)

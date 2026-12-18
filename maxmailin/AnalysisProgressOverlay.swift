@@ -51,7 +51,7 @@ struct AnalysisProgressOverlay: View {
 
                         if coordinator.isStalled {
                             stallWarning
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                                .motionSafeTransition(.opacity.combined(with: .move(edge: .bottom)))
                         } else {
                             Button { coordinator.cancel() } label: {
                                 Text("Cancel")

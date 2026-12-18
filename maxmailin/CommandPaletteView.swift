@@ -268,7 +268,7 @@ struct CommandPaletteView: View {
                             ForEach(Array(visibleCommands.enumerated()), id: \.element.id) { index, command in
                                 commandRow(command, isSelected: index == selectedIndex)
                                     .id(index)
-                                    .onTapGesture {
+                                    .accessibleTap {
                                         selectedIndex = index
                                         executeSelected()
                                     }

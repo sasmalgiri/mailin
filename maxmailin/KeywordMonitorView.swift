@@ -314,7 +314,7 @@ struct KeywordMonitorView: View {
                     ForEach(keywords) { keyword in
                         keywordRow(keyword)
                             .contentShape(Rectangle())
-                            .onTapGesture {
+                            .accessibleTap {
                                 selectedKeywordID = keyword.id
                             }
                     }

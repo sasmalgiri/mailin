@@ -76,7 +76,7 @@ struct SmartAlertsView: View {
                     ForEach(alerts) { alert in
                         alertRow(alert)
                             .contentShape(Rectangle())
-                            .onTapGesture {
+                            .accessibleTap {
                                 withAnimation(.easeInOut(duration: 0.2)) {
                                     expandedAlertID = expandedAlertID == alert.id ? nil : alert.id
                                 }

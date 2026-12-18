@@ -1529,7 +1529,7 @@ struct InfoBanner: View {
         .cornerRadius(CornerRadius.medium)
         .shadow(color: .black.opacity(0.08), radius: Shadows.medium.radius, y: Shadows.medium.y)
         .padding(.horizontal, Spacing.medium)
-        .transition(.move(edge: .top).combined(with: .opacity))
+        .motionSafeTransition(.move(edge: .top).combined(with: .opacity))
         .animation(AnimationTiming.normal, value: text)
     }
 }

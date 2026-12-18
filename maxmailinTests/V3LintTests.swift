@@ -44,6 +44,10 @@ struct V3LintTests {
         ("lowContrastForeground", #"\.foreground(?:Color|Style)\([^)\n]*(?<![\w.])(?:Color)?\.(?:orange|green|yellow|teal|cyan|mint)\b"#),
         // Grey text faded with opacity drops below 4.5:1 in every mode.
         ("fadedText", #"\.foreground(?:Color|Style)\([^\n]*(?:secondary|primary)\.opacity\("#),
+        // A sliding transition ignores Reduce Motion (use .motionSafeTransition).
+        ("unsafeMotionTransition", #"\.transition\([^\n]*(?:\.move\(edge:|\.slide\b|\.push\(from:)"#),
+        // A bare tap gesture is invisible to VoiceOver and Voice Control (use .accessibleTap or a Button).
+        ("bareTapGesture", #"\.onTapGesture\b"#),
     ]
     /// rule → (first, second within `span` lines after it).
     private static let pairRules: [(String, String, String, Int)] = [
@@ -303,6 +307,8 @@ struct V3LintTests {
             ("fixedFontSize", "Text(\"Quick Tag:\").font(.system(size: 8))"),
             ("lowContrastForeground", "Text(\"Warning\").foregroundColor(isLate ? .orange : .secondary)"),
             ("fadedText", "Text(\"9 pt\").foregroundColor(.secondary.opacity(0.5))"),
+            ("unsafeMotionTransition", ".transition(.move(edge: .top).combined(with: .opacity))"),
+            ("bareTapGesture", "row.onTapGesture { open(row) }"),
         ]
         for (rule, line) in samples {
             #expect(try Self.lint(line)[rule] == 1, "\(rule) fires")
@@ -372,5 +378,18 @@ struct ReadableColourTests {
         #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0xB84000)) == true)    // readable orange
         #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0xFF3B30)) == false)   // red: black 5.9 > white 3.6
         #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0x1C1C1E)) == true)
+    }
+}
+
+/// Reduce Motion: moving transitions become a fade.
+@Suite("Motion-safe transitions")
+struct MotionSafeTransitionTests {
+    @Test("Under Reduce Motion the transition is a fade; otherwise it is kept")
+    func reduceMotionFades() {
+        let slide = AnyTransition.move(edge: .top)
+        // The descriptions tell a fade from a slide, so the checks below mean something.
+        #expect(String(describing: AnyTransition.opacity) != String(describing: slide))
+        #expect(String(describing: MotionSafeTransition.transition(slide, reduceMotion: true)) == String(describing: AnyTransition.opacity))
+        #expect(String(describing: MotionSafeTransition.transition(slide, reduceMotion: false)) == String(describing: slide))
     }
 }

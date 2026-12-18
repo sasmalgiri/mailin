@@ -258,7 +258,7 @@ struct ParsedEmailListView: View {
             iOSSearchBar
             if showIOSFilters {
                 quickFilterBar
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .motionSafeTransition(.move(edge: .top).combined(with: .opacity))
             }
             contentView
         }

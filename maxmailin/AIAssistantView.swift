@@ -1108,7 +1108,7 @@ struct AIAssistantView: View {
                     .padding(.horizontal, Spacing.small)
                     .padding(.vertical, Spacing.xxSmall)
                     .background(Capsule().fill(Color.black.opacity(0.75)))
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .motionSafeTransition(.move(edge: .bottom).combined(with: .opacity))
                     .padding(.bottom, 4)
             }
         }

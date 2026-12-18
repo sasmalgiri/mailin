@@ -362,7 +362,7 @@ struct AuditTrailView: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture {
+        .accessibleTap {
             withAnimation(AnimationTiming.normal) {
                 expandedEntryID = expandedEntryID == entry.id ? nil : entry.id
             }

@@ -160,6 +160,47 @@ extension View {
     }
 }
 
+// MARK: - Reduce Motion
+
+/// A transition that slides (`.move(edge:)` etc.) normally and only fades when
+/// the person has turned on Reduce Motion. A transition cannot read the
+/// environment itself, so use `.motionSafeTransition(_:)` instead of
+/// `.transition(_:)` for any moving transition (the "unsafeMotionTransition" lint).
+struct MotionSafeTransition: ViewModifier {
+    let transition: AnyTransition
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content.transition(Self.transition(transition, reduceMotion: reduceMotion))
+    }
+
+    static func transition(_ transition: AnyTransition, reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : transition
+    }
+}
+
+extension View {
+    /// `.transition(_:)` that becomes a fade under Reduce Motion.
+    func motionSafeTransition(_ transition: AnyTransition) -> some View {
+        modifier(MotionSafeTransition(transition: transition))
+    }
+}
+
+// MARK: - Tappable rows
+
+extension View {
+    /// A tap action that VoiceOver and Voice Control also see as a button: the
+    /// row reads as one element with the button trait, and activating it runs
+    /// the same action. A bare `.onTapGesture` is invisible to them (the
+    /// "bareTapGesture" lint).
+    func accessibleTap(perform action: @escaping () -> Void) -> some View {
+        onTapGesture(perform: action)   // lint:allow the accessible wrapper itself
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(.default, action)
+    }
+}
+
 // MARK: - Readable tints (Sufficient Contrast)
 
 /// Orange, green, yellow, teal, cyan and mint for text and icons. The system
