@@ -231,6 +231,7 @@ struct CommandPaletteView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundColor(AppColors.secondary)
                     }
+                    .accessibilityLabel("Clear search")
                     .buttonStyle(.plain)
                 }
                 Button {

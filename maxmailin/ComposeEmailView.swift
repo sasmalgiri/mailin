@@ -392,6 +392,7 @@ struct ComposeEmailView: View {
             } label: {
                 Image(systemName: "gearshape")
             }
+            .accessibilityLabel("SMTP Settings")
             .buttonStyle(.plain)
             .help("SMTP Settings")
             #endif
@@ -405,6 +406,7 @@ struct ComposeEmailView: View {
                         .font(.system(size: 20))
                         .foregroundColor(vm.smtpServer.isEmpty ? AppColors.error : AppColors.secondary)
                 }
+                .accessibilityLabel("SMTP Settings")
                 .buttonStyle(.plain)
 
                 Button {
@@ -419,6 +421,7 @@ struct ComposeEmailView: View {
                             .foregroundColor(vm.toField.trimmingCharacters(in: .whitespaces).isEmpty ? AppColors.secondary.opacity(0.4) : AppColors.primary)
                     }
                 }
+                .accessibilityLabel("Send")
                 .buttonStyle(.plain)
                 .disabled(vm.isSending || vm.toField.trimmingCharacters(in: .whitespaces).isEmpty)
             }
@@ -624,6 +627,7 @@ struct ComposeEmailView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundColor(AppColors.secondary)
                     }
+                    .accessibilityLabel("Remove attachment")
                     .buttonStyle(.plain)
                 }
                 .padding(Spacing.xSmall)
@@ -662,6 +666,7 @@ struct ComposeEmailView: View {
                     Image(systemName: "chevron.down.circle.fill")
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Hide SMTP settings")
                 .buttonStyle(.plain)
             }
 

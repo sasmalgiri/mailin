@@ -823,6 +823,7 @@ struct JournalistInvestigationView: View {
                             .font(.system(size: 9))
                             .foregroundColor(bookmarkedEmailIDs.contains(email.id) ? .purple : .secondary)
                     }
+                    .accessibilityLabel(bookmarkedEmailIDs.contains(email.id) ? Text("Remove bookmark") : Text("Bookmark"))
                     .buttonStyle(.plain)
                 }
                 HStack(spacing: 4) {
@@ -1011,6 +1012,7 @@ struct JournalistInvestigationView: View {
                         } label: {
                             Image(systemName: "plus.circle").font(.system(size: 11)).foregroundColor(.purple)
                         }
+                        .accessibilityLabel("Add as lead")
                         .buttonStyle(.plain)
                     }
                     .padding(6)
@@ -1075,6 +1077,7 @@ struct JournalistInvestigationView: View {
                     } label: {
                         Image(systemName: "plus.circle.fill").font(.system(size: 16)).foregroundColor(.purple)
                     }
+                    .accessibilityLabel("Add lead")
                     .buttonStyle(.plain)
                     .disabled(newLeadTitle.isEmpty)
                 }
@@ -1213,6 +1216,7 @@ struct JournalistInvestigationView: View {
                 } label: {
                     Image(systemName: "trash").font(.system(size: 9)).foregroundColor(.red)
                 }
+                .accessibilityLabel("Delete lead")
                 .buttonStyle(.plain)
             }
 
@@ -1304,6 +1308,7 @@ struct JournalistInvestigationView: View {
                         } label: {
                             Image(systemName: "plus.circle").font(.system(size: 12)).foregroundColor(.purple)
                         }
+                        .accessibilityLabel("Add quote")
                         .buttonStyle(.plain)
                     }
                     .padding(6)
@@ -1336,6 +1341,7 @@ struct JournalistInvestigationView: View {
                 } label: {
                     Image(systemName: "xmark").font(.system(size: 8)).foregroundColor(.red)
                 }
+                .accessibilityLabel("Remove quote")
                 .buttonStyle(.plain)
             }
         }
@@ -1399,6 +1405,7 @@ struct JournalistInvestigationView: View {
                 } label: {
                     Image(systemName: "plus.circle").font(.system(size: 10)).foregroundColor(.purple)
                 }
+                .accessibilityLabel("Add quote")
                 .buttonStyle(.plain)
             }
         }

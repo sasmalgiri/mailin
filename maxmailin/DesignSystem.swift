@@ -1053,6 +1053,7 @@ struct GlassInfoBanner: View {
                         .font(Typography.caption2)
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Dismiss")
                 .buttonStyle(.plain)
             }
         }
@@ -1117,6 +1118,7 @@ struct HelpDot: View {
                 .font(.caption)
                 .foregroundColor(AppColors.secondary)
         }
+        .accessibilityLabel("Help")
         .buttonStyle(.plain)
         #if os(macOS)
         .help(text)
@@ -1210,6 +1212,8 @@ struct AnimatedStatCard: View {
 
 struct FloatingActionButton: View {
     let icon: String
+    /// What VoiceOver and Voice Control call the button (it shows only an icon).
+    let label: LocalizedStringKey
     let action: () -> Void
 
     var body: some View {
@@ -1220,6 +1224,7 @@ struct FloatingActionButton: View {
                 .foregroundColor(.white)
                 .frame(width: 56, height: 56)
         }
+        .accessibilityLabel(label)
         .buttonStyle(AdaptiveProminentButtonStyle())
         .shadow(color: AppColors.primary.opacity(0.3), radius: 8, y: 4)
     }

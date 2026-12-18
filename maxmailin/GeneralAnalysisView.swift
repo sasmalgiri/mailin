@@ -780,6 +780,7 @@ struct GeneralAnalysisView: View {
                     Button { searchText = ""; showSearchResults = false } label: {
                         Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
                     }
+                    .accessibilityLabel("Clear search")
                     .buttonStyle(.plain)
                 }
             }
@@ -1089,6 +1090,7 @@ struct GeneralAnalysisView: View {
                 Button { showTips = false } label: {
                     Image(systemName: "xmark").font(.system(size: 9)).foregroundColor(.secondary)
                 }
+                .accessibilityLabel("Hide tips")
                 .buttonStyle(.plain)
             }
 

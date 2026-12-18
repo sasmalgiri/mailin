@@ -91,6 +91,7 @@ struct SubjectsListView: View {
                             .font(.system(size: 10))
                             .foregroundColor(AppColors.secondary)
                     }
+                    .accessibilityLabel("Clear search")
                     .buttonStyle(.plain)
                 }
                 Text(Self.countLabel(filteredSubjects.count))

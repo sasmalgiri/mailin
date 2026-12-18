@@ -75,6 +75,8 @@ def lint_file(path):
         if n: counts[rule] = n
     n = task_on_empty_group(lines)
     if n: counts["taskOnEmptyGroup"] = n
+    n = len(unlabeled_icon_buttons(open(path, encoding="utf-8").read()))
+    if n: counts["unlabeledIconButton"] = n
     return counts
 
 
@@ -96,6 +98,99 @@ def task_on_empty_group(lines):
         if lines[close + 1].strip().startswith((".task", ".onAppear")):
             n += 1
     return n
+
+
+# Icon-only buttons need a name (VoiceOver, Voice Control); .help does not count.
+def blank_comments(s):
+    out=[];i=0;n=len(s)
+    while i<n:
+        if s.startswith("//",i):
+            j=s.find("\n",i); j=n if j<0 else j; out.append(" "*(j-i)); i=j
+        elif s.startswith("/*",i):
+            j=s.find("*/",i); j=n if j<0 else j+2; out.append(re.sub(r"[^\n]"," ",s[i:j])); i=j
+        elif s[i]=='"':
+            # string literal (simple, handles \" and multiline """)
+            if s.startswith('"""',i):
+                j=s.find('"""',i+3); j=n if j<0 else j+3
+            else:
+                j=i+1
+                while j<n and s[j]!='"' and s[j]!="\n":
+                    j+= 2 if s[j]=="\\" else 1
+                j+=1
+            out.append(s[i:j]); i=j
+        else:
+            out.append(s[i]); i+=1
+    return "".join(out)
+def match(s,i,o,c):
+    d=0
+    while i<len(s):
+        ch=s[i]
+        if ch=='"':
+            j=i+1
+            while j<len(s) and s[j]!='"' and s[j]!="\n": j+=2 if s[j]=="\\" else 1
+            i=j+1; continue
+        if ch==o: d+=1
+        elif ch==c:
+            d-=1
+            if d==0: return i
+        i+=1
+    return -1
+def unlabeled_icon_buttons(text):
+    """Lines of icon-only Buttons with no accessibility label (V3LintTests.unlabeledIconButtonLines)."""
+    s=blank_comments(text); res=[]
+    for m in re.finditer(r"\bButton\s*(\(|\{)",s):
+        p=m.end()-1
+        label=None; end=None
+        if s[p]=="(":
+            q=match(s,p,"(",")")
+            if q<0: continue
+            args=s[p:q+1]
+            if re.match(r"\(\s*\"",args) or re.match(r"\(\s*(LocalizedStringKey|String\(localized)",args) or "systemImage:" in args or re.match(r"\(\s*[a-zA-Z_.]+\s*,\s*(systemImage|image|role)",args):
+                continue
+            lm=re.search(r"\blabel:\s*\{",args)
+            if lm:
+                a=p+lm.end()-1; b=match(s,a,"{","}"); label=s[a:b+1]; end=q
+            else:
+                r=re.match(r"\s*\{",s[q+1:])
+                if not r: continue
+                a=q+1+r.end()-1; b=match(s,a,"{","}")
+                if b<0: continue
+                # Button(action:) { label }  or Button(role:..) {action} label: {}
+                after=re.match(r"\s*label:\s*\{",s[b+1:])
+                if after and "action:" not in args:
+                    a2=b+1+after.end()-1; b2=match(s,a2,"{","}"); label=s[a2:b2+1]; end=b2
+                else:
+                    label=s[a:b+1]; end=b
+        else:
+            b=match(s,p,"{","}")
+            if b<0: continue
+            after=re.match(r"\s*label:\s*\{",s[b+1:])
+            if not after: continue
+            a2=b+1+after.end()-1; b2=match(s,a2,"{","}"); label=s[a2:b2+1]; end=b2
+        if label is None or end is None or end<0: continue
+        if "Image(systemName:" not in label and "Image(" not in label: continue
+        if re.search(r"\b(Text|Label|accessibilityLabel)\s*\(",label) or "accessibilityLabel" in label: continue
+        # modifier chain after the button
+        k=end+1; chain=""
+        while True:
+            r=re.match(r"(\s*\n?\s*)(\.[A-Za-z_]+)",s[k:])
+            if not r: break
+            st=k+r.start(2); 
+            pm=re.match(r"\.[A-Za-z_]+\s*(\(|\{)",s[st:])
+            if pm:
+                o=s[st+pm.end()-1]; e=match(s,st+pm.end()-1,o,")" if o=="(" else "}")
+                if e<0: break
+                # trailing closure after (...)
+                k=e+1
+                tc=re.match(r"\s*\{",s[k:])
+                if o=="(" and tc and not re.match(r"\s*\{\s*$",s[k:k+3]) and False: pass
+            else:
+                e=st+len(re.match(r"\.[A-Za-z_]+",s[st:]).group(0))-1; k=e+1
+            chain+=s[st:k]
+        if re.search(r"\.accessibility(Label|Element\(children:\s*\.combine)|\.accessibilityRepresentation",chain): continue
+        line=s.count("\n",0,m.start())+1
+        res.append(line)
+    return res
 
 
 def swift_files():

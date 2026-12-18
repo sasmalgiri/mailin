@@ -337,6 +337,7 @@ struct ParsedEmailListView: View {
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
+                    .accessibilityLabel("Clear search")
                 }
             }
             .padding(.horizontal, 10)
@@ -792,6 +793,7 @@ struct ParsedEmailListView: View {
                         Image(systemName: "bookmark.fill")
                             .foregroundColor(AppColors.primary)
                     }
+                    .accessibilityLabel("Save search")
                     .buttonStyle(.plain)
                     #if os(macOS)
                     .help("Save this query for one-click reuse — saved searches also feed the weekly digest")
@@ -1000,6 +1002,7 @@ struct ParsedEmailListView: View {
                         .scaledFont(size: 11)
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Tags guide")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("What do the AI / labels mean? Opens the plain-language guide to email labels")
@@ -1013,6 +1016,7 @@ struct ParsedEmailListView: View {
                         .scaledFont(size: 10)
                         .foregroundColor(showBasicTagPills ? AppColors.primary : AppColors.secondary)
                 }
+                .accessibilityLabel("Advanced options")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Advanced options — choose which label pills the list shows")
@@ -1112,6 +1116,7 @@ struct ParsedEmailListView: View {
                             .font(.caption)
                             .foregroundColor(AppColors.secondary)
                     }
+                    .accessibilityLabel("Clear filters")
                     .buttonStyle(.plain)
                     #if os(macOS)
                     .help("Turn off every active filter chip and show the full list again")
@@ -1820,6 +1825,7 @@ struct ParsedEmailListView: View {
                             .scaledFont(size: 10)
                             .foregroundColor(tag.color)
                     }
+                    .accessibilityLabel("Tag all as \(tag.rawValue)")
                     .buttonStyle(.plain)
                     .help("Tag all as \(tag.rawValue)")
                 }
@@ -1896,6 +1902,7 @@ struct ParsedEmailListView: View {
                     .scaledFont(size: 10)
                     .foregroundColor(.secondary)
             }
+            .accessibilityLabel("Reviewer progress")
             .buttonStyle(.plain)
             .help("How many emails each reviewer has tagged, by category — useful for tracking review progress")
             .popover(isPresented: $showReviewerStats) {
@@ -3849,6 +3856,7 @@ struct AttachmentsPopoverButton: View {
             Image(systemName: "paperclip")
                 .foregroundColor(AppColors.secondary)
         }
+        .accessibilityLabel("Attachments")
         .buttonStyle(.plain)
         .popover(isPresented: $showPopover) {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
@@ -3891,6 +3899,7 @@ struct AttachmentsPopoverButton: View {
                                     .font(Typography.caption1)
                                     .foregroundColor(AppColors.primary)
                             }
+                            .accessibilityLabel("Save attachment")
                             .buttonStyle(.plain)
                             #if os(macOS)
                             .help(Text(verbatim: "Save \(att.filename)"))
@@ -4023,6 +4032,7 @@ struct RawSourceView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Copy")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Copy raw source to clipboard")
@@ -4034,6 +4044,7 @@ struct RawSourceView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Close")
@@ -4183,6 +4194,7 @@ struct ReplyStatsView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Close this stats view")

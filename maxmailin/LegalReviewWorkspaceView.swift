@@ -500,6 +500,7 @@ struct LegalReviewWorkspaceView: View {
                         .font(.system(size: 10))
                         .foregroundColor(showCodingPanel ? .blue : .secondary)
                 }
+                .accessibilityLabel(showCodingPanel ? Text("Hide coding panel") : Text("Show coding panel"))
                 .buttonStyle(.plain)
 
                 TutorialHelpButton(showTutorial: $showTutorial)
@@ -666,6 +667,7 @@ struct LegalReviewWorkspaceView: View {
                     } label: {
                         Image(systemName: "xmark").font(.system(size: 8, weight: .bold))
                     }
+                    .accessibilityLabel("Dismiss")
                     .buttonStyle(.plain)
                     .foregroundColor(.secondary)
                 }
@@ -909,6 +911,7 @@ struct LegalReviewWorkspaceView: View {
                 Button { expandedEmailID = nil } label: {
                     Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             Divider()
@@ -1082,6 +1085,7 @@ struct LegalReviewWorkspaceView: View {
                                     .font(.system(size: 9))
                                     .foregroundColor(.white.opacity(0.8))
                             }
+                            .accessibilityLabel("Remove \"\(tag)\" tag from this email")
                             .buttonStyle(.plain)
                             .help("Remove \"\(tag)\" tag from this email")
                         }
@@ -1157,6 +1161,7 @@ struct LegalReviewWorkspaceView: View {
                 } label: {
                     Image(systemName: "plus.circle.fill").font(.system(size: 12)).foregroundColor(.indigo)
                 }
+                .accessibilityLabel("Add issue tag")
                 .buttonStyle(.plain)
                 .disabled(newIssueTag.isEmpty)
             }

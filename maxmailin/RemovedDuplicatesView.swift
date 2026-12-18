@@ -71,6 +71,7 @@ struct RemovedDuplicatesView: View {
                     .foregroundColor(AppColors.secondary)
                     .imageScale(.large)
             }
+            .accessibilityLabel("Close")
             .buttonStyle(.plain)
         }
         .padding(Spacing.medium)
@@ -98,6 +99,7 @@ struct RemovedDuplicatesView: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Clear search")
                 .buttonStyle(.plain)
             }
             Text("\(filteredFindings.count) of \(findings.count)")

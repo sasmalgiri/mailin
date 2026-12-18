@@ -399,6 +399,7 @@ struct EmailDetailView: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 .padding(.leading, 6)
                 #endif
@@ -444,6 +445,7 @@ struct EmailDetailView: View {
                 .background(color.opacity(0.06))
                 .cornerRadius(5)
         }
+        .accessibilityLabel(tooltip)
         .buttonStyle(.plain)
         .help(tooltip)
     }
@@ -1325,6 +1327,7 @@ struct EmailDetailView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             .padding(Spacing.medium)

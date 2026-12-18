@@ -287,6 +287,7 @@ struct ActionRegisterEditorView: View {
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { addAction() }
                 Button { addAction() } label: { Image(systemName: "plus.circle.fill") }
+                    .accessibilityLabel("Add action")
                     .buttonStyle(.plain)
                     .disabled(newActionText.trimmingCharacters(in: .whitespaces).isEmpty)
             }

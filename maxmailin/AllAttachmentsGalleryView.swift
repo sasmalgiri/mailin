@@ -143,6 +143,7 @@ struct AllAttachmentsGalleryView: View {
             }
             .frame(maxWidth: 160)
             Button { dismiss() } label: { Image(systemName: "xmark.circle.fill") }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
         }
         .padding()

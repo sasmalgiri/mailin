@@ -992,14 +992,17 @@ private struct MailRowView: View {
     private var hoverActions: some View {
         HStack(spacing: 6) {
             Button(action: onReply) { Image(systemName: "arrowshape.turn.up.left") }
+                .accessibilityLabel(String(localized: "Reply"))
                 .disabled(!canReply)
                 .help(String(localized: "Reply"))
             if canChange {
                 Button { onServer(row.isFlagged == true ? .unflag : .flag) } label: {
                     Image(systemName: row.isFlagged == true ? "flag.slash" : "flag")
                 }
+                .accessibilityLabel(row.isFlagged == true ? Text("Remove flag on the server") : Text("Flag on the server"))
                 .help(row.isFlagged == true ? String(localized: "Remove flag on the server") : String(localized: "Flag on the server"))
                 Button(action: onTrash) { Image(systemName: "trash") }
+                    .accessibilityLabel(String(localized: "Move to the server's Trash…"))
                     .help(String(localized: "Move to the server's Trash…"))
             }
             Menu { tagMenu() } label: { Image(systemName: "tag") }

@@ -292,6 +292,7 @@ struct WorkflowRunnerView: View {
                 Button { PlatformClipboard.copyString(done) } label: {
                     Image(systemName: "doc.on.doc")
                 }
+                .accessibilityLabel("Copy the document number")
                 .buttonStyle(.plain).help("Copy the document number")
             }
             .padding(Spacing.xSmall)
@@ -674,6 +675,7 @@ struct WorkflowRunnerView: View {
                     .font(Typography.callout).fontWeight(.semibold)
                 Spacer()
                 Button { markIntroSeen() } label: { Image(systemName: "xmark").imageScale(.small) }
+                    .accessibilityLabel("Hide")
                     .buttonStyle(.plain).help("Hide — reopen any time with the ? button")
             }
             Text(WorkflowCatalog.purpose(for: definition.defID))
@@ -1050,6 +1052,7 @@ struct WorkflowRunnerView: View {
                         Button { removeRef(seq, r) } label: {
                             Image(systemName: "xmark.circle.fill").foregroundColor(AppColors.secondary)
                         }
+                        .accessibilityLabel("Remove this attachment from the step")
                         .buttonStyle(.plain).help("Remove this attachment from the step")
                     }
                     .padding(.vertical, 1)

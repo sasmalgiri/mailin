@@ -27,6 +27,7 @@ struct GmailConnectView: View {
                         .scaledFont(size: 22)
                         .foregroundColor(AppColors.secondary.opacity(0.6))
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }
@@ -233,6 +234,7 @@ struct OutlookConnectView: View {
                         .scaledFont(size: 22)
                         .foregroundColor(AppColors.secondary.opacity(0.6))
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }
@@ -472,6 +474,7 @@ struct CloudConnectView: View {
                         .scaledFont(size: 22)
                         .foregroundColor(AppColors.secondary.opacity(0.6))
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }

@@ -124,6 +124,143 @@ struct V3LintTests {
         return n
     }
 
+    // MARK: Icon-only buttons need a name (VoiceOver, Voice Control)
+
+    /// Lines of `Button`s whose label is only an image — no `Text`/`Label`, no
+    /// `systemImage:` title, and no `.accessibilityLabel` on the button. VoiceOver
+    /// reads such a button as its symbol name or just "button", and Voice Control
+    /// cannot call it by name; `.help` does not count (a Mac-only tooltip).
+    /// Same logic as `unlabeled_icon_buttons` in Scripts/lint_v3.py.
+    static func unlabeledIconButtonLines(_ text: String) -> [Int] {
+        let u = Array(blankingComments(text).utf16)
+        let s = String(decoding: u, as: UTF16.self) as NSString
+        func at(_ pattern: String, _ loc: Int) -> NSRange? {
+            guard loc <= s.length,
+                  let rx = try? NSRegularExpression(pattern: pattern),
+                  let m = rx.firstMatch(in: s as String, options: .anchored, range: NSRange(location: loc, length: s.length - loc))
+            else { return nil }
+            return m.range
+        }
+        func close(_ i: Int, _ open: UInt16, _ shut: UInt16) -> Int? {
+            var depth = 0, i = i
+            while i < u.count {
+                let c = u[i]
+                if c == 34 {                                  // skip a "string"
+                    var j = i + 1
+                    while j < u.count, u[j] != 34, u[j] != 10 { j += u[j] == 92 ? 2 : 1 }
+                    i = j + 1; continue
+                }
+                if c == open { depth += 1 } else if c == shut { depth -= 1; if depth == 0 { return i } }
+                i += 1
+            }
+            return nil
+        }
+        func sub(_ a: Int, _ b: Int) -> String { s.substring(with: NSRange(location: a, length: b - a + 1)) }
+        let brace = UInt16(UInt8(ascii: "{")), braceEnd = UInt16(UInt8(ascii: "}"))
+        let paren = UInt16(UInt8(ascii: "(")), parenEnd = UInt16(UInt8(ascii: ")"))
+        guard let buttonRx = try? NSRegularExpression(pattern: #"\bButton\s*(\(|\{)"#) else { return [] }
+        var lines: [Int] = []
+        for m in buttonRx.matches(in: s as String, range: NSRange(location: 0, length: s.length)) {
+            let p = m.range.location + m.range.length - 1
+            var label: String?, end: Int?
+            if u[p] == paren {
+                guard let q = close(p, paren, parenEnd) else { continue }
+                let args = sub(p, q)
+                if args.range(of: #"^\(\s*("|LocalizedStringKey|String\(localized)"#, options: .regularExpression) != nil
+                    || args.contains("systemImage:")
+                    || args.range(of: #"^\(\s*[a-zA-Z_.]+\s*,\s*(systemImage|image|role)"#, options: .regularExpression) != nil { continue }
+                if let lm = args.range(of: #"\blabel:\s*\{"#, options: .regularExpression) {
+                    let a = p + args.utf16.distance(from: args.startIndex, to: lm.upperBound) - 1
+                    guard let b = close(a, brace, braceEnd) else { continue }
+                    label = sub(a, b); end = q
+                } else {
+                    guard let r = at(#"\s*\{"#, q + 1) else { continue }
+                    let a = r.location + r.length - 1
+                    guard let b = close(a, brace, braceEnd) else { continue }
+                    if let r2 = at(#"\s*label:\s*\{"#, b + 1), !args.contains("action:") {
+                        let a2 = r2.location + r2.length - 1
+                        guard let b2 = close(a2, brace, braceEnd) else { continue }
+                        label = sub(a2, b2); end = b2
+                    } else { label = sub(a, b); end = b }
+                }
+            } else {
+                guard let b = close(p, brace, braceEnd), let r2 = at(#"\s*label:\s*\{"#, b + 1) else { continue }
+                let a2 = r2.location + r2.length - 1
+                guard let b2 = close(a2, brace, braceEnd) else { continue }
+                label = sub(a2, b2); end = b2
+            }
+            guard let label, let end, label.contains("Image(") else { continue }
+            if label.range(of: #"\b(Text|Label)\s*\("#, options: .regularExpression) != nil || label.contains("accessibilityLabel") { continue }
+            // The button's modifier chain.
+            var k = end + 1, chain = ""
+            while let r = at(#"\s*\.[A-Za-z_]+"#, k) {
+                var e = r.location + r.length
+                if let o = at(#"\s*[({]"#, e) {
+                    let oi = o.location + o.length - 1
+                    guard let c = close(oi, u[oi], u[oi] == paren ? parenEnd : braceEnd) else { break }
+                    e = c + 1
+                }
+                chain += sub(k, e - 1); k = e
+            }
+            if chain.range(of: #"\.accessibility(Label|Element\(children:\s*\.combine)|\.accessibilityRepresentation"#, options: .regularExpression) != nil { continue }
+            lines.append(s.substring(to: m.range.location).components(separatedBy: "\n").count)
+        }
+        return lines
+    }
+
+    /// Comments blanked to spaces (newlines kept); string literals left alone.
+    static func blankingComments(_ text: String) -> String {
+        var out = "", chars = Array(text), i = 0
+        while i < chars.count {
+            if chars[i] == "/", i + 1 < chars.count, chars[i + 1] == "/" {
+                while i < chars.count, chars[i] != "\n" { out.append(" "); i += 1 }
+            } else if chars[i] == "/", i + 1 < chars.count, chars[i + 1] == "*" {
+                while i < chars.count, !(chars[i] == "*" && i + 1 < chars.count && chars[i + 1] == "/") {
+                    out.append(chars[i] == "\n" ? "\n" : " "); i += 1
+                }
+                if i < chars.count { out.append("  "); i += 2 }
+            } else if chars[i] == "\"" {
+                out.append(chars[i]); i += 1
+                while i < chars.count, chars[i] != "\"", chars[i] != "\n" {
+                    if chars[i] == "\\", i + 1 < chars.count { out.append(chars[i]); i += 1 }
+                    out.append(chars[i]); i += 1
+                }
+                if i < chars.count { out.append(chars[i]); i += 1 }
+            } else { out.append(chars[i]); i += 1 }
+        }
+        return out
+    }
+
+    @Test("Every icon-only button has an accessibility label")
+    func iconButtonsAreNamed() throws {
+        let base = Self.repoRoot.appendingPathComponent("maxmailin", isDirectory: true)
+        let names = try FileManager.default.contentsOfDirectory(atPath: base.path).filter { $0.hasSuffix(".swift") }.sorted()
+        var problems: [String] = []
+        for name in names {
+            let text = try String(contentsOf: base.appendingPathComponent(name), encoding: .utf8)
+            problems += Self.unlabeledIconButtonLines(text).map { "maxmailin/\(name):\($0)" }
+        }
+        #expect(names.count > 300, "the source tree was found (\(names.count) files)")
+        #expect(problems.isEmpty, "icon-only buttons with no accessibility label:\n\(problems.joined(separator: "\n"))")
+    }
+
+    @Test("The icon-button rule fires on unnamed buttons only")
+    func iconButtonRuleFires() {
+        let unnamed = [
+            "Button { close() } label: { Image(systemName: \"xmark\") }",
+            "Button(action: close) {\n    Image(systemName: \"xmark\")\n}\n.buttonStyle(.plain)\n.help(\"Close\")",
+        ]
+        for code in unnamed { #expect(Self.unlabeledIconButtonLines(code) == [1], "\(code)") }
+        let named = [
+            "Button { close() } label: { Image(systemName: \"xmark\") }\n.accessibilityLabel(\"Close\")",
+            "Button(action: close) {\n    Image(systemName: \"xmark\")\n}\n.buttonStyle(.plain)\n.accessibilityLabel(\"Close\")",
+            "Button(\"Close\", systemImage: \"xmark\") { close() }",
+            "Button { close() } label: { Label(\"Close\", systemImage: \"xmark\") }",
+            "// Button { close() } label: { Image(systemName: \"xmark\") }",
+        ]
+        for code in named { #expect(Self.unlabeledIconButtonLines(code).isEmpty, "\(code)") }
+    }
+
     @Test("New 3.0 code has no audit-lesson violations; old files do not get worse")
     func noNewViolations() throws {
         let baselineURL = Self.repoRoot.appendingPathComponent("Scripts/lint_v3_baseline.json")

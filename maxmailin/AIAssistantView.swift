@@ -438,6 +438,7 @@ struct AIAssistantView: View {
                             Image(systemName: "stop.circle.fill")
                                 .foregroundColor(AppColors.error)
                         }
+                        .accessibilityLabel("Stop")
                         .buttonStyle(.borderless)
                     }
                     Button(action: exportConversation) {
@@ -476,6 +477,7 @@ struct AIAssistantView: View {
                     } label: {
                         Image(systemName: "chart.bar.xaxis")
                     }
+                    .accessibilityLabel("AI query metrics")
                     .buttonStyle(.borderless)
                     .help("AI query metrics — timing, citations and outcomes per engine")
                     TutorialHelpButton(showTutorial: $showTutorial)
@@ -635,6 +637,7 @@ struct AIAssistantView: View {
                 Button(action: exportConversation) {
                     Image(systemName: "square.and.arrow.up")
                 }
+                .accessibilityLabel("Export conversation")
                 .buttonStyle(.borderless)
                 .disabled(conversationHistory.isEmpty)
                 .help("Export conversation")
@@ -1012,6 +1015,7 @@ struct AIAssistantView: View {
                                     .background(Color.green.opacity(0.08))
                                     .cornerRadius(4)
                             }
+                            .accessibilityLabel("Good answer")
                             .buttonStyle(.plain)
                             .help("Good answer")
 
@@ -1035,6 +1039,7 @@ struct AIAssistantView: View {
                                     .background(Color.orange.opacity(0.08))
                                     .cornerRadius(4)
                             }
+                            .accessibilityLabel("Needs improvement")
                             .buttonStyle(.plain)
                             .help("Needs improvement")
 

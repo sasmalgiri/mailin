@@ -197,6 +197,7 @@ struct IOCExtractorView: View {
                 }
                 TutorialHelpButton(showTutorial: $showTutorial)
                 Button { dismiss() } label: { Image(systemName: "xmark.circle.fill") }
+                    .accessibilityLabel("Close")
                     .buttonStyle(.plain)
             }
             .padding()
@@ -257,6 +258,7 @@ struct IOCExtractorView: View {
                         Button { copyToClipboard(entry.value) } label: {
                             Image(systemName: "doc.on.doc")
                         }
+                        .accessibilityLabel("Copy to clipboard")
                         .buttonStyle(.plain)
                         .help("Copy to clipboard")
                     }

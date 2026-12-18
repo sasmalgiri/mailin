@@ -128,6 +128,7 @@ struct GuidedSearchView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.caption)
                         }
+                        .accessibilityLabel("Clear the After date")
                         .buttonStyle(.plain)
                         .help("Clear the After date")
                     }
@@ -148,6 +149,7 @@ struct GuidedSearchView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.caption)
                         }
+                        .accessibilityLabel("Clear the Before date")
                         .buttonStyle(.plain)
                         .help("Clear the Before date")
                     }

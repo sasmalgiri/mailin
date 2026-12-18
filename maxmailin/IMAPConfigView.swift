@@ -32,6 +32,7 @@ struct IMAPConfigView: View {
                         .font(.system(size: 22))
                         .foregroundColor(AppColors.secondary.opacity(0.6))
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }

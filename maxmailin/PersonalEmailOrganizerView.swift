@@ -476,6 +476,7 @@ struct PersonalEmailOrganizerView: View {
                     .background(Color.secondary.opacity(0.08))
                     .cornerRadius(4)
             }
+            .accessibilityLabel("Dismiss this priority item")
             .buttonStyle(.plain)
             .help("Dismiss this priority item")
         }

@@ -28,6 +28,7 @@ struct GDPRReportConfigView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             .padding(Spacing.medium)

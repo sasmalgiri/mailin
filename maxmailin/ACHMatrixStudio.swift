@@ -397,6 +397,7 @@ struct ACHMatrixEditorView: View {
                         } label: {
                             Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(.tertiary)
                         }
+                        .accessibilityLabel("Remove hypothesis")
                         .buttonStyle(.plain)
                     }
                     .padding(.horizontal, Spacing.xSmall).padding(.vertical, 4)

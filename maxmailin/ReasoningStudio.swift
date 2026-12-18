@@ -356,6 +356,7 @@ struct ReasoningCaseEditorView: View {
                 .onSubmit { onSave(model) }
 
                 Button { pickerForKey = key } label: { Image(systemName: "envelope.badge.plus") }
+                    .accessibilityLabel("Cite emails for \(key)")
                     .buttonStyle(.plain)
                     .help("Cite emails for \(key)")
 
@@ -401,6 +402,7 @@ struct ReasoningCaseEditorView: View {
                             .font(Typography.caption1)
                             .onSubmit { onSave(model) }
                         Button { pickerForWhy = why.id } label: { Image(systemName: "envelope.badge.plus") }
+                            .accessibilityLabel("Cite emails")
                             .buttonStyle(.plain)
                         Toggle(isOn: $why.unsupported) { Text("Unsupported").font(.caption2) }
                             .toggleStyle(.button)
@@ -454,6 +456,7 @@ struct ReasoningCaseEditorView: View {
                             bone.causes.append("")
                             onSave(model)
                         } label: { Image(systemName: "plus.circle") }
+                        .accessibilityLabel("Add cause")
                         .buttonStyle(.plain)
                     }
                     ForEach(bone.causes.indices, id: \.self) { i in
@@ -484,6 +487,7 @@ struct ReasoningCaseEditorView: View {
                     newBoneCategory = ""
                     onSave(model)
                 } label: { Image(systemName: "plus.circle.fill") }
+                .accessibilityLabel("Add category")
                 .buttonStyle(.plain)
                 .disabled(newBoneCategory.trimmingCharacters(in: .whitespaces).isEmpty)
             }
@@ -506,6 +510,7 @@ struct ReasoningCaseEditorView: View {
                         Image(systemName: model.confirmedCandidateID == cand.id ? "checkmark.seal.fill" : "seal")
                             .foregroundStyle(model.confirmedCandidateID == cand.id ? Color.green : Color.secondary)
                     }
+                    .accessibilityLabel("Mark as YOUR confirmed root cause")
                     .buttonStyle(.plain)
                     .help("Mark as YOUR confirmed root cause")
                     VStack(alignment: .leading, spacing: 2) {
@@ -533,6 +538,7 @@ struct ReasoningCaseEditorView: View {
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { addCandidate() }
                 Button { addCandidate() } label: { Image(systemName: "plus.circle.fill") }
+                    .accessibilityLabel("Add candidate")
                     .buttonStyle(.plain)
                     .disabled(newCandidateText.trimmingCharacters(in: .whitespaces).isEmpty)
             }

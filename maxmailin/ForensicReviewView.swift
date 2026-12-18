@@ -328,6 +328,7 @@ struct ForensicReviewView: View {
                         .font(.system(size: 10))
                         .foregroundColor(showCodingPanel ? .blue : .secondary)
                 }
+                .accessibilityLabel(showCodingPanel ? Text("Hide coding panel") : Text("Show coding panel"))
                 .buttonStyle(.plain)
                 .help(showCodingPanel ? String(localized: "Hide coding panel") : String(localized: "Show coding panel"))
 
@@ -581,6 +582,7 @@ struct ForensicReviewView: View {
                     } label: {
                         Image(systemName: tag.icon).font(.system(size: 10)).foregroundColor(tag.color)
                     }
+                    .accessibilityLabel("Tag all as \(tag.rawValue)")
                     .buttonStyle(.plain).help("Tag all as \(tag.rawValue)")
                 }
 
@@ -589,6 +591,7 @@ struct ForensicReviewView: View {
                 } label: {
                     Image(systemName: "tag.slash").font(.system(size: 10)).foregroundColor(.red)
                 }
+                .accessibilityLabel("Remove tags from all selected")
                 .buttonStyle(.plain).help("Remove tags from all selected")
 
                 Divider().frame(height: 14)
@@ -796,6 +799,7 @@ struct ForensicReviewView: View {
                 Button { showNewHotFolder = true } label: {
                     Image(systemName: "plus.circle").font(.system(size: 10)).foregroundColor(.secondary)
                 }
+                .accessibilityLabel("New hot folder")
                 .buttonStyle(.plain)
 
                 Spacer()
@@ -995,6 +999,7 @@ struct ForensicReviewView: View {
                 Button { expandedEmailID = nil } label: {
                     Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             Divider()
@@ -1165,6 +1170,7 @@ struct ForensicReviewView: View {
                         } label: {
                             Image(systemName: "xmark").font(.system(size: 8)).foregroundColor(.secondary)
                         }
+                        .accessibilityLabel("Delete note")
                         .buttonStyle(.plain)
                     }
                     .padding(6)
@@ -1207,6 +1213,7 @@ struct ForensicReviewView: View {
                 } label: {
                     Image(systemName: "plus.circle.fill").font(.system(size: 12)).foregroundColor(.blue)
                 }
+                .accessibilityLabel("Add note")
                 .buttonStyle(.plain)
                 .disabled(noteText.isEmpty)
             }
@@ -1270,6 +1277,7 @@ struct ForensicReviewView: View {
                         } label: {
                             Image(systemName: "minus.circle").font(.system(size: 9)).foregroundColor(.red)
                         }
+                        .accessibilityLabel("Remove from hot folder")
                         .buttonStyle(.plain)
                     }
                 }
@@ -1308,6 +1316,7 @@ struct ForensicReviewView: View {
                                 .font(.system(size: 9))
                                 .foregroundColor(.red)
                         }
+                        .accessibilityLabel("Remove from \(prod.name)")
                         .buttonStyle(.plain)
                         .help("Remove from \(prod.name)")
                     }

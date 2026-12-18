@@ -50,6 +50,7 @@ struct ArchiveEmailPickerView: View {
                 Button { onCancel(); dismiss() } label: {
                     Image(systemName: "xmark.circle.fill").foregroundColor(AppColors.secondary).imageScale(.large)
                 }
+                .accessibilityLabel("Cancel")
                 .buttonStyle(.plain).help("Cancel")
             }
             .padding(Spacing.medium)

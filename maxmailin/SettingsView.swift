@@ -1088,6 +1088,7 @@ struct SettingsView: View {
                                 } label: {
                                     Image(systemName: "trash")
                                 }
+                                .accessibilityLabel("Remove OpenAI key")
                                 .controlSize(.small)
                             }
                         }
@@ -1119,6 +1120,7 @@ struct SettingsView: View {
                                 } label: {
                                     Image(systemName: "trash")
                                 }
+                                .accessibilityLabel("Remove Anthropic key")
                                 .controlSize(.small)
                             }
                         }

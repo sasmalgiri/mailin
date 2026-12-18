@@ -598,6 +598,7 @@ struct EvidenceDeskEditorView: View {
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { addGap() }
                 Button { addGap() } label: { Image(systemName: "plus.circle.fill") }
+                    .accessibilityLabel("Add gap")
                     .buttonStyle(.plain)
                     .disabled(newGap.trimmingCharacters(in: .whitespaces).isEmpty)
             }

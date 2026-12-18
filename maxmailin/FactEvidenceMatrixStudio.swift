@@ -296,6 +296,7 @@ struct FactEvidenceEditorView: View {
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { addFact() }
                 Button { addFact() } label: { Image(systemName: "plus.circle.fill") }
+                    .accessibilityLabel("Add fact")
                     .buttonStyle(.plain)
                     .disabled(newFactText.trimmingCharacters(in: .whitespaces).isEmpty)
             }
@@ -355,6 +356,7 @@ struct FactEvidenceEditorView: View {
                     } label: {
                         Image(systemName: "envelope.badge.plus").font(.caption)
                     }
+                    .accessibilityLabel("Link emails that \(stance.rawValue.lowercased()) this fact")
                     .buttonStyle(.plain)
                     .help("Link emails that \(stance.rawValue.lowercased()) this fact")
                 }
