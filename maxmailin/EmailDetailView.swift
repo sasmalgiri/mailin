@@ -340,7 +340,7 @@ struct EmailDetailView: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
-                        .font(.system(size: 18))
+                        .scaledFont(size: 18)
                 }
                 .buttonStyle(.plain)
                 #endif
@@ -353,7 +353,7 @@ struct EmailDetailView: View {
                             step(forward: false)
                         } label: {
                             Image(systemName: "chevron.left")
-                                .font(.system(size: 11, weight: .semibold))
+                                .scaledFont(size: 11, weight: .semibold)
                                 .frame(width: Self.stepButtonSize, height: Self.stepButtonSize)
                                 .contentShape(Rectangle())
                         }
@@ -365,7 +365,7 @@ struct EmailDetailView: View {
 
                         if let idx = currentIndex {
                             Text(positionText(idx))
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                .scaledFont(size: 10, weight: .medium, design: .monospaced)
                                 .foregroundColor(AppColors.secondary)
                         }
 
@@ -373,7 +373,7 @@ struct EmailDetailView: View {
                             step(forward: true)
                         } label: {
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 11, weight: .semibold))
+                                .scaledFont(size: 11, weight: .semibold)
                                 .frame(width: Self.stepButtonSize, height: Self.stepButtonSize)
                                 .contentShape(Rectangle())
                         }
@@ -417,9 +417,9 @@ struct EmailDetailView: View {
                 Button(action: action.3) {
                     HStack(spacing: 4) {
                         Image(systemName: action.0)
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                         Text(action.1)
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                     }
                     .foregroundColor(AppColors.primary.opacity(0.8))
                     .padding(.horizontal, 8)
@@ -438,7 +438,7 @@ struct EmailDetailView: View {
     private func mailIconButton(icon: String, tooltip: String, color: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 12, weight: .medium))
+                .scaledFont(size: 12, weight: .medium)
                 .foregroundColor(color)
                 .frame(width: 26, height: 24)
                 .background(color.opacity(0.06))

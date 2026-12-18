@@ -937,7 +937,7 @@ struct SettingsView: View {
     private func helpCard(icon: String, title: String, description: String, color: Color) -> some View {
         HStack(alignment: .top, spacing: Spacing.small) {
             Image(systemName: icon)
-                .font(.system(size: 20))
+                .scaledFont(size: 20)
                 .foregroundColor(color)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
@@ -955,7 +955,7 @@ struct SettingsView: View {
     private func helpRow(icon: String, title: String, description: String, color: Color) -> some View {
         HStack(spacing: Spacing.small) {
             Image(systemName: icon)
-                .font(.system(size: 14))
+                .scaledFont(size: 14)
                 .foregroundColor(.white)
                 .frame(width: 26, height: 26)
                 .background(color)

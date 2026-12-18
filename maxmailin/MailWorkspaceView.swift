@@ -1156,7 +1156,7 @@ private struct MailSelectionSummary: View {
 
     var body: some View {
         VStack(spacing: Spacing.medium) {
-            Image(systemName: "square.stack.3d.up").font(.system(size: 44)).foregroundStyle(.secondary)
+            Image(systemName: "square.stack.3d.up").scaledFont(size: 44).foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text("\(rows.count) messages selected").font(.title3.weight(.semibold))
             HStack(spacing: Spacing.small) {

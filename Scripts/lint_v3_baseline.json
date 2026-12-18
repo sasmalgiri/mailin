@@ -1,6 +1,7 @@
 {
  "ceilings": {
   "maxmailin/AIAssistantView.swift": {
+   "fixedFontSize": 30,
    "forceTry": 1
   },
   "maxmailin/AIDigestGenerator.swift": {
@@ -12,60 +13,165 @@
   "maxmailin/AIMetrics.swift": {
    "silentUserWrite": 1
   },
+  "maxmailin/AIMetricsView.swift": {
+   "fixedFontSize": 1
+  },
   "maxmailin/AIProvenance.swift": {
    "silentUserWrite": 1
+  },
+  "maxmailin/AIVisualizationGenerator.swift": {
+   "fixedFontSize": 11
+  },
+  "maxmailin/AllAttachmentsGalleryView.swift": {
+   "fixedFontSize": 1
+  },
+  "maxmailin/AnalysisProgressOverlay.swift": {
+   "fixedFontSize": 6
+  },
+  "maxmailin/AnomalyDetectionView.swift": {
+   "fixedFontSize": 1
   },
   "maxmailin/ArchiveWorkingSetView.swift": {
    "workingSetCap": 1
   },
+  "maxmailin/AuditTrailView.swift": {
+   "fixedFontSize": 1
+  },
+  "maxmailin/BackgroundFindingsView.swift": {
+   "fixedFontSize": 11
+  },
   "maxmailin/BatesNumberingManager.swift": {
    "documentBeforeSave": 1
+  },
+  "maxmailin/BiometricLockManager.swift": {
+   "fixedFontSize": 1
+  },
+  "maxmailin/ComposeEmailView.swift": {
+   "fixedFontSize": 4
+  },
+  "maxmailin/ContentView+Modifiers.swift": {
+   "fixedFontSize": 5
   },
   "maxmailin/CustodianPanelView.swift": {
    "countBreakCap": 1,
    "documentBeforeSave": 1
   },
+  "maxmailin/CustomExpertConfigView.swift": {
+   "fixedFontSize": 1
+  },
   "maxmailin/DuplicateManagerView.swift": {
    "countBreakCap": 1
   },
   "maxmailin/EDiscoveryWorkflowView.swift": {
-   "documentBeforeSave": 2
+   "documentBeforeSave": 2,
+   "fixedFontSize": 7
   },
   "maxmailin/EmailAnalyticsView.swift": {
+   "fixedFontSize": 2,
    "workingSetCap": 1
   },
+  "maxmailin/EmailComparisonView.swift": {
+   "fixedFontSize": 3
+  },
   "maxmailin/EmailTimelineView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 1
   },
   "maxmailin/ExecutiveDashboardView.swift": {
    "workingSetCap": 1
   },
+  "maxmailin/ExportRunCenter.swift": {
+   "fixedFontSize": 24
+  },
+  "maxmailin/FeatureHelp.swift": {
+   "fixedFontSize": 1
+  },
+  "maxmailin/FeatureTutorialSheet.swift": {
+   "fixedFontSize": 4
+  },
   "maxmailin/ForensicReviewView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 195
   },
   "maxmailin/FoundationModelEngine.swift": {
    "countBreakCap": 4
   },
+  "maxmailin/FourPageShell.swift": {
+   "fixedFontSize": 2
+  },
   "maxmailin/GeneralAnalysisView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 79
+  },
+  "maxmailin/GettingStartedView.swift": {
+   "fixedFontSize": 1
+  },
+  "maxmailin/IMAPConfigView.swift": {
+   "fixedFontSize": 2
   },
   "maxmailin/ITAdminAnalysisView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 164
   },
   "maxmailin/JournalistInvestigationView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 144
+  },
+  "maxmailin/KnowledgeGraphExplorerView.swift": {
+   "fixedFontSize": 15
   },
   "maxmailin/LegalReviewWorkspaceView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 196
+  },
+  "maxmailin/MainNavigationHubView.swift": {
+   "fixedFontSize": 25
+  },
+  "maxmailin/MenuBarSearchView.swift": {
+   "fixedFontSize": 5
+  },
+  "maxmailin/ModulesSettingsView.swift": {
+   "fixedFontSize": 1
   },
   "maxmailin/PIIReportView.swift": {
    "workingSetCap": 1
   },
+  "maxmailin/PaywallView.swift": {
+   "fixedFontSize": 5
+  },
+  "maxmailin/PersonaPickerHomeView.swift": {
+   "fixedFontSize": 14
+  },
   "maxmailin/PersonalEmailOrganizerView.swift": {
-   "countBreakCap": 1
+   "countBreakCap": 1,
+   "fixedFontSize": 155
+  },
+  "maxmailin/PluginManagerView.swift": {
+   "fixedFontSize": 19
+  },
+  "maxmailin/PredictiveInsightsView.swift": {
+   "fixedFontSize": 24
+  },
+  "maxmailin/RelationshipGraphView.swift": {
+   "fixedFontSize": 5
+  },
+  "maxmailin/SmartAlertsView.swift": {
+   "fixedFontSize": 5
   },
   "maxmailin/SmartAutoTaggerView.swift": {
    "countBreakCap": 1
+  },
+  "maxmailin/SubjectsListView.swift": {
+   "fixedFontSize": 4
+  },
+  "maxmailin/TopicClustersView.swift": {
+   "fixedFontSize": 4
+  },
+  "maxmailin/WelcomeHubView.swift": {
+   "fixedFontSize": 1
+  },
+  "maxmailin/WhatsNewView.swift": {
+   "fixedFontSize": 2
   }
  },
  "oldCommit": "21679da",

@@ -828,7 +828,7 @@ struct ContentView: View {
                     if isLocked {
                         Spacer()
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(.secondary)
                             .accessibilityLabel("Requires \(dest.requiredTier.displayName)")
                     }
@@ -1168,9 +1168,9 @@ struct ContentView: View {
                         } label: {
                             HStack(spacing: 5) {
                                 Image(systemName: "house.fill")
-                                    .font(.system(size: 13))
+                                    .scaledFont(size: 13)
                                 Text("Home")
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .scaledFont(size: 12, weight: .semibold)
                             }
                             .foregroundColor(personaManager.selectedPersona.accentColor)
                         }
@@ -1481,7 +1481,7 @@ struct ContentView: View {
 
                     VStack(spacing: 12) {
                         Image(systemName: "envelope.badge.shield.half.filled")
-                            .font(.system(size: 64, weight: .light))
+                            .scaledFont(size: 64, weight: .light)
                             .foregroundStyle(
                                 personaManager.selectedPersona.accentColor.gradient
                             )
@@ -1928,7 +1928,7 @@ struct ContentView: View {
             if !forensicManager.examinerName.isEmpty {
                 HStack(spacing: 3) {
                     Image(systemName: "person.fill")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text(forensicManager.examinerName)
                         .font(.caption)
                         .fontWeight(.medium)
@@ -1947,7 +1947,7 @@ struct ContentView: View {
                 let total = reviewBatchManager.batches.reduce(0) { $0 + $1.emailIDs.count }
                 HStack(spacing: 3) {
                     Image(systemName: "checkmark.circle")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                     Text("\(reviewed)/\(total) emails reviewed")
                         .font(.caption)
                         .fontWeight(.medium)
@@ -1960,7 +1960,7 @@ struct ContentView: View {
             if taggedCount > 0 {
                 HStack(spacing: 3) {
                     Image(systemName: "tag.fill")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text("\(taggedCount) evidence-tagged")
                         .font(.caption)
                         .fontWeight(.medium)
@@ -1983,7 +1983,7 @@ struct ContentView: View {
 
             HStack(spacing: 3) {
                 Image(systemName: "list.clipboard")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                 Text("\(forensicManager.auditLog.count) audit trail \(forensicManager.auditLog.count == 1 ? "action" : "actions")")
                     .font(.caption)
                     .fontWeight(.medium)
@@ -2606,9 +2606,9 @@ struct ContentView: View {
                 } label: {
                     HStack(spacing: 3) {
                         Image(systemName: "xmark")
-                            .font(.system(size: 10, weight: .bold))
+                            .scaledFont(size: 10, weight: .bold)
                         Text("Close")
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                     }
                     .foregroundColor(AppColors.secondary)
                     .padding(.horizontal, 8)
@@ -2667,7 +2667,7 @@ struct ContentView: View {
     private func compactToolIcon(_ icon: String, color: Color, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 14))
+                .scaledFont(size: 14)
                 .foregroundColor(color)
                 .frame(width: 32, height: 28)
                 .background(color.opacity(0.1))
@@ -2689,7 +2689,7 @@ struct ContentView: View {
                 Spacer(minLength: Spacing.xxLarge)
 
                 Image(systemName: "envelope.open")
-                    .font(.system(size: 40))
+                    .scaledFont(size: 40)
                     .adaptiveIconGradient(colors: [AppColors.primary.opacity(0.4), AppColors.primary.opacity(0.15)])
 
                 VStack(spacing: Spacing.xxSmall) {
@@ -2936,10 +2936,10 @@ struct ContentView: View {
     private func detailToolLabel(title: String, icon: String, color: Color) -> some View {
             HStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(color)
                 Text(title)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                     .foregroundColor(AppColors.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -2963,10 +2963,10 @@ struct ContentView: View {
         } label: {
             VStack(spacing: Spacing.xxSmall) {
                 Image(systemName: persona.icon)
-                    .font(.system(size: 22))
+                    .scaledFont(size: 22)
                     .foregroundColor(isSelected ? .white : persona.accentColor)
                 Text(persona.shortLabel)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                     .foregroundColor(isSelected ? .white : AppColors.secondary)
                     .lineLimit(1)
             }
@@ -3016,7 +3016,7 @@ struct ContentView: View {
                         // clustering under the Archive page.
                         VStack(spacing: Spacing.small) {
                             Image(systemName: "circle.grid.3x3")
-                                .font(.system(size: 22))
+                                .scaledFont(size: 22)
                                 .foregroundColor(AppColors.secondary)
                             Text("AI Insights is off")
                                 .font(Typography.callout).fontWeight(.medium)
@@ -3123,7 +3123,7 @@ struct ContentView: View {
                     }
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.system(size: 10, weight: .semibold))
+                        .scaledFont(size: 10, weight: .semibold)
                         .foregroundColor(AppColors.secondary)
                         .padding(6)
                         .background(AppColors.secondary.opacity(0.1))
@@ -3142,7 +3142,7 @@ struct ContentView: View {
         Button(action: action) {
             HStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                 Text(title)
                     .font(Typography.caption1)
                     .fontWeight(isActive ? .semibold : .regular)
@@ -3178,13 +3178,13 @@ struct ContentView: View {
                     modelVM.applyFilters()
                 } label: {
                     Label("AI Filter", systemImage: "sparkles")
-                        .font(.system(size: 11, weight: .medium))
+                        .scaledFont(size: 11, weight: .medium)
                         .foregroundColor(.white)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
                         .background(Capsule().fill(LinearGradient(colors: [.purple, .blue], startPoint: .leading, endPoint: .trailing)))
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                         .foregroundColor(.white.opacity(0.8))
                 }
                 .buttonStyle(.plain)
@@ -3219,7 +3219,7 @@ struct ContentView: View {
                         Text("\(viewModel.duplicatesRemoved) duplicates removed")
                             .font(Typography.caption2)
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 8, weight: .bold))
+                            .scaledFont(size: 8, weight: .bold)
                     }
                     .foregroundColor(AppColors.info)
                 }

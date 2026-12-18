@@ -15,7 +15,9 @@
 //
 
 import Foundation
+import SwiftUI
 import Testing
+@testable import maxmailin
 
 @Suite("3.0 audit-lesson lints")
 struct V3LintTests {
@@ -36,6 +38,8 @@ struct V3LintTests {
         ("silentUserWrite", #"try\?\s+[^\n]*\.write\(to:\s*url\b"#),
         // A save panel that skips the organisation's export policy (use ManagedSavePanel).
         ("unmanagedSavePanel", #"\bNSSavePanel\(\)"#),
+        // A fixed point size never follows the user's text size (use .scaledFont(size:)).
+        ("fixedFontSize", #"\.system\(size:"#),
     ]
     /// rule → (first, second within `span` lines after it).
     private static let pairRules: [(String, String, String, Int)] = [
@@ -155,6 +159,7 @@ struct V3LintTests {
             ("forceTry", "let r = try! NSRegularExpression(pattern: p)"),
             ("silentUserWrite", "try? data.write(to: url)"),
             ("unmanagedSavePanel", "let panel = NSSavePanel()"),
+            ("fixedFontSize", "Text(\"Quick Tag:\").font(.system(size: 8))"),
         ]
         for (rule, line) in samples {
             #expect(try Self.lint(line)[rule] == 1, "\(rule) fires")
@@ -169,5 +174,32 @@ struct V3LintTests {
         #expect(try Self.lint(group)["taskOnEmptyGroup"] == 1)
         let withElse = group.replacingOccurrences(of: "            }\n        }", with: "            } else {\n                Color.clear\n            }\n        }")
         #expect(try Self.lint(withElse)["taskOnEmptyGroup"] == nil, "an else branch keeps a view there")
+    }
+}
+
+/// Larger Text: `.scaledFont(size:)` scales with the nearest text style and
+/// never draws below 11 pt on iPhone and iPad.
+@Suite("Scaled point-size fonts")
+struct ScaledSystemFontTests {
+
+    @Test("Each design size follows the text style nearest to it")
+    func nearestTextStyle() {
+        let expected: [(CGFloat, Font.TextStyle)] = [
+            (7, .caption2), (11, .caption2), (12, .caption), (13, .footnote), (14, .subheadline),
+            (16, .callout), (17, .body), (20, .title3), (22, .title2), (28, .title), (40, .largeTitle),
+        ]
+        for (size, style) in expected {
+            #expect(ScaledSystemFont.textStyle(forPointSize: size) == style, "\(size) pt")
+        }
+    }
+
+    @Test("Below 11 pt is raised on iPhone and iPad; the Mac keeps the design size")
+    func minimumLegibleSize() {
+        #if os(iOS)
+        #expect(ScaledSystemFont.baseSize(8) == 11)
+        #else
+        #expect(ScaledSystemFont.baseSize(8) == 8)
+        #endif
+        #expect(ScaledSystemFont.baseSize(14) == 14)
     }
 }

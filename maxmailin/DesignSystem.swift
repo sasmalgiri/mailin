@@ -97,6 +97,69 @@ enum Typography {
     static let monoSmall = Font.caption.monospaced()
 }
 
+// MARK: - Scaled point-size fonts (Dynamic Type)
+
+/// A system font drawn at a design point size that grows and shrinks with the
+/// user's text size, like Apple's text styles. `.font(.system(size:))` never
+/// scales; use `.scaledFont(size:)` instead (the "fixedFontSize" lint).
+///
+/// The size scales with the text style whose default size is nearest, so a
+/// 9 pt label grows like Caption 2 and a 40 pt icon like Large Title. On
+/// iPhone and iPad nothing is drawn below 11 pt, Apple's minimum for legible
+/// text; the Mac keeps the design size (macOS has no Dynamic Type).
+struct ScaledSystemFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    private let weight: Font.Weight?
+    private let design: Font.Design?
+
+    init(size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil) {
+        let base = Self.baseSize(size)
+        _size = ScaledMetric(wrappedValue: base, relativeTo: Self.textStyle(forPointSize: base))
+        self.weight = weight
+        self.design = design
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: size, weight: weight ?? .regular, design: design ?? .default))   // lint:allow the scaled size itself
+    }
+
+    /// The size used at the default text size: the design size, raised to
+    /// 11 pt on iPhone and iPad.
+    static func baseSize(_ size: CGFloat) -> CGFloat {
+        #if os(iOS)
+        return max(size, minimumLegibleSize)
+        #else
+        return size
+        #endif
+    }
+
+    static let minimumLegibleSize: CGFloat = 11
+
+    /// The text style whose iOS default size is nearest to `size`; the scaled
+    /// size follows that style's growth curve.
+    static func textStyle(forPointSize size: CGFloat) -> Font.TextStyle {
+        switch size {
+        case ..<11.5: return .caption2      // 11
+        case ..<12.5: return .caption       // 12
+        case ..<14: return .footnote        // 13
+        case ..<15.5: return .subheadline   // 15
+        case ..<16.5: return .callout       // 16
+        case ..<18.5: return .body          // 17
+        case ..<21: return .title3          // 20
+        case ..<25: return .title2          // 22
+        case ..<31: return .title           // 28
+        default: return .largeTitle         // 34
+        }
+    }
+}
+
+extension View {
+    /// A system font at `size` points that follows the user's text size.
+    func scaledFont(size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil) -> some View {
+        modifier(ScaledSystemFont(size: size, weight: weight, design: design))
+    }
+}
+
 // MARK: - Colors (Semantic)
 enum AppColors {
     // Primary colors

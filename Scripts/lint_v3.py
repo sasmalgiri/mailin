@@ -29,6 +29,7 @@ LINE_RULES = {
     "forceTry":             r"\btry!\s",
     "silentUserWrite":      r"try\?\s+[^\n]*\.write\(to:\s*url\b",
     "unmanagedSavePanel":   r"\bNSSavePanel\(\)",
+    "fixedFontSize":        r"\.system\(size:",
 }
 # Pair rules: a line matching `first` with a line matching `second` within N lines after it.
 PAIR_RULES = {
