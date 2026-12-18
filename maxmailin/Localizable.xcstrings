@@ -42098,7 +42098,6 @@
       }
     },
     "Add as lead" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -42357,7 +42356,6 @@
       }
     },
     "Add candidate" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -42422,7 +42420,6 @@
       }
     },
     "Add category" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -42487,7 +42484,6 @@
       }
     },
     "Add cause" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43130,7 +43126,6 @@
       }
     },
     "Add fact" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43451,7 +43446,6 @@
       }
     },
     "Add gap" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43580,7 +43574,6 @@
       }
     },
     "Add issue tag" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43905,7 +43898,6 @@
       }
     },
     "Add lead" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44618,7 +44610,6 @@
       }
     },
     "Add quote" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46807,7 +46798,6 @@
       }
     },
     "Advanced options" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -81783,7 +81773,6 @@
       }
     },
     "Bookmark" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -97856,7 +97845,6 @@
       }
     },
     "Cite emails" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -133419,7 +133407,6 @@
       }
     },
     "Delete lead" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -133484,7 +133471,6 @@
       }
     },
     "Delete note" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -200648,7 +200634,6 @@
       }
     },
     "Hide" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -201161,7 +201146,6 @@
       }
     },
     "Hide SMTP settings" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -201358,7 +201342,6 @@
       }
     },
     "Hide tips" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -255302,7 +255285,6 @@
       }
     },
     "New hot folder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -326292,7 +326274,6 @@
       }
     },
     "Remove bookmark" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -326937,7 +326918,6 @@
       }
     },
     "Remove from hot folder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -327130,7 +327110,6 @@
       }
     },
     "Remove hypothesis" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -327454,7 +327433,6 @@
       }
     },
     "Remove quote" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -348264,7 +348242,6 @@
       }
     },
     "Save attachment" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -349555,7 +349532,6 @@
       }
     },
     "Save search" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -403242,7 +403218,6 @@
       }
     },
     "Tags guide" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
