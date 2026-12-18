@@ -30,7 +30,7 @@ struct IMAPConfigView: View {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 22))
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .foregroundColor(AppColors.secondary)
                 }
                 .accessibilityLabel("Close")
                 .buttonStyle(.plain)
@@ -123,7 +123,7 @@ struct IMAPConfigView: View {
                         VStack(spacing: Spacing.small) {
                             HStack {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundColor(.readableGreen)
                                 Text("Fetched \(fetchedEmails.count) emails")
                                     .font(Typography.subheadline)
                                     .fontWeight(.semibold)

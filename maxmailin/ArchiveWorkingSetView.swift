@@ -158,7 +158,7 @@ struct WorkingSetLimitNotice: View {
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.xSmall) {
             Image(systemName: "exclamationmark.circle.fill")
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
             Text("This tool is working on the newest \(shown.formatted()) of the \(total.formatted()) emails in this scope. Older emails are not included in its results, holds or exports — narrow the scope (date range, sender, folder or search) to work on them.")
                 .font(Typography.caption1)
                 .fixedSize(horizontal: false, vertical: true)

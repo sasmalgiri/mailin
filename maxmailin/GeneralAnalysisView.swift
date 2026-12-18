@@ -264,7 +264,7 @@ struct GeneralAnalysisView: View {
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "bell.badge").font(.system(size: 12)).foregroundColor(.orange)
+                Image(systemName: "bell.badge").font(.system(size: 12)).foregroundColor(.readableOrange)
                 Text("What's New").font(.system(size: 13, weight: .semibold))
                 Spacer()
                 if let date = backgroundManager.lastRunDate {
@@ -294,7 +294,7 @@ struct GeneralAnalysisView: View {
     private var digestPreviewCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "doc.text.magnifyingglass").font(.system(size: 12)).foregroundColor(.teal)
+                Image(systemName: "doc.text.magnifyingglass").font(.system(size: 12)).foregroundColor(.readableTeal)
                 Text("Today's Digest").font(.system(size: 13, weight: .semibold))
                 Spacer()
                 if isGeneratingDigest {
@@ -307,7 +307,7 @@ struct GeneralAnalysisView: View {
             } else {
                 ForEach(digestSections.prefix(3)) { section in
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.teal)
+                        Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.readableTeal)
                         ForEach(section.items.prefix(2)) { item in
                             HStack(spacing: 4) {
                                 Circle()
@@ -483,7 +483,7 @@ struct GeneralAnalysisView: View {
                             Spacer()
                             Text(String(format: "%.0f%%", trend.magnitude * 100))
                                 .font(.system(size: 9, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
+                                .readableText(on: trendDirectionColor(trend.direction).opacity(0.8))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(trendDirectionColor(trend.direction).opacity(0.8))
@@ -591,7 +591,7 @@ struct GeneralAnalysisView: View {
                         ForEach(comp.categories.prefix(8), id: \.category) { cat in
                             Text("\(cat.category) (\(cat.count))")
                                 .font(.system(size: 9, weight: .medium))
-                                .foregroundColor(.teal)
+                                .foregroundColor(.readableTeal)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
                                 .background(Color.teal.opacity(0.1))
@@ -1030,7 +1030,7 @@ struct GeneralAnalysisView: View {
                 HStack {
                     ZStack {
                         Circle().fill(color).frame(width: 22, height: 22)
-                        Text("\(step)").font(.system(size: 11, weight: .bold)).foregroundColor(.white)
+                        Text("\(step)").font(.system(size: 11, weight: .bold)).readableText(on: color)
                     }
                     Spacer()
                     Image(systemName: icon).font(.system(size: 14)).foregroundColor(color)
@@ -1109,7 +1109,7 @@ struct GeneralAnalysisView: View {
         HStack(alignment: .top, spacing: 6) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 9))
-                .foregroundColor(.green)
+                .foregroundColor(.readableGreen)
                 .padding(.top, 2)
             Text(text)
                 .font(.system(size: 10))
@@ -1125,7 +1125,7 @@ struct GeneralAnalysisView: View {
             Text("All analysis runs 100% on-device. Your emails never leave your Mac.")
                 .font(.system(size: 9))
         }
-        .foregroundColor(.secondary.opacity(0.6))
+        .foregroundColor(.secondary)
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
     }
@@ -1137,7 +1137,7 @@ struct GeneralAnalysisView: View {
             Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundColor(color)
             Text(title).font(.system(size: 13, weight: .semibold))
             if tip != nil {
-                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary.opacity(0.5))
+                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary)
             }
         }
         .help(tip ?? "")

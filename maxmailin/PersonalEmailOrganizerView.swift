@@ -417,7 +417,7 @@ struct PersonalEmailOrganizerView: View {
 
             if highPriority.isEmpty && medPriority.isEmpty {
                 HStack(spacing: 6) {
-                    Image(systemName: "checkmark.circle.fill").foregroundColor(.green).font(.system(size: 14))
+                    Image(systemName: "checkmark.circle.fill").foregroundColor(.readableGreen).font(.system(size: 14))
                     Text("No urgent items found — you're all caught up!")
                         .font(.system(size: 11)).foregroundColor(.secondary)
                 }
@@ -471,7 +471,7 @@ struct PersonalEmailOrganizerView: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 8, weight: .medium))
-                    .foregroundColor(.secondary.opacity(0.6))
+                    .foregroundColor(.secondary)
                     .frame(width: 18, height: 18)
                     .background(Color.secondary.opacity(0.08))
                     .cornerRadius(4)
@@ -490,14 +490,14 @@ struct PersonalEmailOrganizerView: View {
     private var weeklyDigestCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "doc.text.magnifyingglass").font(.system(size: 12)).foregroundColor(.teal)
+                Image(systemName: "doc.text.magnifyingglass").font(.system(size: 12)).foregroundColor(.readableTeal)
                 Text("Weekly Digest").font(.system(size: 12, weight: .semibold))
                 Spacer()
                 if isGeneratingDigest { ProgressView().controlSize(.small) }
             }
             ForEach(digestSections.prefix(3)) { section in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.teal)
+                    Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.readableTeal)
                     ForEach(section.items.prefix(2)) { item in
                         HStack(spacing: 4) {
                             Circle()
@@ -523,7 +523,7 @@ struct PersonalEmailOrganizerView: View {
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "bell.badge").font(.system(size: 12)).foregroundColor(.orange)
+                Image(systemName: "bell.badge").font(.system(size: 12)).foregroundColor(.readableOrange)
                 Text("What's New").font(.system(size: 12, weight: .semibold))
             }
             ForEach(Array(topFindings)) { finding in
@@ -688,7 +688,7 @@ struct PersonalEmailOrganizerView: View {
 
     private var contactSentimentOverview: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Contact Mood Tracker").font(.system(size: 11, weight: .semibold)).foregroundColor(.green)
+            Text("Contact Mood Tracker").font(.system(size: 11, weight: .semibold)).foregroundColor(.readableGreen)
                 .help("Shows the overall emotional tone of each contact's emails — are they generally positive, neutral, or negative in their messages to you?")
             ForEach(contactInsights.prefix(10), id: \.address) { insight in
                 HStack(spacing: 8) {
@@ -726,7 +726,7 @@ struct PersonalEmailOrganizerView: View {
     private var kgNetworkSummary: some View {
         let stats = graph.statistics()
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Your Email Network").font(.system(size: 11, weight: .semibold)).foregroundColor(.cyan)
+            Text("Your Email Network").font(.system(size: 11, weight: .semibold)).foregroundColor(.readableCyan)
                 .help("A summary of everyone and everything in your email archive — people, organizations, topics, and how they're all connected")
             HStack(spacing: 12) {
                 networkStat("\(stats.people)", label: String(localized: "People"), color: .blue, helpText: String(localized: "Unique people detected across all emails"))
@@ -778,7 +778,7 @@ struct PersonalEmailOrganizerView: View {
                 Circle().fill(Color.green.opacity(0.15)).frame(width: 36, height: 36)
                 Text(String(contact.name.prefix(1)).uppercased())
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(contact.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
@@ -786,7 +786,7 @@ struct PersonalEmailOrganizerView: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 1) {
-                Text("\(contact.count) emails").font(.system(size: 10, weight: .bold)).foregroundColor(.green)
+                Text("\(contact.count) emails").font(.system(size: 10, weight: .bold)).foregroundColor(.readableGreen)
                 if let date = contact.lastDate {
                     Text("Last: \(formatRelativeDate(date))").font(.system(size: 9)).foregroundColor(.secondary)
                 }
@@ -989,7 +989,7 @@ struct PersonalEmailOrganizerView: View {
                             Spacer()
                             Text(formatBytes(email.plainBody.count + email.htmlBody.count))
                                 .font(.system(size: 10, weight: .bold, design: .monospaced))
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                         }
                         .padding(6)
                         .background(AppColors.backgroundSecondary.opacity(0.2))
@@ -1240,7 +1240,7 @@ struct PersonalEmailOrganizerView: View {
                     HStack {
                         Text(sender).font(.system(size: 10, weight: .medium)).lineLimit(1)
                         Spacer()
-                        Text("\(count)").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.green)
+                        Text("\(count)").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.readableGreen)
                     }
                 }
             }
@@ -1272,10 +1272,10 @@ struct PersonalEmailOrganizerView: View {
             } else {
                 ForEach(Array(suggestions), id: \.key) { sender, count in
                     HStack {
-                        Image(systemName: "newspaper").font(.system(size: 9)).foregroundColor(.orange)
+                        Image(systemName: "newspaper").font(.system(size: 9)).foregroundColor(.readableOrange)
                         Text(sender).font(.system(size: 10, design: .monospaced)).lineLimit(1)
                         Spacer()
-                        Text("\(count) emails").font(.system(size: 9, weight: .medium)).foregroundColor(.orange)
+                        Text("\(count) emails").font(.system(size: 9, weight: .medium)).foregroundColor(.readableOrange)
                     }
                     .padding(4)
                     .background(Color.orange.opacity(0.04))
@@ -1376,7 +1376,7 @@ struct PersonalEmailOrganizerView: View {
                                 HStack(spacing: 4) {
                                     Text(LocalizedStringKey(item.actionType.rawValue))
                                         .font(.system(size: 8, weight: .bold))
-                                        .foregroundColor(.white)
+                                        .readableText(on: actionTypeBadgeColor(item.actionType))
                                         .padding(.horizontal, 5).padding(.vertical, 1)
                                         .background(actionTypeBadgeColor(item.actionType))
                                         .cornerRadius(3)
@@ -1491,7 +1491,7 @@ struct PersonalEmailOrganizerView: View {
     private var contactRelationshipsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "person.2.circle").font(.system(size: 12)).foregroundColor(.cyan)
+                Image(systemName: "person.2.circle").font(.system(size: 12)).foregroundColor(.readableCyan)
                 Text("Relationship Insights").font(.system(size: 12, weight: .semibold))
                 Spacer()
                 Text("\(contactRelationships.count) contacts scored")
@@ -1534,7 +1534,7 @@ struct PersonalEmailOrganizerView: View {
                                 .lineLimit(1)
                             Text(LocalizedStringKey(contact.relationship.rawValue))
                                 .font(.system(size: 7, weight: .bold))
-                                .foregroundColor(.white)
+                                .readableText(on: relationshipColor(contact.relationship))
                                 .padding(.horizontal, 4).padding(.vertical, 1)
                                 .background(relationshipColor(contact.relationship))
                                 .cornerRadius(3)
@@ -1593,7 +1593,7 @@ struct PersonalEmailOrganizerView: View {
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "envelope.open.badge.clock").font(.system(size: 12)).foregroundColor(.mint)
+                Image(systemName: "envelope.open.badge.clock").font(.system(size: 12)).foregroundColor(.readableMint)
                 Text("Subscription Manager").font(.system(size: 12, weight: .semibold))
                 Spacer()
                 Text("\(subscriptions.count) subscriptions")
@@ -1626,7 +1626,7 @@ struct PersonalEmailOrganizerView: View {
                                 .lineLimit(1)
                             Text(LocalizedStringKey(sub.category.rawValue))
                                 .font(.system(size: 7, weight: .bold))
-                                .foregroundColor(.white)
+                                .readableText(on: subscriptionCategoryColor(sub.category))
                                 .padding(.horizontal, 4).padding(.vertical, 1)
                                 .background(subscriptionCategoryColor(sub.category))
                                 .cornerRadius(3)
@@ -1740,7 +1740,7 @@ struct PersonalEmailOrganizerView: View {
             Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundColor(color)
             Text(title).font(.system(size: 13, weight: .semibold))
             if tip != nil {
-                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary.opacity(0.5))
+                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary)
             }
         }
         .help(tip ?? "")

@@ -27,7 +27,7 @@ struct EngineTripBanner: View {
         if !center.newlyTripped.isEmpty {
             HStack(alignment: .top, spacing: Spacing.small) {
                 Image(systemName: "exclamationmark.shield.fill")
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .accessibilityHidden(true)   // the heading says it
                 VStack(alignment: .leading, spacing: 2) {
                     Text("mailin stopped unexpectedly last time while a new engine was running")
@@ -193,7 +193,7 @@ struct SafeModeBanner: View {
         if safeMode.isActive {
             VStack(alignment: .leading, spacing: Spacing.xxSmall) {
                 HStack(alignment: .top, spacing: Spacing.small) {
-                    Image(systemName: "lifepreserver.fill").foregroundColor(.orange)
+                    Image(systemName: "lifepreserver.fill").foregroundColor(.readableOrange)
                         .accessibilityHidden(true)   // the heading says it
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Safe Mode").font(Typography.callout).fontWeight(.semibold)

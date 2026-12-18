@@ -117,7 +117,7 @@ struct TeamCaseView: View {
             LabeledContent(String(localized: "Coded"), value: "\(coded) of \(c.evidence.index.count)")
             LabeledContent(String(localized: "Open conflicts"), value: "\(state.conflicts.count)")
             LabeledContent(String(localized: "Team"), value: state.members.values.map(\.name).sorted().joined(separator: ", "))
-            ForEach(state.problems, id: \.self) { Text($0).font(.caption).foregroundStyle(.orange) }
+            ForEach(state.problems, id: \.self) { Text($0).font(.caption).foregroundStyle(.readableOrange) }
             HStack {
                 Button(String(localized: "Refresh")) { reload() }
                 Button(String(localized: "Verify audit")) { audit = c.verifyAudit() }
@@ -129,7 +129,7 @@ struct TeamCaseView: View {
             }
             if let audit {
                 Label(audit.summary, systemImage: audit.ok ? "checkmark.seal" : "exclamationmark.triangle")
-                    .foregroundStyle(audit.ok ? Color.primary : Color.orange)
+                    .foregroundStyle(audit.ok ? Color.primary : Color.readableOrange)
                 ForEach(audit.logs, id: \.file) { log in
                     LabeledContent(log.member, value: log.ok ? String(localized: "\(log.verifiedEntries) entries verified")
                                                             : String(localized: "\(log.verifiedEntries) verified, then: \(log.problems.first ?? "")"))
@@ -282,7 +282,7 @@ struct TeamCaseView: View {
                     }
                 }
             case .failure(let error):
-                Label(error.localizedDescription, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                Label(error.localizedDescription, systemImage: "exclamationmark.triangle").foregroundStyle(.readableOrange)
             }
         } header: { Text("Redaction profiles") }
     }

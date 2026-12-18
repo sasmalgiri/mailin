@@ -47,7 +47,7 @@ struct PaywallView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title3)
-                        .foregroundStyle(AppColors.secondary.opacity(0.6))
+                        .foregroundStyle(AppColors.secondary)
                 }
                 .buttonStyle(.plain)
                 .padding(Spacing.medium)
@@ -70,10 +70,10 @@ struct PaywallView: View {
                     if store.purchasePending {
                         HStack(spacing: Spacing.xSmall) {
                             Image(systemName: "clock.fill")
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                             Text("Your purchase is pending approval. Nothing is unlocked until the App Store confirms it. If you're using Ask to Buy, check with your family organizer.")
                                 .font(Typography.caption1)
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                         }
                         .padding(Spacing.small)
                         .background(Color.orange.opacity(0.1))
@@ -179,7 +179,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             Label("You own Professional. Every feature is unlocked.", systemImage: "checkmark.seal.fill")
                 .font(Typography.callout)
-                .foregroundColor(.green)
+                .foregroundColor(.readableGreen)
             if store.isLifetimePurchase {
                 Text("Lifetime purchase: it never expires and never renews. No subscription is needed to keep this access.")
                     .font(Typography.caption1)
@@ -260,13 +260,13 @@ struct PaywallView: View {
                     MeshGradient(width: 2, height: 2, points: [
                         .init(0, 0), .init(1, 0),
                         .init(0, 1), .init(1, 1)
-                    ], colors: [.orange, .yellow, .red, .orange])
+                    ], colors: [.readableOrange, .readableYellow, .red, .readableOrange])
                 )
         } else {
             Image(systemName: "crown.fill")
                 .font(.largeTitle)
                 .foregroundStyle(
-                    .linearGradient(colors: [.orange, .yellow], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    .linearGradient(colors: [.readableOrange, .readableYellow], startPoint: .topLeading, endPoint: .bottomTrailing)
                 )
         }
     }
@@ -418,7 +418,7 @@ struct PaywallView: View {
 
     private func checkIcon(_ enabled: Bool) -> some View {
         Image(systemName: enabled ? "checkmark.circle.fill" : "xmark.circle")
-            .foregroundColor(enabled ? AppColors.success : AppColors.secondary.opacity(0.4))
+            .foregroundColor(enabled ? AppColors.success : AppColors.secondary)
     }
 
     // MARK: - Billing Period Picker
@@ -438,7 +438,7 @@ struct PaywallView: View {
                         if period == .yearly, let savings = yearlySavingsLabel {
                             Text(savings)
                                 .font(.system(size: 9, weight: .bold))
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         } else if period == .lifetime {
                             Text("Best Value")
                                 .font(.system(size: 9, weight: .bold))
@@ -545,7 +545,7 @@ struct PaywallView: View {
                             Text(badge)
                                 .font(Typography.caption2)
                                 .fontWeight(.bold)
-                                .foregroundColor(.white)
+                                .readableText(on: color)
                                 .padding(.horizontal, Spacing.xSmall)
                                 .padding(.vertical, 2)
                                 .background(Capsule().fill(color))
@@ -557,7 +557,7 @@ struct PaywallView: View {
                         .lineLimit(2)
                     Text(pricingSubtitle)
                         .font(Typography.caption2)
-                        .foregroundColor(AppColors.secondary.opacity(0.7))
+                        .foregroundColor(AppColors.secondary)
                 }
 
                 Spacer()
@@ -573,7 +573,7 @@ struct PaywallView: View {
 
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundColor(isSelected ? color : AppColors.secondary.opacity(0.4))
+                    .foregroundColor(isSelected ? color : AppColors.secondary)
             }
             .adaptiveCard(cornerRadius: CornerRadius.large)
             .overlay(
@@ -679,7 +679,7 @@ struct PaywallView: View {
                 .foregroundColor(AppColors.secondary)
             Text("Make sure you're signed in to the App Store and have an internet connection.")
                 .font(Typography.caption2)
-                .foregroundColor(AppColors.secondary.opacity(0.7))
+                .foregroundColor(AppColors.secondary)
                 .multilineTextAlignment(.center)
             HStack(spacing: Spacing.medium) {
                 Button("Retry") {
@@ -743,7 +743,7 @@ struct PaywallView: View {
             if let outcome = store.lastRestoreOutcome {
                 Label(outcome.message, systemImage: outcome.isSuccess ? "checkmark.circle.fill" : "info.circle")
                     .font(Typography.caption1)
-                    .foregroundColor(outcome.isSuccess ? .green : (outcome == .nothingFound ? AppColors.secondary : AppColors.error))
+                    .foregroundColor(outcome.isSuccess ? .readableGreen : (outcome == .nothingFound ? AppColors.secondary : AppColors.error))
                     .multilineTextAlignment(.center)
                     .accessibilityIdentifier("paywall.restoreResult")
             }
@@ -932,7 +932,7 @@ struct PlanAndPurchasesSection: View {
             LabeledContent("Current plan") {
                 Text(store.effectiveTier.displayName)
                     .fontWeight(.semibold)
-                    .foregroundColor(store.isPremium ? .green : AppColors.secondary)
+                    .foregroundColor(store.isPremium ? .readableGreen : AppColors.secondary)
                     .accessibilityIdentifier("settings.plan.tier")
             }
             LabeledContent("Ownership") {
@@ -973,7 +973,7 @@ struct PlanAndPurchasesSection: View {
             if let outcome = store.lastRestoreOutcome {
                 Label(outcome.message, systemImage: outcome.isSuccess ? "checkmark.circle.fill" : "info.circle")
                     .font(.caption)
-                    .foregroundColor(outcome.isSuccess ? .green : (outcome == .nothingFound ? .secondary : AppColors.error))
+                    .foregroundColor(outcome.isSuccess ? .readableGreen : (outcome == .nothingFound ? .secondary : AppColors.error))
                     .accessibilityIdentifier("settings.plan.restoreResult")
             }
 

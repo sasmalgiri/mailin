@@ -266,7 +266,7 @@ struct ActionRegisterEditorView: View {
             if let posted = model.postedDocumentNumber {
                 Label(posted, systemImage: "number.square")
                     .font(.caption.monospaced())
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.readableGreen)
             }
         }
         .padding(.horizontal)
@@ -366,7 +366,7 @@ struct ActionRegisterEditorView: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             let blockers = model.postBlockers
             ForEach(blockers, id: \.self) { b in
-                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.orange)
+                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.readableOrange)
             }
             HStack {
                 Button { showPostConfirm = true } label: {
@@ -457,7 +457,7 @@ private struct EffectivenessReviewSheet: View {
 
             let blockers = ActionRegisterModel.closeBlockers(for: action, asEffective: effective)
             ForEach(blockers, id: \.self) { b in
-                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.orange)
+                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.readableOrange)
             }
 
             HStack {

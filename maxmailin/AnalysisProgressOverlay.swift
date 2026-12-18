@@ -88,11 +88,11 @@ struct AnalysisProgressOverlay: View {
         VStack(spacing: 8) {
             HStack(spacing: 4) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .font(.system(size: 12))
                 Text("No progress for \(coordinator.stallSeconds)s")
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
 
             HStack(spacing: 8) {

@@ -293,7 +293,7 @@ struct IOCExtractorView: View {
                     .font(.caption)
             } icon: {
                 Image(systemName: "shield.lefthalf.filled")
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
             .padding(8)
             .frame(maxWidth: .infinity, alignment: .leading)

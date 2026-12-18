@@ -69,7 +69,7 @@ struct ArchiveHealthView: View {
             Section("Database") {
                 LabeledContent(String(localized: "Integrity")) {
                     if checking { ProgressView().controlSize(.small) }
-                    else { Text(integrityText).foregroundStyle(integrity == "ok" ? .green : .orange) }
+                    else { Text(integrityText).foregroundStyle(integrity == "ok" ? .readableGreen : .readableOrange) }
                 }
                 Button(String(localized: "Run full check")) { Task { await runCheck() } }
                     .disabled(checking)
@@ -145,7 +145,7 @@ struct ArchiveHealthView: View {
                     .accessibilityIdentifier("health.formats.ocrLanguages")
                 // Review 2026-11-16: the accurate → fast downgrade, stated (nil when it never happened).
                 if let downgrade = AttachmentOCR.downgradeSummary() {
-                    Text(downgrade).font(.caption2).foregroundStyle(.orange)
+                    Text(downgrade).font(.caption2).foregroundStyle(.readableOrange)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("health.formats.ocrDowngrade")
                 }
@@ -192,7 +192,7 @@ struct ArchiveHealthView: View {
                 if let failure = ArchiveSnapshotPolicy.upgradeSnapshotFailure {
                     Label(String(localized: "No snapshot could be taken before the last upgrade: \(failure)"),
                           systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.readableOrange)
                 }
                 if snapshots.isEmpty {
                     Text("No snapshots yet.").foregroundStyle(.secondary)
@@ -308,7 +308,7 @@ struct ArchiveHealthView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(missing.filename)
                                 Text(String(localized: "\(CountPhrase.messages(missing.messages)) read from this file, \(missing.deferredMessages) with no other copy — \(missing.sourcePath)"))
-                                    .font(.caption).foregroundStyle(.orange)
+                                    .font(.caption).foregroundStyle(.readableOrange)
                                     .lineLimit(2).truncationMode(.middle)
                             }
                             Spacer()
@@ -379,7 +379,7 @@ struct ArchiveHealthView: View {
                                value: "\(EngineGuard.loadFallbacks().count)")
                 if SafeMode.shared.isActive {
                     Label(String(localized: "This launch is in Safe Mode: the archive is read-only and background work is paused."), systemImage: "lifepreserver")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.readableOrange)
                 }
             }
 

@@ -160,6 +160,111 @@ extension View {
     }
 }
 
+// MARK: - Readable tints (Sufficient Contrast)
+
+/// Orange, green, yellow, teal, cyan and mint for text and icons. The system
+/// tints are too light to read in Light Mode (orange on white is 2.2:1, yellow
+/// 1.5:1); these use a darker shade there that keeps at least 4.5:1 (WCAG AA)
+/// on white, grouped and Mac window backgrounds, and the system tint in Dark
+/// Mode, where it already passes. Use them instead of `.orange` etc. as a
+/// foreground (the "lowContrastForeground" lint); fills may keep the tints.
+/// Declared on `ShapeStyle where Self == Color` (like SwiftUI's `.red`) so both
+/// `.foregroundColor(.readableOrange)` and `.foregroundStyle(.readableOrange)` work.
+extension ShapeStyle where Self == Color {
+    static var readableOrange: Color { ReadableTint.colors.orange }
+    static var readableGreen: Color { ReadableTint.colors.green }
+    static var readableYellow: Color { ReadableTint.colors.yellow }
+    static var readableTeal: Color { ReadableTint.colors.teal }
+    static var readableCyan: Color { ReadableTint.colors.cyan }
+    static var readableMint: Color { ReadableTint.colors.mint }
+}
+
+extension ReadableTint {
+    /// Built once.
+    static let colors = (
+        orange: readable(light: orange, dark: .orange),
+        green: readable(light: green, dark: .green),
+        yellow: readable(light: yellow, dark: .yellow),
+        teal: readable(light: teal, dark: .teal),
+        cyan: readable(light: cyan, dark: .cyan),
+        mint: readable(light: mint, dark: .mint)
+    )
+
+    private static func readable(light rgb: UInt32, dark: Color) -> Color {
+        let r = CGFloat((rgb >> 16) & 0xFF) / 255, g = CGFloat((rgb >> 8) & 0xFF) / 255, b = CGFloat(rgb & 0xFF) / 255
+        #if os(macOS)
+        let darkColor = NSColor(dark)
+        return Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+                ? darkColor
+                : NSColor(srgbRed: r, green: g, blue: b, alpha: 1)
+        })
+        #else
+        let darkColor = UIColor(dark)
+        return Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark ? darkColor : UIColor(red: r, green: g, blue: b, alpha: 1)
+        })
+        #endif
+    }
+}
+
+/// Text on a coloured badge: white where it reaches 4.5:1 against the fill,
+/// otherwise black if that reads better (white on orange is 2.2:1, black 9.5:1).
+/// The fill is measured as drawn — Light or Dark Mode, any opacity over the
+/// window background — so it works for badges whose colour is chosen at run time.
+struct ReadableTextOnFill: ViewModifier {
+    let fill: Color
+    @Environment(\.self) private var environment
+
+    func body(content: Content) -> some View {
+        let r = fill.resolve(in: environment)
+        let background: Float = environment.colorScheme == .dark ? 0.012 : 1   // ≈ #1C1C1E / white, linear
+        let a = max(0, min(1, r.opacity))
+        func mix(_ c: Float) -> Float { a * max(0, min(1, c)) + (1 - a) * background }
+        let luminance = 0.2126 * mix(r.linearRed) + 0.7152 * mix(r.linearGreen) + 0.0722 * mix(r.linearBlue)
+        return content.foregroundStyle(Self.textIsWhite(onLuminance: Double(luminance)) ? Color.white : Color.black)
+    }
+
+    /// White when it reaches 4.5:1 on a fill of this relative luminance, else
+    /// whichever of white and black has the higher contrast.
+    static func textIsWhite(onLuminance l: Double) -> Bool {
+        let onWhite = 1.05 / (l + 0.05), onBlack = (l + 0.05) / 0.05
+        return onWhite >= 4.5 || onWhite >= onBlack
+    }
+}
+
+extension View {
+    /// Readable text on a badge or capsule filled with `fill`.
+    func readableText(on fill: Color) -> some View {
+        modifier(ReadableTextOnFill(fill: fill))
+    }
+}
+
+/// The Light Mode shades of the readable tints (sRGB), kept as numbers so a
+/// test can check their contrast.
+enum ReadableTint {
+    static let orange: UInt32 = 0xB84000
+    static let green: UInt32 = 0x1B7A34
+    static let yellow: UInt32 = 0x8A6500
+    static let teal: UInt32 = 0x00727F
+    static let cyan: UInt32 = 0x006F94
+    static let mint: UInt32 = 0x00756F
+    static let all: [UInt32] = [orange, green, yellow, teal, cyan, mint]
+
+    /// WCAG 2.1 contrast ratio between two sRGB colours.
+    static func contrast(_ a: UInt32, _ b: UInt32) -> Double {
+        func luminance(_ c: UInt32) -> Double {
+            func channel(_ v: UInt32) -> Double {
+                let s = Double(v) / 255
+                return s <= 0.04045 ? s / 12.92 : pow((s + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * channel((c >> 16) & 0xFF) + 0.7152 * channel((c >> 8) & 0xFF) + 0.0722 * channel(c & 0xFF)
+        }
+        let (x, y) = (luminance(a), luminance(b))
+        return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+    }
+}
+
 // MARK: - Colors (Semantic)
 enum AppColors {
     // Primary colors
@@ -167,15 +272,15 @@ enum AppColors {
     static let secondary = Color.secondary
     
     // Status colors
-    static let success = Color.green
-    static let warning = Color.orange
+    static let success = Color.readableGreen
+    static let warning = Color.readableOrange
     static let error = Color.red
     static let info = Color.blue
-    
+
     // Email type colors
     static let sentEmail = Color.blue
-    static let receivedEmail = Color.green
-    static let draftEmail = Color.orange
+    static let receivedEmail = Color.readableGreen
+    static let draftEmail = Color.readableOrange
     
     // Background layers
     #if os(macOS)
@@ -810,7 +915,7 @@ struct EmptyStateView: View {
                 .font(.largeTitle)
                 .foregroundStyle(
                     .linearGradient(
-                        colors: [AppColors.primary.opacity(0.5), AppColors.primary.opacity(0.2)],
+                        colors: [AppColors.secondary, AppColors.secondary],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )

@@ -699,7 +699,7 @@ struct SettingsView: View {
                 if savedDataCleared {
                     Text("Saved data cleared successfully.")
                         .font(.caption)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
 
                 Button("Clear all temporary files") {
@@ -718,7 +718,7 @@ struct SettingsView: View {
                 if tempFilesCleared {
                     Text("Temporary files cleared.")
                         .font(.caption)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
 
                 Button("Reset all settings") {
@@ -738,7 +738,7 @@ struct SettingsView: View {
                 if settingsReset {
                     Text("Settings restored to defaults.")
                         .font(.caption)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             } header: {
                 Text("Maintenance")
@@ -787,7 +787,7 @@ struct SettingsView: View {
                 if allDataDeleted {
                     Text("All data has been deleted. Restart the app for a clean state.")
                         .font(.caption)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
 
                 if !compliance.termsAcceptedDateString.isEmpty {
@@ -920,7 +920,7 @@ struct SettingsView: View {
                 if tipsReset {
                     Label("Tips reset — they will appear again as you use the app.", systemImage: "checkmark.circle")
                         .font(Typography.caption1)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             } header: {
                 Label("Tips & Updates", systemImage: "sparkles")
@@ -956,7 +956,7 @@ struct SettingsView: View {
         HStack(spacing: Spacing.small) {
             Image(systemName: icon)
                 .scaledFont(size: 14)
-                .foregroundColor(.white)
+                .readableText(on: color)
                 .frame(width: 26, height: 26)
                 .background(color)
                 .clipShape(RoundedRectangle(cornerRadius: 6))
@@ -1053,10 +1053,10 @@ struct SettingsView: View {
                 if forensicManager.isEnabled {
                     HStack(spacing: Spacing.xSmall) {
                         Image(systemName: "shield.checkered")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Forensic Mode is active — Cloud AI is blocked to maintain chain of custody.")
                             .font(.caption)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                 } else {
                     Text("Cloud AI sends email content to external servers for analysis. Do not use with sensitive or privileged data.")
@@ -1095,7 +1095,7 @@ struct SettingsView: View {
                         if !cloudAI.apiKeyFor(.openAI).isEmpty {
                             Label("Key saved", systemImage: "checkmark.circle.fill")
                                 .font(Typography.caption2)
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         }
                     }
 
@@ -1127,7 +1127,7 @@ struct SettingsView: View {
                         if !cloudAI.apiKeyFor(.anthropic).isEmpty {
                             Label("Key saved", systemImage: "checkmark.circle.fill")
                                 .font(Typography.caption2)
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         }
                     }
                 } header: {
@@ -1156,7 +1156,7 @@ struct SettingsView: View {
                     if !apiKeyTestResult.isEmpty {
                         Text(apiKeyTestResult)
                             .font(Typography.caption1)
-                            .foregroundColor(apiKeyTestResult.contains("Success") ? .green : .red)
+                            .foregroundColor(apiKeyTestResult.contains("Success") ? .readableGreen : .red)
                     }
                 } header: {
                     Text("Connection Test")
@@ -1209,10 +1209,10 @@ struct SettingsView: View {
                 if forensicManager.isEnabled {
                     HStack(spacing: Spacing.xSmall) {
                         Image(systemName: "checkmark.shield.fill")
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                         Text("Active — hash checks, the audit log and evidence tags are on.")
                             .font(Typography.caption1)
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                     }
                 }
             } header: {
@@ -1225,7 +1225,7 @@ struct SettingsView: View {
                         .foregroundColor(.secondary)
                     Text("Disclaimer: Forensic features are analytical tools and have NOT been independently validated for court admissibility. Verify all outputs independently before use in legal proceedings.")
                         .font(.caption)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
             }
 
@@ -1277,7 +1277,7 @@ struct SettingsView: View {
                         Label(sourceVerifyResult.detail, systemImage: sourceVerifyResult.passed
                               ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
                             .font(Typography.caption1)
-                            .foregroundColor(sourceVerifyResult.passed ? .green : .red)
+                            .foregroundColor(sourceVerifyResult.passed ? .readableGreen : .red)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 } else {
@@ -1306,7 +1306,7 @@ struct SettingsView: View {
                     switch forensicManager.integrityStatus {
                     case .verified:
                         Label("Verified", systemImage: "checkmark.seal.fill")
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                             .font(.caption)
                     case .tampered(let detail):
                         Label("TAMPERED", systemImage: "exclamationmark.triangle.fill")
@@ -1374,7 +1374,7 @@ struct SettingsView: View {
                 if forensicDataCleared {
                     Text("Forensic data cleared.")
                         .font(.caption)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             } header: {
                 Text("Forensic Data")
@@ -1540,7 +1540,7 @@ struct SettingsView: View {
                     Section {
                         Text(collabManager.statusMessage)
                             .font(Typography.caption1)
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                     }
                 }
             }

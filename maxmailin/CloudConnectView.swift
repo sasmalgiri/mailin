@@ -25,7 +25,7 @@ struct GmailConnectView: View {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
                         .scaledFont(size: 22)
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .foregroundColor(AppColors.secondary)
                 }
                 .accessibilityLabel("Close")
                 .buttonStyle(.plain)
@@ -77,7 +77,7 @@ struct GmailConnectView: View {
                     } else {
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                                 .accessibilityHidden(true)
                             Text("Signed in as \(connector.userEmail)")
                                 .font(Typography.subheadline)
@@ -154,7 +154,7 @@ struct GmailConnectView: View {
                             VStack(spacing: Spacing.small) {
                                 HStack {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(.green)
+                                        .foregroundColor(.readableGreen)
                                     Text("Fetched \(fetchedEmails.count) emails")
                                         .font(Typography.subheadline)
                                         .fontWeight(.semibold)
@@ -232,7 +232,7 @@ struct OutlookConnectView: View {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
                         .scaledFont(size: 22)
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .foregroundColor(AppColors.secondary)
                 }
                 .accessibilityLabel("Close")
                 .buttonStyle(.plain)
@@ -284,7 +284,7 @@ struct OutlookConnectView: View {
                     } else {
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                                 .accessibilityHidden(true)
                             Text("Signed in as \(connector.userDisplayName)")
                                 .font(Typography.subheadline)
@@ -398,7 +398,7 @@ struct OutlookConnectView: View {
                             VStack(spacing: Spacing.small) {
                                 HStack {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(.green)
+                                        .foregroundColor(.readableGreen)
                                     Text("Fetched \(fetchedEmails.count) emails")
                                         .font(Typography.subheadline)
                                         .fontWeight(.semibold)
@@ -472,7 +472,7 @@ struct CloudConnectView: View {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
                         .scaledFont(size: 22)
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .foregroundColor(AppColors.secondary)
                 }
                 .accessibilityLabel("Close")
                 .buttonStyle(.plain)

@@ -74,7 +74,7 @@ struct GuidedSearchView: View {
                                 Label("\"None of these words\" needs at least one positive word, phrase or subject to exclude from.",
                                       systemImage: "info.circle")
                                     .font(.caption)
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                         }
                         .padding(.top, 6)

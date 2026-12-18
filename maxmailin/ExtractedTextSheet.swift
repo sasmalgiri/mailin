@@ -153,7 +153,7 @@ struct ExtractedTextSheet: View {
             } else {
                 ProgressView()
             }
-            if let openFailure { Text(openFailure).font(Typography.caption2).foregroundStyle(.orange) }
+            if let openFailure { Text(openFailure).font(Typography.caption2).foregroundStyle(.readableOrange) }
             HStack { Spacer(); Button(String(localized: "Close")) { dismiss() }.keyboardShortcut(.cancelAction) }
         }
         .padding(Spacing.large)

@@ -129,7 +129,7 @@ struct PracticalRecipesHome: View {
                     Text(kind.summary).font(Typography.caption1).foregroundColor(AppColors.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let note = kind.limitNote(policy) {
-                        Text(note).font(Typography.caption2).foregroundColor(.orange)
+                        Text(note).font(Typography.caption2).foregroundColor(.readableOrange)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -186,7 +186,7 @@ struct PracticalRecipeRunView: View {
         Form {
             Section {
                 Text(kind.summary).font(Typography.caption1).foregroundColor(AppColors.secondary)
-                if let note = kind.limitNote(policy) { Text(note).font(Typography.caption1).foregroundColor(.orange) }
+                if let note = kind.limitNote(policy) { Text(note).font(Typography.caption1).foregroundColor(.readableOrange) }
             }
             switch stage {
             case .choose: chooseStage
@@ -354,10 +354,10 @@ struct PracticalRecipeRunView: View {
                 LabeledContent(String(localized: "Matching messages"), value: preview.matches.formatted())
                 if preview.unresolved > 0 {
                     Text("\(preview.unresolved) more may match once their text is indexed; they are not included.")
-                        .font(Typography.caption1).foregroundColor(.orange)
+                        .font(Typography.caption1).foregroundColor(.readableOrange)
                 }
                 if let coverage = preview.coverage {
-                    Label(coverage, systemImage: "lock.doc").font(Typography.caption1).foregroundColor(.orange)
+                    Label(coverage, systemImage: "lock.doc").font(Typography.caption1).foregroundColor(.readableOrange)
                 }
                 Text("The matches are frozen now: mail imported later is not added to this run.")
                     .font(Typography.caption2).foregroundColor(AppColors.secondary)
@@ -497,7 +497,7 @@ struct PracticalRecipeRunView: View {
         if let result {
             Section {
                 Label(result.state.label, systemImage: result.isCompleted ? "checkmark.seal.fill" : "exclamationmark.circle")
-                    .foregroundColor(result.isCompleted ? .green : .orange)
+                    .foregroundColor(result.isCompleted ? .readableGreen : .readableOrange)
                     .font(Typography.callout)
                     .accessibilityIdentifier("recipe.result.state")
                 if !result.isCompleted {
@@ -552,7 +552,7 @@ struct RecipeFileBrowserView: View {
                             Text("\(c.family) · \(c.location) · \(c.subject)")
                                 .font(Typography.caption2).foregroundColor(AppColors.secondary).lineLimit(2)
                             if let state = c.state, state != ChildDocument.State.extracted.rawValue {
-                                Text(AttachmentChildrenList.stateLabel(state)).font(Typography.caption2).foregroundColor(.orange)
+                                Text(AttachmentChildrenList.stateLabel(state)).font(Typography.caption2).foregroundColor(.readableOrange)
                             }
                         }
                     }

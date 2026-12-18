@@ -62,7 +62,7 @@ private struct MailOutboxRow: View {
             Text(MailOutboxText.state(op.state))
                 .font(.callout.weight(.medium))
                 .accessibilityIdentifier("mail.outbox.state")
-            if let hold { Text(MailOutboxText.hold(hold)).font(.caption).foregroundStyle(.orange) }
+            if let hold { Text(MailOutboxText.hold(hold)).font(.caption).foregroundStyle(.readableOrange) }
             if case .accepted = op.state {
                 Text("Accepted means the provider took the message for delivery. It does not prove it reached the recipients.")
                     .font(.caption2).foregroundStyle(.secondary)

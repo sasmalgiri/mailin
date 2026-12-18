@@ -129,7 +129,7 @@ struct AIInsightsPageView: View {
                     .lineLimit(1)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(remaining == 0 ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+            .foregroundStyle(remaining == 0 ? AnyShapeStyle(.readableOrange) : AnyShapeStyle(.secondary))
             .help("The Free plan allows \(AIAssistantView.freeQueryLimit) Ask queries a day. Click to see plans.")
             .accessibilityIdentifier("aiInsights.freeQuota")
         }

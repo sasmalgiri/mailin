@@ -264,7 +264,7 @@ struct ImportQueueView: View {
 
     private func pausedBanner(_ reason: String) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "pause.circle.fill").foregroundStyle(.orange)
+            Image(systemName: "pause.circle.fill").foregroundStyle(.readableOrange)
             Text(reason)
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
@@ -342,11 +342,11 @@ struct ImportQueueView: View {
                 case .cancelled:
                     Text("Cancelled before it ran")
                         .font(.caption2)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.readableOrange)
                 case .stopped(let messages):
                     Text("Stopped by you after \(messages) messages — import this file again to resume from there")
                         .font(.caption2)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.readableOrange)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -462,9 +462,9 @@ struct ImportQueueView: View {
         case .failed:
             Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
         case .cancelled:
-            Image(systemName: "minus.circle").foregroundStyle(.orange)
+            Image(systemName: "minus.circle").foregroundStyle(.readableOrange)
         case .stopped:
-            Image(systemName: "stop.circle.fill").foregroundStyle(.orange)
+            Image(systemName: "stop.circle.fill").foregroundStyle(.readableOrange)
         }
     }
 

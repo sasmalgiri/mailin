@@ -1244,18 +1244,18 @@ struct InvestigationReportConfigSheet: View {
                     if savedSuccessfully {
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                             Text("Report saved. You can save it again, or generate another below.")
                                 .font(Typography.caption1)
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         }
                     } else if generatedPDFData != nil {
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                             Text("Report generated. Save it, or generate another.")
                                 .font(Typography.caption1)
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         }
                     }
 
@@ -1579,7 +1579,7 @@ struct SidebarSectionHeader: View {
             if let helpText {
                 Image(systemName: "questionmark.circle")
                     .font(.caption)
-                    .foregroundColor(AppColors.secondary.opacity(0.5))
+                    .foregroundColor(AppColors.secondary)
                     .help(helpText)
                     .accessibilityHidden(true)
             }

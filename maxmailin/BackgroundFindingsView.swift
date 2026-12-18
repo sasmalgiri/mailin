@@ -40,7 +40,7 @@ struct BackgroundFindingsView: View {
         HStack(spacing: Spacing.small) {
             Image(systemName: "shield.lefthalf.filled.badge.checkmark")
                 .font(.title2)
-                .foregroundStyle(.linearGradient(colors: [.red, .orange], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .foregroundStyle(.linearGradient(colors: [.red, .readableOrange], startPoint: .topLeading, endPoint: .bottomTrailing))
             VStack(alignment: .leading, spacing: 2) {
                 Text("Background Findings")
                     .font(.system(.title3, design: .rounded)).fontWeight(.bold)
@@ -77,7 +77,7 @@ struct BackgroundFindingsView: View {
             Text("Scanning \(emails.count) emails...")
                 .font(.subheadline).foregroundColor(.secondary)
             Text("Checking anomalies, phishing, PII, sentiment trends")
-                .font(.caption).foregroundColor(.secondary.opacity(0.7))
+                .font(.caption).foregroundColor(.secondary)
             Spacer()
         }
     }
@@ -87,7 +87,7 @@ struct BackgroundFindingsView: View {
             Spacer()
             Image(systemName: "shield.lefthalf.filled.badge.checkmark")
                 .font(.system(size: 48))
-                .foregroundStyle(.linearGradient(colors: [.green.opacity(0.5), .blue.opacity(0.5)], startPoint: .top, endPoint: .bottom))
+                .foregroundStyle(.linearGradient(colors: [.readableGreen.opacity(0.5), .blue.opacity(0.5)], startPoint: .top, endPoint: .bottom))
             Text("No Findings Yet")
                 .font(.system(.title2, design: .rounded)).fontWeight(.bold)
             Text(emails.isEmpty
@@ -221,7 +221,7 @@ struct BackgroundFindingsView: View {
                         .background(Capsule().fill(AppColors.backgroundSecondary))
                     Text(finding.timestamp, style: .relative)
                         .font(.system(size: 9))
-                        .foregroundColor(.secondary.opacity(0.7))
+                        .foregroundColor(.secondary)
                 }
             }
         }
@@ -235,7 +235,7 @@ struct BackgroundFindingsView: View {
         let label = severity >= 0.7 ? "High" : severity >= 0.4 ? "Medium" : "Low"
         return Text(label)
             .font(.system(size: 9, weight: .bold))
-            .foregroundColor(.white)
+            .readableText(on: severityColor(severity))
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(Capsule().fill(severityColor(severity)))
     }

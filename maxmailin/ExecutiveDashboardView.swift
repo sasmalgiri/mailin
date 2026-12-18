@@ -328,7 +328,7 @@ struct ExecutiveDashboardView: View {
                     )
                     .foregroundStyle(
                         .linearGradient(
-                            colors: [.green, .teal],
+                            colors: [.readableGreen, .readableTeal],
                             startPoint: .leading,
                             endPoint: .trailing
                         )

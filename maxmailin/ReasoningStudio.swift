@@ -319,7 +319,7 @@ struct ReasoningCaseEditorView: View {
             if let posted = model.postedDocumentNumber {
                 Label(posted, systemImage: "number.square")
                     .font(.caption.monospaced())
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.readableGreen)
             }
         }
         .padding(.horizontal)
@@ -345,7 +345,7 @@ struct ReasoningCaseEditorView: View {
                 Text(key.uppercased())
                     .font(.caption2.weight(.bold))
                     .frame(width: 52, alignment: .leading)
-                    .foregroundStyle(cell.isComplete ? Color.green : Color.orange)
+                    .foregroundStyle(cell.isComplete ? Color.readableGreen : Color.readableOrange)
                 TextField(cell.markedUnknown ? "UNKNOWN" : String(localized: "Answer from the evidence…"), text: Binding(
                     get: { model.cell(key).answer },
                     set: { model.fiveW[key, default: FiveWCell()].answer = $0 }
@@ -395,7 +395,7 @@ struct ReasoningCaseEditorView: View {
                     HStack {
                         Text("WHY \(idx + 1)")
                             .font(.caption2.weight(.bold))
-                            .foregroundStyle(why.unsupported ? Color.orange : Color.blue)
+                            .foregroundStyle(why.unsupported ? Color.readableOrange : Color.blue)
                             .frame(width: 52, alignment: .leading)
                         TextField("Because…", text: $why.statement)
                             .textFieldStyle(.roundedBorder)
@@ -416,7 +416,7 @@ struct ReasoningCaseEditorView: View {
                     }
                     if why.unsupported {
                         Text("This level is a conjecture — the chain stops being evidential here.")
-                            .font(.caption2).foregroundStyle(.orange)
+                            .font(.caption2).foregroundStyle(.readableOrange)
                             .padding(.leading, 56)
                     }
                 }
@@ -508,7 +508,7 @@ struct ReasoningCaseEditorView: View {
                         onSave(model)
                     } label: {
                         Image(systemName: model.confirmedCandidateID == cand.id ? "checkmark.seal.fill" : "seal")
-                            .foregroundStyle(model.confirmedCandidateID == cand.id ? Color.green : Color.secondary)
+                            .foregroundStyle(model.confirmedCandidateID == cand.id ? Color.readableGreen : Color.secondary)
                     }
                     .accessibilityLabel("Mark as YOUR confirmed root cause")
                     .buttonStyle(.plain)
@@ -572,7 +572,7 @@ struct ReasoningCaseEditorView: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             let blockers = model.postBlockers
             ForEach(blockers, id: \.self) { b in
-                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.orange)
+                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.readableOrange)
             }
             HStack {
                 Button { showPostConfirm = true } label: {

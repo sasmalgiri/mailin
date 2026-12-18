@@ -925,7 +925,7 @@ private struct MailRowView: View {
                     Text(row.subject.isEmpty ? String(localized: "(no subject)") : row.subject)
                         .font(.callout).lineLimit(1)
                     Spacer(minLength: 0)
-                    if row.isFlagged == true { Image(systemName: "flag.fill").font(.caption).foregroundStyle(.orange) }
+                    if row.isFlagged == true { Image(systemName: "flag.fill").font(.caption).foregroundStyle(.readableOrange) }
                     if row.hasAttachments { Image(systemName: "paperclip").font(.caption).foregroundStyle(.secondary) }
                 }
                 if !row.preview.isEmpty {

@@ -275,7 +275,7 @@ struct FactEvidenceEditorView: View {
             if let posted = model.postedDocumentNumber {
                 Label(posted, systemImage: "number.square")
                     .font(.caption.monospaced())
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.readableGreen)
             }
         }
         .padding(.horizontal)
@@ -373,7 +373,7 @@ struct FactEvidenceEditorView: View {
                     }
                 )) {
                     Text("Acknowledge as OPEN ITEM (no evidence yet — absence is not proof)")
-                        .font(.caption2).foregroundStyle(.orange)
+                        .font(.caption2).foregroundStyle(.readableOrange)
                 }
                 .toggleStyle(.switch)
                 .controlSize(.mini)
@@ -430,7 +430,7 @@ struct FactEvidenceEditorView: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             let blockers = model.postBlockers
             ForEach(blockers, id: \.self) { b in
-                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.orange)
+                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.readableOrange)
             }
             HStack {
                 Button {

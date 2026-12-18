@@ -77,7 +77,7 @@ struct ForensicSignalsView: View {
             if !tamper.isEmpty || missing != nil {
                 VStack(alignment: .leading, spacing: Spacing.xxSmall) {
                     ForEach((missing.map { [$0] } ?? []) + tamper, id: \.self) { s in
-                        Label(s, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.callout)
+                        Label(s, systemImage: "exclamationmark.triangle").foregroundStyle(.readableOrange).font(.callout)
                     }
                 }
             }
@@ -105,7 +105,7 @@ struct ForensicSignalsView: View {
                         Text(h.date.map { $0.ISO8601Format() } ?? String(localized: "no date")).font(.caption2.monospaced())
                         if let d = h.delay {
                             Text(d < 0 ? String(localized: "\(Int(-d)) s earlier than the previous hop") : String(localized: "+\(Int(d)) s"))
-                                .font(.caption2).foregroundStyle(d < -300 ? .orange : .secondary)
+                                .font(.caption2).foregroundStyle(d < -300 ? .readableOrange : .secondary)
                         }
                     }
                 }

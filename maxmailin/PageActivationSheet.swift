@@ -171,7 +171,7 @@ struct PageActivationSheet: View {
                 Label("This page is \(lockReason). It cannot be turned on here.",
                       systemImage: "lock.fill")
                     .font(Typography.callout)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
 
             ScrollView {

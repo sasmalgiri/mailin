@@ -185,7 +185,7 @@ struct ThreadStoryView: View {
                                 .lineLimit(1)
                             Text(String(member.plainBody.prefix(180)).replacingOccurrences(of: "\n", with: " "))
                                 .font(Typography.caption2)
-                                .foregroundColor(AppColors.secondary.opacity(0.8))
+                                .foregroundColor(AppColors.secondary)
                                 .lineLimit(2)
                         }
                         .padding(.bottom, Spacing.medium)

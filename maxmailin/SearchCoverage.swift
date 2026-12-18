@@ -182,7 +182,7 @@ struct SearchCoverageLine: View {
         HStack(spacing: 6) {
             Image(systemName: coverage.isUnavailable ? "exclamationmark.triangle" : "text.magnifyingglass")
                 .font(.caption2)
-                .foregroundStyle(coverage.isUnavailable ? .red : .orange)
+                .foregroundStyle(coverage.isUnavailable ? .red : .readableOrange)
             Text(coverage.summaryLine)
                 .font(.caption2)
                 .foregroundStyle(.secondary)

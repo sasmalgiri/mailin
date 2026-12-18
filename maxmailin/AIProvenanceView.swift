@@ -42,7 +42,7 @@ struct AIProvenanceView: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             HStack {
                 Image(systemName: "checkmark.shield")
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
                 Text("Verifiable AI provenance")
                     .font(Typography.headline)
                 Spacer()
@@ -217,7 +217,7 @@ struct AIProvenanceView: View {
                 .font(Typography.callout)
                 .foregroundColor(AppColors.secondary)
                 .frame(width: 150, alignment: .leading)
-            if let icon { Image(systemName: icon).foregroundColor(.green) }
+            if let icon { Image(systemName: icon).foregroundColor(.readableGreen) }
             Text(value)
                 .font(mono ? Typography.monoSmall : Typography.callout)
                 .foregroundColor(.primary)

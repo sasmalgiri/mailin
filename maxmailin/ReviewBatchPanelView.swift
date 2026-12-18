@@ -83,7 +83,7 @@ struct ReviewBatchPanelView: View {
             Spacer()
             Image(systemName: "rectangle.stack")
                 .font(.largeTitle)
-                .foregroundColor(AppColors.primary.opacity(0.4))
+                .foregroundColor(AppColors.secondary)
 
             Text("Create Review Batches")
                 .font(Typography.title2)
@@ -242,7 +242,7 @@ struct ReviewBatchPanelView: View {
                     .foregroundColor(AppColors.secondary)
                 Text("\(batch.pendingCount) pending")
                     .font(Typography.caption1)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
             .padding(.horizontal, Spacing.small)
             .padding(.top, Spacing.small)
@@ -255,11 +255,11 @@ struct ReviewBatchPanelView: View {
                         HStack {
                             if batch.reviewedIDs.contains(emailID) {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundColor(.readableGreen)
                                     .accessibilityLabel("Reviewed")
                             } else if batch.skippedIDs.contains(emailID) {
                                 Image(systemName: "forward.circle.fill")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                                     .accessibilityLabel("Skipped")
                             } else {
                                 Image(systemName: "circle")

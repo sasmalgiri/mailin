@@ -124,7 +124,7 @@ struct TopicClustersView: View {
             Spacer()
             Image(systemName: "circle.hexagongrid.fill")
                 .font(.system(size: 48))
-                .foregroundColor(AppColors.secondary.opacity(0.4))
+                .foregroundColor(AppColors.secondary)
             Text("Discover Email Topics")
                 .font(Typography.title3)
                 .fontWeight(.semibold)
@@ -159,7 +159,7 @@ struct TopicClustersView: View {
                 .foregroundColor(AppColors.secondary)
             Text("Using NLP sentence embeddings and k-means++ clustering")
                 .font(Typography.caption1)
-                .foregroundColor(AppColors.secondary.opacity(0.7))
+                .foregroundColor(AppColors.secondary)
             Spacer()
         }
     }

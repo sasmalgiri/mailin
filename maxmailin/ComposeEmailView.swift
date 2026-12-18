@@ -418,7 +418,7 @@ struct ComposeEmailView: View {
                     } else {
                         Image(systemName: "paperplane.circle.fill")
                             .font(.system(size: 28))
-                            .foregroundColor(vm.toField.trimmingCharacters(in: .whitespaces).isEmpty ? AppColors.secondary.opacity(0.4) : AppColors.primary)
+                            .foregroundColor(vm.toField.trimmingCharacters(in: .whitespaces).isEmpty ? AppColors.secondary : AppColors.primary)
                     }
                 }
                 .accessibilityLabel("Send")

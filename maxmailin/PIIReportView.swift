@@ -100,7 +100,7 @@ struct PIIReportView: View {
                     if !isScanning && !findings.isEmpty {
                         Text("Automated pattern detection — some entries may not be correct. Use AI Clean-up or Export CSV to review.")
                             .font(Typography.caption2)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                 }
                 Spacer()
@@ -185,7 +185,7 @@ struct PIIReportView: View {
                 Spacer()
                 VStack(spacing: Spacing.small) {
                     Image(systemName: "checkmark.shield")
-                        .font(.largeTitle).foregroundColor(.green)
+                        .font(.largeTitle).foregroundColor(.readableGreen)
                     Text("No personally identifiable information detected in the \(scannedCount) scanned email(s).")
                         .font(Typography.callout)
                         .foregroundColor(AppColors.secondary)
@@ -203,7 +203,7 @@ struct PIIReportView: View {
                         Label("Large filter — the first \(Self.scanCap) emails were scanned. Narrow the filter to cover the rest.",
                               systemImage: "info.circle")
                             .font(Typography.caption1)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                     ForEach(grouped, id: \.type) { group in
                         Section {
@@ -243,7 +243,7 @@ struct PIIReportView: View {
                                 Spacer()
                                 Text("risk \(String(format: "%.0f", group.type.baseRisk))/10")
                                     .font(Typography.caption2)
-                                    .foregroundColor(group.type.baseRisk >= 7 ? .red : (group.type.baseRisk >= 4 ? .orange : AppColors.secondary))
+                                    .foregroundColor(group.type.baseRisk >= 7 ? .red : (group.type.baseRisk >= 4 ? .readableOrange : AppColors.secondary))
                             }
                         }
                     }

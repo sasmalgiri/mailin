@@ -49,7 +49,7 @@ struct OpenPGPKeysSection: View {
                     .accessibilityIdentifier("health.openpgp.note")
             }
             ForEach(rejected, id: \.self) { reason in
-                Text(reason).font(.caption2).foregroundStyle(.orange)
+                Text(reason).font(.caption2).foregroundStyle(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

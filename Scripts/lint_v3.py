@@ -30,6 +30,8 @@ LINE_RULES = {
     "silentUserWrite":      r"try\?\s+[^\n]*\.write\(to:\s*url\b",
     "unmanagedSavePanel":   r"\bNSSavePanel\(\)",
     "fixedFontSize":        r"\.system\(size:",
+    "lowContrastForeground": r"\.foreground(?:Color|Style)\([^)\n]*(?<![\w.])(?:Color)?\.(?:orange|green|yellow|teal|cyan|mint)\b",
+    "fadedText":            r"\.foreground(?:Color|Style)\([^\n]*(?:secondary|primary)\.opacity\(",
 }
 # Pair rules: a line matching `first` with a line matching `second` within N lines after it.
 PAIR_RULES = {

@@ -95,7 +95,7 @@ struct ArchiveLocationView: View {
                     volume and relaunch to use the moved archive.
                     """, systemImage: "externaldrive.badge.exclamationmark")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("archive.location.fallbackBanner")
             }
@@ -122,7 +122,7 @@ struct ArchiveLocationView: View {
                         so keep that file where it was imported from. \(deferredBodies == 1 ? "Its" : "Their") text is not searchable.
                         """, systemImage: "exclamationmark.triangle")
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.readableOrange)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } else {
@@ -150,7 +150,7 @@ struct ArchiveLocationView: View {
                 Label(message, systemImage: verdict.isUsable
                       ? "exclamationmark.triangle" : "xmark.octagon")
                     .font(.caption)
-                    .foregroundStyle(verdict.isUsable ? .orange : .red)
+                    .foregroundStyle(verdict.isUsable ? .readableOrange : .red)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -198,7 +198,7 @@ struct ArchiveLocationView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 } else if ImportQueue.shared.isActive {
                     Label("An import is running. Let it finish or cancel it before moving the archive.", systemImage: "clock")
-                        .font(.caption).foregroundStyle(.orange)
+                        .font(.caption).foregroundStyle(.readableOrange)
                 } else if isRelocating, let progress = relocationProgress {
                     ProgressView(value: Double(progress.done), total: Double(max(progress.total, 1)))
                     Text("\(bytes(progress.done)) of \(bytes(progress.total)) copied — verifying follows")
@@ -212,7 +212,7 @@ struct ArchiveLocationView: View {
             }
             if let receipt = relocationReceipt {
                 Label(receipt.summary, systemImage: "checkmark.seal.fill")
-                    .font(.caption).foregroundStyle(.green)
+                    .font(.caption).foregroundStyle(.readableGreen)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("archive.location.moveReceipt")
             }

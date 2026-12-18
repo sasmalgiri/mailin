@@ -657,7 +657,7 @@ struct LegalReviewWorkspaceView: View {
                 HStack(spacing: 6) {
                     Image(systemName: aiSuggestions.values.contains(where: { $0 != .notPrivileged })
                           ? "exclamationmark.shield.fill" : "checkmark.shield.fill")
-                        .foregroundColor(aiSuggestions.values.contains(where: { $0 != .notPrivileged }) ? .orange : .green)
+                        .foregroundColor(aiSuggestions.values.contains(where: { $0 != .notPrivileged }) ? .readableOrange : .readableGreen)
                     Text(msg)
                         .font(.system(size: 10))
                         .lineLimit(2)
@@ -852,7 +852,7 @@ struct LegalReviewWorkspaceView: View {
                 .frame(width: 95, alignment: .leading)
 
             if issues.isEmpty {
-                Text("—").font(.system(size: 9)).foregroundColor(.secondary.opacity(0.3))
+                Text("—").font(.system(size: 9)).foregroundColor(.secondary)
                     .frame(width: 80, alignment: .leading)
             } else {
                 Text("\(issues.count)")
@@ -874,7 +874,7 @@ struct LegalReviewWorkspaceView: View {
                 Text(bates).font(.system(size: 9, weight: .medium, design: .monospaced)).foregroundColor(.purple)
                     .frame(width: 80, alignment: .trailing).lineLimit(1)
             } else {
-                Text("—").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary.opacity(0.3))
+                Text("—").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
                     .frame(width: 80, alignment: .trailing)
             }
         }
@@ -917,7 +917,7 @@ struct LegalReviewWorkspaceView: View {
             Divider()
             Text(String(email.plainBody.prefix(800)))
                 .font(.system(size: 10))
-                .foregroundColor(.primary.opacity(0.85))
+                .foregroundColor(.secondary)
                 .lineLimit(12)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1193,8 +1193,8 @@ struct LegalReviewWorkspaceView: View {
             if let flags = forensicManager.privilegeFlags[email.id], !flags.isEmpty {
                 ForEach(flags, id: \.self) { flag in
                     HStack(spacing: 4) {
-                        Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 8)).foregroundColor(.orange)
-                        Text(flag).font(.system(size: 9)).foregroundColor(.orange)
+                        Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 8)).foregroundColor(.readableOrange)
+                        Text(flag).font(.system(size: 9)).foregroundColor(.readableOrange)
                     }
                 }
             } else {
@@ -1345,16 +1345,16 @@ struct LegalReviewWorkspaceView: View {
                 .help("Personally Identifiable Information found in this email — names, phone numbers, addresses, SSNs, etc. that may need redaction before production")
             if emailPII.isEmpty {
                 HStack(spacing: 4) {
-                    Image(systemName: "checkmark.shield").font(.system(size: 9)).foregroundColor(.green)
-                    Text("No PII detected").font(.system(size: 9)).foregroundColor(.green)
+                    Image(systemName: "checkmark.shield").font(.system(size: 9)).foregroundColor(.readableGreen)
+                    Text("No PII detected").font(.system(size: 9)).foregroundColor(.readableGreen)
                 }
             } else {
                 ForEach(emailPII) { finding in
                     HStack(spacing: 4) {
                         Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 8))
-                            .foregroundColor(finding.contextualRiskScore > 7 ? .red : .orange)
+                            .foregroundColor(finding.contextualRiskScore > 7 ? .red : .readableOrange)
                         Text(LocalizedStringKey(finding.type.rawValue)).font(.system(size: 9, weight: .semibold))
-                            .foregroundColor(finding.contextualRiskScore > 7 ? .red : .orange)
+                            .foregroundColor(finding.contextualRiskScore > 7 ? .red : .readableOrange)
                         Text(finding.value.prefix(20) + (finding.value.count > 20 ? "..." : ""))
                             .font(.system(size: 8, design: .monospaced)).foregroundColor(.secondary)
                         Spacer()
@@ -1387,8 +1387,8 @@ struct LegalReviewWorkspaceView: View {
             } else {
                 if !orgNeighbors.isEmpty {
                     HStack(spacing: 4) {
-                        Image(systemName: "building.2").font(.system(size: 8)).foregroundColor(.orange)
-                        Text("Orgs:").font(.system(size: 9, weight: .medium)).foregroundColor(.orange)
+                        Image(systemName: "building.2").font(.system(size: 8)).foregroundColor(.readableOrange)
+                        Text("Orgs:").font(.system(size: 9, weight: .medium)).foregroundColor(.readableOrange)
                         Text(orgNeighbors.map(\.label).joined(separator: ", "))
                             .font(.system(size: 9)).foregroundColor(.secondary).lineLimit(2)
                     }
@@ -1402,7 +1402,7 @@ struct LegalReviewWorkspaceView: View {
                     }
                 }
                 Text("\(neighbors.count) total connections")
-                    .font(.system(size: 8)).foregroundColor(.cyan)
+                    .font(.system(size: 8)).foregroundColor(.readableCyan)
             }
         }
         .padding(8)
@@ -1433,7 +1433,7 @@ struct LegalReviewWorkspaceView: View {
                             Image(systemName: anomaly.type.icon).font(.system(size: 7))
                             Text(LocalizedStringKey(anomaly.type.rawValue)).font(.system(size: 8, weight: .medium))
                         }
-                        .foregroundColor(anomaly.severity > 0.7 ? .red : anomaly.severity > 0.4 ? .orange : .yellow)
+                        .foregroundColor(anomaly.severity > 0.7 ? .red : anomaly.severity > 0.4 ? .readableOrange : .readableYellow)
                         .padding(.horizontal, 5).padding(.vertical, 2)
                         .background((anomaly.severity > 0.7 ? Color.red : anomaly.severity > 0.4 ? .orange : .yellow).opacity(0.1))
                         .cornerRadius(4)
@@ -1455,8 +1455,8 @@ struct LegalReviewWorkspaceView: View {
             }
             if custodianManager.isUnderLegalHold(email.id) {
                 HStack(spacing: 3) {
-                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.orange)
-                    Text("Under Legal Hold").font(.system(size: 10, weight: .medium)).foregroundColor(.orange)
+                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.readableOrange)
+                    Text("Under Legal Hold").font(.system(size: 10, weight: .medium)).foregroundColor(.readableOrange)
                 }
             }
             legalHoldBadge(email)
@@ -1473,14 +1473,14 @@ struct LegalReviewWorkspaceView: View {
         let classification = privilegeClassifications.first { $0.id == email.id }
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
-                Image(systemName: "brain").font(.system(size: 9)).foregroundColor(.teal)
+                Image(systemName: "brain").font(.system(size: 9)).foregroundColor(.readableTeal)
                 Text("AI Privilege Prediction").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
                     .help("The app's AI analyzed this email and predicts whether it's privileged — use this as a suggestion, but always verify with your own judgment")
                 Spacer()
                 if let cls = classification {
                     Text(LocalizedStringKey(cls.confidenceLevel.rawValue))
                         .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(cls.confidenceLevel == .high ? .green : cls.confidenceLevel == .medium ? .orange : .red)
+                        .foregroundColor(cls.confidenceLevel == .high ? .readableGreen : cls.confidenceLevel == .medium ? .readableOrange : .red)
                         .padding(.horizontal, 5).padding(.vertical, 2)
                         .background((cls.confidenceLevel == .high ? Color.green : cls.confidenceLevel == .medium ? .orange : .red).opacity(0.1))
                         .cornerRadius(3)
@@ -1506,7 +1506,7 @@ struct LegalReviewWorkspaceView: View {
                     } label: {
                         Text("Accept")
                             .font(.system(size: 9, weight: .semibold))
-                            .foregroundColor(.white)
+                            .readableText(on: Color.teal)
                             .padding(.horizontal, 8).padding(.vertical, 3)
                             .background(Capsule().fill(.teal))
                     }
@@ -1519,7 +1519,7 @@ struct LegalReviewWorkspaceView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(cls.reasons.prefix(4), id: \.self) { reason in
                             HStack(spacing: 3) {
-                                Image(systemName: "arrow.right.circle.fill").font(.system(size: 7)).foregroundColor(.teal)
+                                Image(systemName: "arrow.right.circle.fill").font(.system(size: 7)).foregroundColor(.readableTeal)
                                 Text(reason).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
                             }
                         }
@@ -1540,14 +1540,14 @@ struct LegalReviewWorkspaceView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 4) {
                     Image(systemName: "exclamationmark.lock.fill").font(.system(size: 9))
-                        .foregroundColor(hold.severity > 0.85 ? .red : .orange)
+                        .foregroundColor(hold.severity > 0.85 ? .red : .readableOrange)
                     Text(LocalizedStringKey(hold.holdType.rawValue))
                         .font(.system(size: 10, weight: .semibold))
-                        .foregroundColor(hold.severity > 0.85 ? .red : .orange)
+                        .foregroundColor(hold.severity > 0.85 ? .red : .readableOrange)
                     Spacer()
                     Text("Severity: \(String(format: "%.0f%%", hold.severity * 100))")
                         .font(.system(size: 8, weight: .bold, design: .monospaced))
-                        .foregroundColor(hold.severity > 0.85 ? .red : .orange)
+                        .foregroundColor(hold.severity > 0.85 ? .red : .readableOrange)
                         .help("Legal hold severity — higher percentages indicate stronger hold obligation signals")
                 }
                 Text(hold.snippet)
@@ -1580,13 +1580,13 @@ struct LegalReviewWorkspaceView: View {
                     HStack(spacing: 8) {
                         HStack(spacing: 2) {
                             Text("Privileged:").font(.system(size: 9)).foregroundColor(.secondary)
-                            Text("\(c.privilegedCount)").font(.system(size: 9, weight: .bold)).foregroundColor(.orange)
+                            Text("\(c.privilegedCount)").font(.system(size: 9, weight: .bold)).foregroundColor(.readableOrange)
                         }
                         HStack(spacing: 2) {
                             Text("Privilege Rate:").font(.system(size: 9)).foregroundColor(.secondary)
                             Text(String(format: "%.0f%%", c.privilegeRate * 100))
                                 .font(.system(size: 9, weight: .bold))
-                                .foregroundColor(c.privilegeRate > 0.5 ? .red : c.privilegeRate > 0.2 ? .orange : .green)
+                                .foregroundColor(c.privilegeRate > 0.5 ? .red : c.privilegeRate > 0.2 ? .readableOrange : .readableGreen)
                                 .help("Percentage of this custodian's emails that contain privilege indicators")
                         }
                     }
@@ -1697,7 +1697,7 @@ struct LegalReviewWorkspaceView: View {
                 }
             } else {
                 HStack(spacing: 4) {
-                    Image(systemName: "sparkles").font(.system(size: 9)).foregroundColor(.secondary.opacity(0.5))
+                    Image(systemName: "sparkles").font(.system(size: 9)).foregroundColor(.secondary)
                     Text("Run AI Scan to get suggestions")
                         .font(.system(size: 9)).foregroundColor(.secondary)
                 }
@@ -1738,7 +1738,7 @@ struct LegalReviewWorkspaceView: View {
 
             if emailAudit.isEmpty {
                 Text("No changes recorded yet")
-                    .font(.system(size: 9)).foregroundColor(.secondary.opacity(0.5))
+                    .font(.system(size: 9)).foregroundColor(.secondary)
             } else {
                 ForEach(Array(emailAudit.suffix(5).reversed().enumerated()), id: \.offset) { _, entry in
                     HStack(spacing: 4) {
@@ -1746,7 +1746,7 @@ struct LegalReviewWorkspaceView: View {
                         Text(entry.field).font(.system(size: 9, weight: .medium))
                         Text(entry.oldValue).font(.system(size: 8)).foregroundColor(.red).strikethrough()
                         Image(systemName: "arrow.right").font(.system(size: 7)).foregroundColor(.secondary)
-                        Text(entry.newValue).font(.system(size: 8, weight: .semibold)).foregroundColor(.green)
+                        Text(entry.newValue).font(.system(size: 8, weight: .semibold)).foregroundColor(.readableGreen)
                         Spacer()
                         Text(entry.date, style: .time).font(.system(size: 7)).foregroundColor(.secondary)
                     }
@@ -1796,7 +1796,7 @@ struct LegalReviewWorkspaceView: View {
     private func legalGuideRow(icon: String, text: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon).font(.system(size: 10)).foregroundColor(.indigo)
-            Text(text).font(.system(size: 10)).foregroundColor(.primary.opacity(0.7))
+            Text(text).font(.system(size: 10)).foregroundColor(.secondary)
         }
     }
 
@@ -1900,7 +1900,7 @@ struct LegalReviewWorkspaceView: View {
             if let note = legalSaveError ?? legalExportStatus {
                 Text(note)
                     .font(.system(size: 10, weight: .medium))
-                    .foregroundColor(legalSaveError != nil ? .orange : .secondary)
+                    .foregroundColor(legalSaveError != nil ? .readableOrange : .secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Spacing.small)
                     .padding(.vertical, 3)
@@ -1929,10 +1929,10 @@ struct LegalReviewWorkspaceView: View {
                 Divider().frame(height: 12)
 
                 Text("\(responsive) responsive")
-                    .font(.system(size: 9)).foregroundColor(.green)
+                    .font(.system(size: 9)).foregroundColor(.readableGreen)
                     .help("Documents marked as responsive (relevant) to the legal matter")
                 Text("\(privileged) privileged")
-                    .font(.system(size: 9)).foregroundColor(.orange)
+                    .font(.system(size: 9)).foregroundColor(.readableOrange)
                     .help("Documents protected by legal privilege (attorney-client, work product, etc.)")
 
                 Spacer()
@@ -1954,7 +1954,7 @@ struct LegalReviewWorkspaceView: View {
             Text("\(count)").font(.system(size: 8, weight: .bold, design: .monospaced))
             Text(label).font(.system(size: 7))
         }
-        .foregroundColor(count > 0 ? color : .secondary.opacity(0.5))
+        .foregroundColor(count > 0 ? color : .secondary)
         .help("\(label): \(count) document\(count == 1 ? "" : "s") with this privilege designation")
     }
 
@@ -1986,7 +1986,7 @@ struct LegalReviewWorkspaceView: View {
                 }
                 if manualPrivileged.isEmpty {
                     VStack(spacing: 8) {
-                        Image(systemName: "lock.shield").font(.largeTitle).foregroundColor(.secondary.opacity(0.3))
+                        Image(systemName: "lock.shield").font(.largeTitle).foregroundColor(.secondary)
                         Text("No privileged documents").foregroundColor(.secondary)
                     }
                     .frame(maxHeight: .infinity)
@@ -2042,7 +2042,7 @@ struct LegalReviewWorkspaceView: View {
                             .foregroundColor(.indigo)
                             .lineLimit(3)
                         if let note = legalNotes[entry.id], !note.isEmpty {
-                            Text("Reviewer Note: \(note)").font(.system(size: 9)).foregroundColor(.teal).lineLimit(2)
+                            Text("Reviewer Note: \(note)").font(.system(size: 9)).foregroundColor(.readableTeal).lineLimit(2)
                         }
                     }
                     .padding(.vertical, 3)

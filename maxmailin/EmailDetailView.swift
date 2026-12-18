@@ -422,7 +422,7 @@ struct EmailDetailView: View {
                         Text(action.1)
                             .scaledFont(size: 11, weight: .medium)
                     }
-                    .foregroundColor(AppColors.primary.opacity(0.8))
+                    .foregroundColor(AppColors.secondary)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(AppColors.secondary.opacity(0.06))
@@ -868,7 +868,7 @@ struct EmailDetailView: View {
     private var evidenceTagBar: some View {
         HStack(spacing: Spacing.small) {
             Image(systemName: "shield.checkered")
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
                 .font(.footnote)
 
             Text("Evidence:")
@@ -962,7 +962,7 @@ struct EmailDetailView: View {
                     Image(systemName: showForensicHeaders ? "chevron.down" : "chevron.right")
                         .font(.caption)
                     Image(systemName: "network")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                     Text("Forensic Header Analysis")
                         .font(Typography.headline)
                     Spacer()
@@ -1021,7 +1021,7 @@ struct EmailDetailView: View {
                 Text("\(indicators.count) notice")
                     .font(.caption2)
             }
-            .foregroundColor(.orange)
+            .foregroundColor(.readableOrange)
         }
     }
 
@@ -1035,11 +1035,11 @@ struct EmailDetailView: View {
             if indicators.isEmpty {
                 HStack(spacing: 4) {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                         .font(.caption)
                     Text("No spoofing indicators detected")
                         .font(Typography.caption1)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             } else {
                 ForEach(indicators) { indicator in
@@ -1098,7 +1098,7 @@ struct EmailDetailView: View {
                     }
                     Image(systemName: node.children.isEmpty ? "doc" : "folder")
                         .font(.caption2)
-                        .foregroundColor(node.children.isEmpty ? .secondary : .orange)
+                        .foregroundColor(node.children.isEmpty ? .secondary : .readableOrange)
                     Text(node.contentType)
                         .font(.system(.caption, design: .monospaced))
                     if let filename = node.filename {
@@ -1179,7 +1179,7 @@ struct EmailDetailView: View {
                 .foregroundColor(.secondary)
             Text(value)
                 .font(.system(.caption, design: .monospaced)).fontWeight(.semibold)
-                .foregroundColor(value == "pass" ? .green : value == "fail" ? .red : .orange)
+                .foregroundColor(value == "pass" ? .readableGreen : value == "fail" ? .red : .readableOrange)
                 .padding(.horizontal, 4)
                 .padding(.vertical, 1)
                 .background(
@@ -1206,7 +1206,7 @@ struct EmailDetailView: View {
                         Text("\(index + 1)")
                             .font(.system(.caption, design: .monospaced)).fontWeight(.bold)
                             .frame(width: 18)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
 
                         VStack(alignment: .leading, spacing: 1) {
                             if !hop.from.isEmpty {
@@ -1301,7 +1301,7 @@ struct EmailDetailView: View {
                 if RawSourceProvenance.label(for: shown.rawSource).isReconstructed {
                     Text("These hashes are of the reconstructed source, not of captured wire bytes.")
                         .font(.system(.caption2, design: .monospaced))
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                         .accessibilityIdentifier("detail.hashes.reconstructed")
                 }
             }

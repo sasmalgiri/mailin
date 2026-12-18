@@ -363,7 +363,7 @@ struct ArchiveSidebarView: View {
                                     // A6: this source is not fully searchable yet.
                                     Image(systemName: "text.magnifyingglass")
                                         .font(.caption2)
-                                        .foregroundStyle(.orange)
+                                        .foregroundStyle(.readableOrange)
                                         .accessibilityLabel("\(cov.indexed) of \(cov.committed) messages searchable")
                                 }
                             }

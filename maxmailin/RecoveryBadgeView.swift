@@ -21,7 +21,7 @@ struct RecoveryBadgeView: View {
             if let info {
                 HStack(alignment: .top, spacing: Spacing.xSmall) {
                     Image(systemName: "arrow.counterclockwise.circle.fill")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.readableOrange)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: Spacing.xxxSmall) {
                         Text(Self.title(info.state))
@@ -33,7 +33,7 @@ struct RecoveryBadgeView: View {
                         if info.partial {
                             Text("Partly recovered: some parts of this email could not be read back.")
                                 .font(.caption)
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(.readableOrange)
                         }
                     }
                     Spacer(minLength: 0)

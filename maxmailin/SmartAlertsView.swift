@@ -63,7 +63,7 @@ struct SmartAlertsView: View {
                         .font(Typography.caption1)
                 } icon: {
                     Image(systemName: "bell.badge.fill")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
                 .padding(Spacing.xSmall)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -119,7 +119,7 @@ struct SmartAlertsView: View {
                 Text(alert.severity.rawValue.uppercased())
                     .font(Typography.caption2)
                     .fontWeight(.bold)
-                    .foregroundColor(.white)
+                    .readableText(on: severityColor(alert.severity))
                     .padding(.horizontal, Spacing.xSmall)
                     .padding(.vertical, 2)
                     .background(severityColor(alert.severity))

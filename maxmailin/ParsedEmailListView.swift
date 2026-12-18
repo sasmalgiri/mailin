@@ -424,7 +424,7 @@ struct ParsedEmailListView: View {
         if let notice = model.searchNotice {
             Label(notice, systemImage: "exclamationmark.triangle.fill")
                 .font(.caption)
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
                 .accessibilityLabel("Search notice: \(notice)")
         }
 
@@ -483,7 +483,8 @@ struct ParsedEmailListView: View {
                                   systemImage: personaManager.config.showAnalyticsProminent ? "sparkle.magnifyingglass" : "chart.bar.xaxis")
                                 .font(personaManager.config.showAnalyticsProminent ? .footnote : .caption)
                                 .fontWeight(.semibold)
-                                .foregroundColor(.white)
+                                // White on purple→blue; black on the light orange→pink fill.
+                                .foregroundStyle(personaManager.config.showAnalyticsProminent ? Color.white : Color.black)
                                 .padding(.horizontal, personaManager.config.showAnalyticsProminent ? 14 : 10)
                                 .padding(.vertical, personaManager.config.showAnalyticsProminent ? 7 : 5)
                                 .background(
@@ -880,7 +881,7 @@ struct ParsedEmailListView: View {
                     } else {
                         Image(systemName: "questionmark.circle")
                             .font(.caption2)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Couldn't find filters in that — try naming a person, topic, or time period")
                             .font(Typography.caption2)
                             .foregroundColor(AppColors.secondary)
@@ -895,7 +896,7 @@ struct ParsedEmailListView: View {
             if let notice = model.searchNotice {
                 Label(notice, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .padding(.horizontal, Spacing.small)
                     .accessibilityLabel("Search notice: \(notice)")
             }
@@ -1890,7 +1891,7 @@ struct ParsedEmailListView: View {
                     Text("Priv Scan")
                         .scaledFont(size: 9, weight: .medium)
                 }
-                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .orange)
+                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .readableOrange)
             }
             .buttonStyle(.plain)
             .help("Scan the list for attorney-client and legal-privilege signals — flagged emails then show under the Privileged chip")
@@ -2032,12 +2033,12 @@ struct ParsedEmailListView: View {
                     Text("Priv?")
                         .scaledFont(size: 8, weight: .medium)
                 }
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
                 .frame(width: 68, alignment: .leading)
             } else {
                 Text("—")
                     .scaledFont(size: 9)
-                    .foregroundColor(.secondary.opacity(0.3))
+                    .foregroundColor(.secondary)
                     .frame(width: 68, alignment: .leading)
             }
 
@@ -2050,19 +2051,19 @@ struct ParsedEmailListView: View {
             } else {
                 Text("—")
                     .scaledFont(size: 9, design: .monospaced)
-                    .foregroundColor(.secondary.opacity(0.3))
+                    .foregroundColor(.secondary)
                     .frame(width: 90, alignment: .leading)
             }
 
             if risk.score > 0 {
                 Text("\(risk.score)")
                     .scaledFont(size: 9, weight: .bold, design: .monospaced)
-                    .foregroundColor(risk.score >= 75 ? .red : risk.score >= 55 ? .orange : risk.score >= 20 ? .yellow : .green)
+                    .foregroundColor(risk.score >= 75 ? .red : risk.score >= 55 ? .readableOrange : risk.score >= 20 ? .readableYellow : .readableGreen)
                     .frame(width: 42, alignment: .center)
             } else {
                 Text("0")
                     .scaledFont(size: 9, design: .monospaced)
-                    .foregroundColor(.green.opacity(0.6))
+                    .foregroundColor(.readableGreen.opacity(0.6))
                     .frame(width: 42, alignment: .center)
             }
 
@@ -2102,7 +2103,7 @@ struct ParsedEmailListView: View {
                 if isHeld {
                     Image(systemName: "lock.shield.fill")
                         .scaledFont(size: 8)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
                 if isQCSample {
                     Image(systemName: "dice.fill")
@@ -2112,11 +2113,11 @@ struct ParsedEmailListView: View {
                 if isReviewed {
                     Image(systemName: "checkmark.circle.fill")
                         .scaledFont(size: 8)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 } else {
                     Image(systemName: "circle")
                         .scaledFont(size: 8)
-                        .foregroundColor(.secondary.opacity(0.3))
+                        .foregroundColor(.secondary)
                 }
             }
             .frame(width: 72, alignment: .center)
@@ -2247,7 +2248,7 @@ struct ParsedEmailListView: View {
                         Text("\(forensicManager.privilegeFlags.count) privilege flags")
                             .scaledFont(size: 9)
                     }
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .help("Emails auto-detected as potentially privileged (attorney-client, work product, etc.)")
                 }
 
@@ -2283,7 +2284,7 @@ struct ParsedEmailListView: View {
             Text("\(count)").scaledFont(size: 8, weight: .bold, design: .monospaced)
             Text(label).scaledFont(size: 7)
         }
-        .foregroundColor(count > 0 ? color : .secondary.opacity(0.5))
+        .foregroundColor(count > 0 ? color : .secondary)
     }
 
     private func inboxKeyBadge(_ key: String, label: String, color: Color) -> some View {
@@ -2360,7 +2361,7 @@ struct ParsedEmailListView: View {
                     Spacer()
                     Text("\(stats.privilegeFlagged)")
                         .fontWeight(.semibold)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
                 .scaledFont(size: 11)
             }
@@ -2632,7 +2633,7 @@ struct ParsedEmailListView: View {
                 } else {
                     Image(systemName: "tag")
                         .scaledFont(size: 9)
-                        .foregroundColor(.secondary.opacity(0.4))
+                        .foregroundColor(.secondary)
                         .help("No evidence tag")
                 }
 
@@ -2651,7 +2652,7 @@ struct ParsedEmailListView: View {
             if model.isPinned(email.id) {
                 Image(systemName: "star.fill")
                     .font(.caption2)
-                    .foregroundColor(.yellow)
+                    .foregroundColor(.readableYellow)
                     .help("Pinned")
             }
 
@@ -2664,7 +2665,7 @@ struct ParsedEmailListView: View {
             } else if priority == .medium {
                 Image(systemName: "exclamationmark.circle.fill")
                     .font(Typography.caption2)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .help("Medium priority")
             }
 
@@ -2681,14 +2682,14 @@ struct ParsedEmailListView: View {
                     .padding(.horizontal, 4)
                     .padding(.vertical, 1)
                     .background(score > 0.7 ? Color.green.opacity(0.15) : score < 0.3 ? Color.red.opacity(0.15) : Color.orange.opacity(0.15))
-                    .foregroundColor(score > 0.7 ? .green : score < 0.3 ? .red : .orange)
+                    .foregroundColor(score > 0.7 ? .readableGreen : score < 0.3 ? .red : .readableOrange)
                     .cornerRadius(3)
             }
 
             if custodianManager.isUnderLegalHold(email.id) {
                 Image(systemName: "lock.shield.fill")
                     .font(.caption2)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .help("Under legal hold")
             }
 
@@ -3058,7 +3059,7 @@ struct ParsedEmailListView: View {
     private func tagBadge(_ code: String, color: Color) -> some View {
         Text(code)
             .scaledFont(size: 7, weight: .bold)
-            .foregroundColor(.white)
+            .readableText(on: color)
             .padding(.horizontal, 3)
             .padding(.vertical, 1)
             .background(color)
@@ -3078,7 +3079,7 @@ struct ParsedEmailListView: View {
             if extra > 0 {
                 Text("+\(extra)")
                     .scaledFont(size: 8, weight: .bold)
-                    .foregroundColor(.white)
+                    .readableText(on: AppColors.secondary.opacity(0.6))
                     .padding(.horizontal, 4)
                     .padding(.vertical, 1)
                     .background(AppColors.secondary.opacity(0.6))
@@ -3245,7 +3246,7 @@ struct ParsedEmailListView: View {
         } label: {
             Image(systemName: "tag.fill")
                 .scaledFont(size: 10)
-                .foregroundColor(currentManual.isEmpty ? AppColors.secondary.opacity(0.5) : .purple)
+                .foregroundColor(currentManual.isEmpty ? AppColors.secondary : .purple)
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
@@ -3632,7 +3633,7 @@ struct EmailRowView: View {
                         // The audit judges the row as one element by its
                         // faintest text; system secondary grey fell just below
                         // 4.5:1 on some rows. Still lighter than the subject.
-                        .foregroundColor(Color.primary.opacity(0.75))
+                        .foregroundColor(Color.secondary)
                 }
 
                 Text(highlightedText(email.headers["Subject"] ?? "(No Subject)", field: .subject))
@@ -3648,7 +3649,7 @@ struct EmailRowView: View {
                     if !preview.trimmingCharacters(in: .whitespaces).isEmpty {
                         Text(highlightedText(preview, field: .body))
                             .font(.caption)
-                            .foregroundColor(Color.primary.opacity(0.75))
+                            .foregroundColor(Color.secondary)
                             .lineLimit(1)
                     }
                 }
@@ -3869,7 +3870,7 @@ struct AttachmentsPopoverButton: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.body)
-                            .foregroundStyle(AppColors.secondary.opacity(0.6))
+                            .foregroundStyle(AppColors.secondary)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Close attachments")
@@ -4058,7 +4059,7 @@ struct RawSourceView: View {
                 Label("The original raw source wasn't stored when this email was imported by an older version — this is a reconstruction from the saved headers and body. Restore the original via Settings ▸ Restore Full Fidelity from Original Files.",
                       systemImage: "info.circle")
                     .font(Typography.caption1)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .padding(Spacing.small)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color.orange.opacity(0.08))

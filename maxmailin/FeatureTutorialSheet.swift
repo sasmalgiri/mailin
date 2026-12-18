@@ -103,7 +103,7 @@ struct FeatureTutorialSheet: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Label("Quick Start", systemImage: "bolt.fill")
                 .font(Typography.headline)
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
             Text(tutorial.quickStart)
                 .font(Typography.body)
                 .foregroundColor(AppColors.secondary)
@@ -152,7 +152,7 @@ struct FeatureTutorialSheet: View {
                 HStack(alignment: .top, spacing: 4) {
                     Image(systemName: "lightbulb.min")
                         .font(.system(size: 9))
-                        .foregroundColor(.yellow)
+                        .foregroundColor(.readableYellow)
                     Text(step.tip)
                         .font(Typography.caption2)
                         .foregroundColor(AppColors.secondary)
@@ -168,7 +168,7 @@ struct FeatureTutorialSheet: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Label("Tips", systemImage: "lightbulb.fill")
                 .font(Typography.headline)
-                .foregroundColor(.yellow)
+                .foregroundColor(.readableYellow)
 
             ForEach(tutorial.tips) { tip in
                 HStack(alignment: .top, spacing: Spacing.xSmall) {

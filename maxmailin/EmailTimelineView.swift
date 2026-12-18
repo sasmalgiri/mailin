@@ -340,7 +340,7 @@ struct EmailTimelineView: View {
 
                     if let selectedBucket {
                         RuleMark(x: .value("Selected", selectedBucket.id, unit: chartUnit))
-                            .foregroundStyle(Color.primary.opacity(0.3))
+                            .foregroundStyle(Color.secondary)
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     }
                 }

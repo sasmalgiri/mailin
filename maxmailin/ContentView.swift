@@ -1556,7 +1556,7 @@ struct ContentView: View {
                     if parseFailed {
                         HStack(spacing: 8) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                             Text("Could not parse file. Try .mbox, .eml, or .zip.")
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
@@ -1753,7 +1753,7 @@ struct ContentView: View {
                         if let notice = modelVM.searchNotice {
                             Label(notice, systemImage: "exclamationmark.triangle.fill")
                                 .font(.caption)
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, Spacing.small)
                                 .padding(.vertical, Spacing.xxSmall)
@@ -2485,7 +2485,7 @@ struct ContentView: View {
                             let remaining = archiveTotal - StoreManager.freeEmailLimit
                             HStack(spacing: Spacing.xSmall) {
                                 Image(systemName: "lock.fill")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Free limit: \(StoreManager.freeEmailLimit) emails")
                                         .font(Typography.caption1)
@@ -2496,7 +2496,7 @@ struct ContentView: View {
                                 }
                                 Spacer()
                                 Image(systemName: "crown.fill")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, Spacing.xSmall)
@@ -2773,7 +2773,7 @@ struct ContentView: View {
                         VStack(spacing: Spacing.medium) {
                             HStack(spacing: Spacing.xxSmall) {
                                 Image(systemName: "shield.checkered")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                                 Text("Forensic & Investigation")
                                     .font(Typography.headline)
                                     .foregroundColor(AppColors.secondary)
@@ -3354,7 +3354,7 @@ struct ContentView: View {
                             if modelVM.selectedEvidenceTag == nil {
                                 Image(systemName: "checkmark")
                                     .font(.caption2)
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                         }
                     }
@@ -3384,7 +3384,7 @@ struct ContentView: View {
                                     if modelVM.selectedEvidenceTag == tag {
                                         Image(systemName: "checkmark")
                                             .font(.caption2)
-                                            .foregroundColor(.orange)
+                                            .foregroundColor(.readableOrange)
                                     }
                                 }
                             }
@@ -3708,7 +3708,7 @@ struct ContentView: View {
 
             Text("Sample data is fictional and clearly tagged. Remove anytime.")
                 .font(Typography.caption2)
-                .foregroundColor(AppColors.secondary.opacity(0.7))
+                .foregroundColor(AppColors.secondary)
 
             Spacer()
         }

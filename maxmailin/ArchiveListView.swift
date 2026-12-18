@@ -507,7 +507,7 @@ struct ArchiveLoadFailureView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: "exclamationmark.triangle").font(.largeTitle).foregroundStyle(.orange)
+            Image(systemName: "exclamationmark.triangle").font(.largeTitle).foregroundStyle(.readableOrange)
             Text("Couldn't load").font(.headline)
             Text(message).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             if let retry {

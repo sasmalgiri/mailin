@@ -1141,9 +1141,9 @@ struct EDiscoveryWorkflowView: View {
                     Divider()
                     HStack(spacing: 4) {
                         Image(systemName: "exclamationmark.shield.fill")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("\(privilegeScanCount) email(s) flagged as potentially privileged — review before production")
-                            .font(Typography.caption1).foregroundColor(.orange)
+                            .font(Typography.caption1).foregroundColor(.readableOrange)
                     }
                 }
 
@@ -1173,7 +1173,7 @@ struct EDiscoveryWorkflowView: View {
                         VStack {
                             Text("\(stats.privilegeFlagged)")
                                 .font(Typography.title3).fontWeight(.bold)
-                                .foregroundColor(stats.privilegeFlagged > 0 ? .orange : AppColors.secondary)
+                                .foregroundColor(stats.privilegeFlagged > 0 ? .readableOrange : AppColors.secondary)
                             Text("Privileged").font(Typography.caption2)
                         }
                         if stats.avgSecondsPerTag > 0 {
@@ -1707,7 +1707,7 @@ struct EDiscoveryWorkflowView: View {
                     VStack(alignment: .leading, spacing: Spacing.xSmall) {
                         Label("Quick Start", systemImage: "bolt.fill")
                             .font(Typography.headline)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Work through the 6 phases in order from left to right. Click each phase circle in the stepper bar to navigate. Complete the checklist, run the action, then click \"Mark Complete\" to advance.")
                             .font(Typography.body)
                             .foregroundColor(AppColors.secondary)
@@ -1788,7 +1788,7 @@ struct EDiscoveryWorkflowView: View {
                     VStack(alignment: .leading, spacing: Spacing.xSmall) {
                         Label("Tips", systemImage: "lightbulb.fill")
                             .font(Typography.headline)
-                            .foregroundColor(.yellow)
+                            .foregroundColor(.readableYellow)
 
                         tutorialTipRow(icon: "checkmark.square", text: "Checklists are for your own tracking — tick items as you complete them manually.")
                         tutorialTipRow(icon: "note.text", text: "Use the Notes section in each phase to document decisions and rationale.")
@@ -1851,7 +1851,7 @@ struct EDiscoveryWorkflowView: View {
                 HStack(alignment: .top, spacing: 4) {
                     Image(systemName: "lightbulb.min")
                         .font(.system(size: 9))
-                        .foregroundColor(.yellow)
+                        .foregroundColor(.readableYellow)
                     Text(tip)
                         .font(Typography.caption2)
                         .foregroundColor(AppColors.secondary)

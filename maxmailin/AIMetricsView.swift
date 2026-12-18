@@ -205,7 +205,7 @@ struct AIMetricsView: View {
                         .frame(width: 90, alignment: .trailing)
                     Text("\(stat.fallbacks)")
                         .font(Typography.callout)
-                        .foregroundColor(stat.fallbacks > 0 ? .orange : .primary)
+                        .foregroundColor(stat.fallbacks > 0 ? .readableOrange : .primary)
                         .frame(width: 80, alignment: .trailing)
                     Text("\(stat.failures)")
                         .font(Typography.callout)

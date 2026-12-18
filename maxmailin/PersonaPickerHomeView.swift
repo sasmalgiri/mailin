@@ -46,7 +46,7 @@ struct PersonaPickerHomeView: View {
             Image(systemName: "envelope.badge.shield.half.filled")
                 .font(.system(size: 40))
                 .foregroundStyle(
-                    .linearGradient(colors: [.blue, .purple, .orange],
+                    .linearGradient(colors: [.blue, .purple, .readableOrange],
                                     startPoint: .topLeading, endPoint: .bottomTrailing)
                 )
             Text("mailin")
@@ -193,7 +193,7 @@ struct PersonaPickerHomeView: View {
             Text("On-device by default · No account · No tracking")
                 .font(.system(size: 10))
         }
-        .foregroundColor(.secondary.opacity(0.7))
+        .foregroundColor(.secondary)
         .padding(.bottom, Spacing.small)
     }
 

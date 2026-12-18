@@ -333,7 +333,7 @@ struct JournalistInvestigationView: View {
                     Image(systemName: "face.smiling").font(.system(size: 9))
                     Text("Sentiment").font(.system(size: 9, weight: .medium))
                 }
-                .foregroundColor(hasSentimentAnalysis ? .green : .purple)
+                .foregroundColor(hasSentimentAnalysis ? .readableGreen : .purple)
             }
             .buttonStyle(.plain)
 
@@ -504,7 +504,7 @@ struct JournalistInvestigationView: View {
                         Image(systemName: "arrow.up").font(.system(size: 7))
                         Text("Sent \(contact.sentCount)").font(.system(size: 8))
                     }
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
                     HStack(spacing: 2) {
                         Image(systemName: "arrow.down").font(.system(size: 7))
                         Text("Received \(contact.receivedCount)").font(.system(size: 8))
@@ -543,7 +543,7 @@ struct JournalistInvestigationView: View {
     private var kgSourceNetwork: some View {
         let topPeople = graph.topNodes(by: .person, limit: 10)
         return VStack(alignment: .leading, spacing: 8) {
-            Text("Mapped Source Connections").font(.system(size: 11, weight: .semibold)).foregroundColor(.cyan)
+            Text("Mapped Source Connections").font(.system(size: 11, weight: .semibold)).foregroundColor(.readableCyan)
                 .help("People and organizations automatically mapped from your email archive — shows who is connected to whom")
             if topPeople.isEmpty {
                 Text("No connections mapped yet — import emails to build the relationship map.")
@@ -575,7 +575,7 @@ struct JournalistInvestigationView: View {
 
     private var nlpContactSentimentPanel: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Source Sentiment Analysis").font(.system(size: 11, weight: .semibold)).foregroundColor(.green)
+            Text("Source Sentiment Analysis").font(.system(size: 11, weight: .semibold)).foregroundColor(.readableGreen)
                 .help("Analyzes the emotional tone of each contact's emails — positive, negative, or neutral — to spot mood changes or tension")
             ForEach(contactInsights.prefix(10), id: \.address) { insight in
                 HStack(spacing: 6) {
@@ -745,7 +745,7 @@ struct JournalistInvestigationView: View {
                 HStack {
                     Text(LocalizedStringKey(event.eventType.rawValue))
                         .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(.white)
+                        .readableText(on: color)
                         .padding(.horizontal, 5).padding(.vertical, 1)
                         .background(Capsule().fill(color))
                     Spacer()
@@ -1001,7 +1001,7 @@ struct JournalistInvestigationView: View {
                 ForEach(relevant.prefix(6)) { anomaly in
                     HStack(spacing: 6) {
                         Image(systemName: anomaly.type.icon).font(.system(size: 10))
-                            .foregroundColor(anomaly.severity > 0.7 ? .red : .orange)
+                            .foregroundColor(anomaly.severity > 0.7 ? .red : .readableOrange)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(anomaly.title).font(.system(size: 10, weight: .medium)).lineLimit(1)
                             Text(anomaly.detail).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
@@ -1087,7 +1087,7 @@ struct JournalistInvestigationView: View {
 
                 if leads.isEmpty {
                     VStack(spacing: 8) {
-                        Image(systemName: "lightbulb").font(.system(size: 28)).foregroundColor(.secondary.opacity(0.3))
+                        Image(systemName: "lightbulb").font(.system(size: 28)).foregroundColor(.secondary)
                         Text("No leads yet. Use the field above to type a lead, or check the Auto-Detected Leads section for AI-suggested starting points.")
                             .font(.system(size: 11)).foregroundColor(.secondary)
                     }
@@ -1132,7 +1132,7 @@ struct JournalistInvestigationView: View {
             HStack(spacing: 6) {
                 Text(LocalizedStringKey(storyLead.leadType.rawValue))
                     .font(.system(size: 7, weight: .bold))
-                    .foregroundColor(.white)
+                    .readableText(on: color)
                     .padding(.horizontal, 5).padding(.vertical, 2)
                     .background(Capsule().fill(color))
                 Text(scoreText)
@@ -1252,7 +1252,7 @@ struct JournalistInvestigationView: View {
 
                 if keyQuotes.isEmpty {
                     VStack(spacing: 8) {
-                        Image(systemName: "quote.opening").font(.system(size: 28)).foregroundColor(.secondary.opacity(0.3))
+                        Image(systemName: "quote.opening").font(.system(size: 28)).foregroundColor(.secondary)
                         Text("No quotes saved yet. Browse source emails and bookmark key quotes, or check Auto-Extracted Quotes for suggestions.")
                             .font(.system(size: 11)).foregroundColor(.secondary)
                     }
@@ -1552,7 +1552,7 @@ struct JournalistInvestigationView: View {
             sectionTitle("Investigation Digest", icon: "doc.text.magnifyingglass", color: .teal)
             ForEach(digestSections.prefix(3)) { section in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.teal)
+                    Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.readableTeal)
                     ForEach(section.items.prefix(2)) { item in
                         HStack(spacing: 4) {
                             Circle()
@@ -1641,7 +1641,7 @@ struct JournalistInvestigationView: View {
         HStack(spacing: 6) {
             Image(systemName: done ? "checkmark.square.fill" : "square")
                 .font(.system(size: 12))
-                .foregroundColor(done ? .green : .secondary)
+                .foregroundColor(done ? .readableGreen : .secondary)
             Text(text)
                 .font(.system(size: 11))
                 .foregroundColor(done ? .secondary : .primary)
@@ -1681,7 +1681,7 @@ struct JournalistInvestigationView: View {
             Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundColor(color)
             Text(title).font(.system(size: 13, weight: .semibold))
             if tip != nil {
-                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary.opacity(0.5))
+                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary)
             }
         }
         .help(tip ?? "")
@@ -1698,7 +1698,7 @@ struct JournalistInvestigationView: View {
             Text(email.headers["Subject"] ?? "(No Subject)")
                 .font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
             Text(String(email.plainBody.prefix(200)))
-                .font(.system(size: 9)).foregroundColor(.secondary.opacity(0.7)).lineLimit(2)
+                .font(.system(size: 9)).foregroundColor(.secondary).lineLimit(2)
         }
         .padding(6)
         .background(AppColors.backgroundSecondary.opacity(0.2))

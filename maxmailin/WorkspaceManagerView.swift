@@ -158,7 +158,7 @@ struct WorkspaceManagerView: View {
                         Text("Active")
                             .font(Typography.caption2)
                             .fontWeight(.bold)
-                            .foregroundColor(.white)
+                            .readableText(on: color)
                             .padding(.horizontal, Spacing.xSmall)
                             .padding(.vertical, Spacing.xxxSmall)
                             .background(color)

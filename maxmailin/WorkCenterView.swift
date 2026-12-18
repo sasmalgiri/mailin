@@ -178,7 +178,7 @@ struct WorkCenterView: View {
             } else if items.isEmpty {
                 VStack(spacing: Spacing.small) {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.largeTitle).foregroundColor(.green)
+                        .font(.largeTitle).foregroundColor(.readableGreen)
                     Text("All clear — nothing is waiting on you.")
                         .font(Typography.callout)
                         .foregroundColor(AppColors.secondary)
@@ -228,7 +228,7 @@ struct WorkCenterView: View {
                 Section {
                     HStack {
                         Image(systemName: "arrow.triangle.2.circlepath")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Migration from v1")
                                 .font(Typography.callout).fontWeight(.semibold)
@@ -268,7 +268,7 @@ struct WorkCenterView: View {
                             Text("\(row.storedCount) stored")
                             if row.duplicateCount > 0 {
                                 Text("\(row.duplicateCount) duplicate\(row.duplicateCount == 1 ? "" : "s") skipped")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                             Text(ByteCountFormatter.string(fromByteCount: Int64(row.byteSize), countStyle: .file))
                             Text("SHA \(row.sha256.prefix(12))…")
@@ -396,7 +396,7 @@ struct WorkCenterView: View {
                                     .font(Typography.caption1).foregroundColor(AppColors.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
                                 Text(def.operations.map(\.title).joined(separator: " → "))
-                                    .font(Typography.caption2).foregroundColor(AppColors.secondary.opacity(0.7))
+                                    .font(Typography.caption2).foregroundColor(AppColors.secondary)
                                     .lineLimit(1)
                             }
                             Spacer()
@@ -552,7 +552,7 @@ struct WorkCenterView: View {
                             if !doc.refs.isEmpty {
                                 Text(doc.refs)
                                     .font(Typography.monoSmall)
-                                    .foregroundColor(AppColors.secondary.opacity(0.7))
+                                    .foregroundColor(AppColors.secondary)
                                     .lineLimit(1)
                             }
                         }
@@ -594,11 +594,11 @@ struct WorkCenterView: View {
             }
             if let rev = doc.reversedBy {
                 Label("Reversed by \(rev)", systemImage: "arrow.uturn.backward")
-                    .font(Typography.caption2).foregroundColor(.orange)
+                    .font(Typography.caption2).foregroundColor(.readableOrange)
             }
             if let orig = doc.reverses {
                 Label("Reverses \(orig)", systemImage: "arrow.uturn.backward")
-                    .font(Typography.caption2).foregroundColor(.orange)
+                    .font(Typography.caption2).foregroundColor(.readableOrange)
             }
             if !docNotes.isEmpty {
                 ForEach(docNotes) { note in
@@ -703,7 +703,7 @@ struct WorkCenterView: View {
             .padding(Spacing.medium)
             if let docExportError {
                 Label(docExportError, systemImage: "exclamationmark.triangle.fill")
-                    .font(Typography.caption1).foregroundColor(.orange)
+                    .font(Typography.caption1).foregroundColor(.readableOrange)
                     .padding(.horizontal, Spacing.medium)
             }
             Picker("", selection: $docViewMode) {
@@ -904,7 +904,7 @@ struct WorkCenterView: View {
                 .padding(.horizontal, Spacing.small)
             if let number = postedReport, let r = reportResult {
                 HStack(spacing: Spacing.small) {
-                    Image(systemName: "checkmark.seal.fill").foregroundColor(.green)
+                    Image(systemName: "checkmark.seal.fill").foregroundColor(.readableGreen)
                     Text("Saved as \(number) — sealed, in Documents")
                         .font(Typography.caption1).fontWeight(.semibold)
                     Button("Show in Documents") { Task { await showInDocuments(number) } }
@@ -923,7 +923,7 @@ struct WorkCenterView: View {
             }
             if let reportError {
                 Label(reportError, systemImage: "exclamationmark.triangle.fill")
-                    .font(Typography.caption1).foregroundColor(.orange)
+                    .font(Typography.caption1).foregroundColor(.readableOrange)
                     .padding(.horizontal, Spacing.small)
             }
             Divider()

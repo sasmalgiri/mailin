@@ -80,7 +80,7 @@ struct KnowledgeGraphExplorerView: View {
             Text("Building knowledge graph from \(emails.count) emails...")
                 .font(.subheadline).foregroundColor(.secondary)
             Text("Extracting people, organizations, topics, and relationships")
-                .font(.caption).foregroundColor(.secondary.opacity(0.7))
+                .font(.caption).foregroundColor(.secondary)
             Spacer()
         }
     }
@@ -306,7 +306,7 @@ struct KnowledgeGraphExplorerView: View {
                     Spacer()
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 36))
-                        .foregroundColor(.secondary.opacity(0.5))
+                        .foregroundColor(.secondary)
                     Text("Search for a node or tap one from the list tabs")
                         .font(.subheadline).foregroundColor(.secondary)
                     Spacer()

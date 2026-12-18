@@ -119,7 +119,7 @@ struct ArchiveEmailPickerView: View {
                               ProgressView().controlSize(.small)
                               Text("Loading more…").font(Typography.caption1).foregroundColor(AppColors.secondary)
                           } else if loadMoreFailed {
-                              Text("More messages could not be loaded.").font(Typography.caption1).foregroundColor(.orange)
+                              Text("More messages could not be loaded.").font(Typography.caption1).foregroundColor(.readableOrange)
                               Button(String(localized: "Retry")) { loadMoreFailed = false; Task { await loadMore() } }
                           } else {
                               Button(String(localized: "Load more messages")) { Task { await loadMore() } }

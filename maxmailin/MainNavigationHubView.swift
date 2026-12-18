@@ -242,7 +242,7 @@ struct MainNavigationHubView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(def.operations.map(\.title).joined(separator: " → "))
                     .font(.system(size: 9))
-                    .foregroundColor(.secondary.opacity(0.7))
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                 HStack(spacing: 3) {
                     Text("Start")
@@ -830,7 +830,7 @@ struct MainNavigationHubView: View {
             Text("On-device by default · No account · No tracking")
                 .font(.system(size: 10))
         }
-        .foregroundColor(.secondary.opacity(0.7))
+        .foregroundColor(.secondary)
         .padding(.bottom, Spacing.small)
     }
 

@@ -374,7 +374,7 @@ struct ActiveFiltersBar: View {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(SearchSpecDescriber.groupLabel(item.group.kind) + ":")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(item.group.kind == .exclude ? .orange : .secondary)
+                        .foregroundStyle(item.group.kind == .exclude ? .readableOrange : .secondary)
                     ChipFlowLayout(spacing: 6) {
                         ForEach(Array(item.group.conditions.enumerated()), id: \.offset) { c in
                             if !c.element.isEmpty {
@@ -396,7 +396,7 @@ struct ActiveFiltersBar: View {
             if unresolved > 0 {
                 Label(String(localized: "\(unresolved) more may still match — their text is not indexed yet"), systemImage: "hourglass")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
                     .accessibilityIdentifier("activeFilters.unresolved")
             }
         }

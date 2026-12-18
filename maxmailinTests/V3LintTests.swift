@@ -40,6 +40,10 @@ struct V3LintTests {
         ("unmanagedSavePanel", #"\bNSSavePanel\(\)"#),
         // A fixed point size never follows the user's text size (use .scaledFont(size:)).
         ("fixedFontSize", #"\.system\(size:"#),
+        // Light tints as text/icon colour fail contrast in Light Mode (use .readableOrange etc.).
+        ("lowContrastForeground", #"\.foreground(?:Color|Style)\([^)\n]*(?<![\w.])(?:Color)?\.(?:orange|green|yellow|teal|cyan|mint)\b"#),
+        // Grey text faded with opacity drops below 4.5:1 in every mode.
+        ("fadedText", #"\.foreground(?:Color|Style)\([^\n]*(?:secondary|primary)\.opacity\("#),
     ]
     /// rule → (first, second within `span` lines after it).
     private static let pairRules: [(String, String, String, Int)] = [
@@ -297,6 +301,8 @@ struct V3LintTests {
             ("silentUserWrite", "try? data.write(to: url)"),
             ("unmanagedSavePanel", "let panel = NSSavePanel()"),
             ("fixedFontSize", "Text(\"Quick Tag:\").font(.system(size: 8))"),
+            ("lowContrastForeground", "Text(\"Warning\").foregroundColor(isLate ? .orange : .secondary)"),
+            ("fadedText", "Text(\"9 pt\").foregroundColor(.secondary.opacity(0.5))"),
         ]
         for (rule, line) in samples {
             #expect(try Self.lint(line)[rule] == 1, "\(rule) fires")
@@ -338,5 +344,33 @@ struct ScaledSystemFontTests {
         #expect(ScaledSystemFont.baseSize(8) == 8)
         #endif
         #expect(ScaledSystemFont.baseSize(14) == 14)
+    }
+}
+
+/// Sufficient Contrast: the readable tints and the badge-text rule.
+@Suite("Readable colours")
+struct ReadableColourTests {
+
+    @Test("Each readable tint reaches 4.5:1 on white, grouped and Mac window backgrounds")
+    func tintsPassAA() {
+        for tint in ReadableTint.all {
+            for background: UInt32 in [0xFFFFFF, 0xF2F2F7, 0xECECEC] {
+                #expect(ReadableTint.contrast(tint, background) >= 4.5,
+                        "\(String(tint, radix: 16)) on \(String(background, radix: 16))")
+            }
+        }
+        // The system tints they replace do not (orange #FF9500 on white).
+        #expect(ReadableTint.contrast(0xFF9500, 0xFFFFFF) < 3)
+    }
+
+    @Test("Badge text is white on dark fills and black on light ones")
+    func badgeText() {
+        func lum(_ rgb: UInt32) -> Double { (ReadableTint.contrast(rgb, 0x000000) - 1) * 0.05 }
+        #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0xFF9500)) == false)   // orange
+        #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0xFFCC00)) == false)   // yellow
+        #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0x34C759)) == false)   // green
+        #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0xB84000)) == true)    // readable orange
+        #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0xFF3B30)) == false)   // red: black 5.9 > white 3.6
+        #expect(ReadableTextOnFill.textIsWhite(onLuminance: lum(0x1C1C1E)) == true)
     }
 }

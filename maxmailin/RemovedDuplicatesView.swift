@@ -140,14 +140,14 @@ struct RemovedDuplicatesView: View {
                 if let msgID = finding.messageID {
                     Text(msgID)
                         .font(Typography.caption2)
-                        .foregroundColor(AppColors.secondary.opacity(0.7))
+                        .foregroundColor(AppColors.secondary)
                         .lineLimit(1)
                 }
             }
             if !finding.preview.isEmpty {
                 Text(finding.preview)
                     .font(Typography.caption1)
-                    .foregroundColor(AppColors.secondary.opacity(0.7))
+                    .foregroundColor(AppColors.secondary)
                     .lineLimit(2)
             }
         }

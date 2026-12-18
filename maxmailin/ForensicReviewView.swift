@@ -629,7 +629,7 @@ struct ForensicReviewView: View {
                     Image(systemName: "lock.shield").font(.system(size: 9))
                     Text("Privilege Scan").font(.system(size: 9, weight: .medium))
                 }
-                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .orange)
+                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .readableOrange)
             }
             .buttonStyle(.plain)
 
@@ -652,7 +652,7 @@ struct ForensicReviewView: View {
                         Image(systemName: "play.circle").font(.system(size: 9))
                         Text("Queue Review").font(.system(size: 9, weight: .medium))
                     }
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
                 }
                 .buttonStyle(.plain)
                 .help("Start linear review queue through unreviewed emails")
@@ -899,9 +899,9 @@ struct ForensicReviewView: View {
                     Image(systemName: "lock.shield").font(.system(size: 7))
                     Text("Priv?").font(.system(size: 8, weight: .medium)).help("Possible privilege flags detected — review required")
                 }
-                .foregroundColor(.orange).frame(width: 68, alignment: .leading)
+                .foregroundColor(.readableOrange).frame(width: 68, alignment: .leading)
             } else {
-                Text("—").font(.system(size: 9)).foregroundColor(.secondary.opacity(0.3))
+                Text("—").font(.system(size: 9)).foregroundColor(.secondary)
                     .frame(width: 68, alignment: .leading)
             }
 
@@ -910,7 +910,7 @@ struct ForensicReviewView: View {
                 Text(bates).font(.system(size: 9, weight: .medium, design: .monospaced))
                     .foregroundColor(.purple).frame(width: 90, alignment: .leading).lineLimit(1)
             } else {
-                Text("—").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary.opacity(0.3))
+                Text("—").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
                     .frame(width: 90, alignment: .leading)
             }
 
@@ -952,12 +952,12 @@ struct ForensicReviewView: View {
 
             // Status icons
             HStack(spacing: 2) {
-                if isHeld { Image(systemName: "lock.shield.fill").font(.system(size: 8)).foregroundColor(.orange) }
+                if isHeld { Image(systemName: "lock.shield.fill").font(.system(size: 8)).foregroundColor(.readableOrange) }
                 if isQC { Image(systemName: "dice.fill").font(.system(size: 8)).foregroundColor(.blue) }
                 if isReviewed {
-                    Image(systemName: "checkmark.circle.fill").font(.system(size: 8)).foregroundColor(.green)
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 8)).foregroundColor(.readableGreen)
                 } else {
-                    Image(systemName: "circle").font(.system(size: 8)).foregroundColor(.secondary.opacity(0.3))
+                    Image(systemName: "circle").font(.system(size: 8)).foregroundColor(.secondary)
                 }
             }
             .frame(width: 60, alignment: .center)
@@ -1005,7 +1005,7 @@ struct ForensicReviewView: View {
             Divider()
             Text(String(email.plainBody.prefix(800)))
                 .font(.system(size: 10))
-                .foregroundColor(.primary.opacity(0.85))
+                .foregroundColor(.secondary)
                 .lineLimit(12)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1080,7 +1080,7 @@ struct ForensicReviewView: View {
             }
             Text(String(email.plainBody.prefix(1200)))
                 .font(.system(size: 10))
-                .foregroundColor(.primary.opacity(0.85))
+                .foregroundColor(.secondary)
                 .frame(maxHeight: 200)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1132,9 +1132,9 @@ struct ForensicReviewView: View {
 
             if let flags = forensicManager.privilegeFlags[email.id], !flags.isEmpty {
                 HStack(spacing: 4) {
-                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.orange)
+                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.readableOrange)
                     Text("Privilege indicators: \(flags.joined(separator: ", "))")
-                        .font(.system(size: 9)).foregroundColor(.orange)
+                        .font(.system(size: 9)).foregroundColor(.readableOrange)
                 }
             }
         }
@@ -1241,8 +1241,8 @@ struct ForensicReviewView: View {
 
             if custodianManager.isUnderLegalHold(email.id) {
                 HStack(spacing: 3) {
-                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.orange)
-                    Text("Under Legal Hold").font(.system(size: 10, weight: .medium)).foregroundColor(.orange)
+                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.readableOrange)
+                    Text("Under Legal Hold").font(.system(size: 10, weight: .medium)).foregroundColor(.readableOrange)
                 }
             }
 
@@ -1392,7 +1392,7 @@ struct ForensicReviewView: View {
     private func guideRow(icon: String, color: Color, text: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon).font(.system(size: 10)).foregroundColor(color)
-            Text(text).font(.system(size: 10)).foregroundColor(.primary.opacity(0.7))
+            Text(text).font(.system(size: 10)).foregroundColor(.secondary)
         }
     }
 
@@ -1512,8 +1512,8 @@ struct ForensicReviewView: View {
                 if dashboard.privilegeFlagCount > 0 {
                     Divider().frame(height: 12)
                     HStack(spacing: 2) {
-                        Image(systemName: "lock.shield").font(.system(size: 8)).foregroundColor(.orange)
-                        Text("\(dashboard.privilegeFlagCount) privileged").font(.system(size: 9)).foregroundColor(.orange)
+                        Image(systemName: "lock.shield").font(.system(size: 8)).foregroundColor(.readableOrange)
+                        Text("\(dashboard.privilegeFlagCount) privileged").font(.system(size: 9)).foregroundColor(.readableOrange)
                     }
                     .help("Emails detected as potentially attorney-client privileged or legally protected")
                 }
@@ -1542,8 +1542,8 @@ struct ForensicReviewView: View {
 
                 if reviewManager.reviewQueueMode {
                     HStack(spacing: 3) {
-                        Image(systemName: "play.circle.fill").font(.system(size: 9)).foregroundColor(.green)
-                        Text("Queue Mode").font(.system(size: 9, weight: .medium)).foregroundColor(.green)
+                        Image(systemName: "play.circle.fill").font(.system(size: 9)).foregroundColor(.readableGreen)
+                        Text("Queue Mode").font(.system(size: 9, weight: .medium)).foregroundColor(.readableGreen)
                     }
                     .help("Queue mode auto-advances to the next unreviewed email after you tag one")
                 }
@@ -1570,7 +1570,7 @@ struct ForensicReviewView: View {
             Text("\(count)").font(.system(size: 8, weight: .bold, design: .monospaced))
             Text(label).font(.system(size: 7))
         }
-        .foregroundColor(count > 0 ? color : .secondary.opacity(0.5))
+        .foregroundColor(count > 0 ? color : .secondary)
     }
 
     // MARK: - Dashboard Sheet
@@ -1659,7 +1659,7 @@ struct ForensicReviewView: View {
 
             if reviewManager.productionSets.isEmpty {
                 VStack(spacing: 8) {
-                    Image(systemName: "shippingbox").font(.largeTitle).foregroundColor(.secondary.opacity(0.3))
+                    Image(systemName: "shippingbox").font(.largeTitle).foregroundColor(.secondary)
                     Text("No production sets").foregroundColor(.secondary)
                 }
                 .frame(maxHeight: .infinity)
@@ -1833,13 +1833,13 @@ struct ForensicReviewView: View {
     private var suspiciousPatternsSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 10)).foregroundColor(.orange)
+                Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 10)).foregroundColor(.readableOrange)
                 Text("Suspicious Patterns").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
                 Spacer()
                 if !suspiciousPatterns.isEmpty {
                     Text("\(suspiciousPatterns.count)")
                         .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(.white)
+                        .readableText(on: Color.orange)
                         .padding(.horizontal, 4)
                         .background(Capsule().fill(.orange))
                 }
@@ -1865,7 +1865,7 @@ struct ForensicReviewView: View {
                         }
                         Text(pattern.description)
                             .font(.system(size: 9))
-                            .foregroundColor(.primary.opacity(0.8))
+                            .foregroundColor(.secondary)
                             .lineLimit(2)
                         ForEach(pattern.indicators.prefix(3), id: \.self) { indicator in
                             HStack(spacing: 3) {
@@ -1925,7 +1925,7 @@ struct ForensicReviewView: View {
                         }
                         Text(anomaly.detail)
                             .font(.system(size: 9))
-                            .foregroundColor(.primary.opacity(0.8))
+                            .foregroundColor(.secondary)
                             .lineLimit(2)
                         HStack(spacing: 3) {
                             Image(systemName: "magnifyingglass").font(.system(size: 7)).foregroundColor(.purple)
@@ -1991,7 +1991,7 @@ struct ForensicReviewView: View {
                         VStack(alignment: .trailing, spacing: 2) {
                             Text(String(format: "%.0f%%", cluster.cohesionScore * 100))
                                 .font(.system(size: 14, weight: .bold, design: .rounded))
-                                .foregroundColor(cluster.cohesionScore >= 0.7 ? .green : (cluster.cohesionScore >= 0.4 ? .orange : .red))
+                                .foregroundColor(cluster.cohesionScore >= 0.7 ? .readableGreen : (cluster.cohesionScore >= 0.4 ? .readableOrange : .red))
                             Text("Cohesion")
                                 .font(.system(size: 8))
                                 .foregroundColor(.secondary)
@@ -2037,7 +2037,7 @@ struct ForensicReviewView: View {
                             }
                             Text(event.summary)
                                 .font(.system(size: 10))
-                                .foregroundColor(.primary.opacity(0.85))
+                                .foregroundColor(.secondary)
                                 .lineLimit(2)
                             HStack(spacing: 6) {
                                 ProgressView(value: event.evidenceStrength)

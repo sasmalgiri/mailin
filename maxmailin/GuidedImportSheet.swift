@@ -260,7 +260,7 @@ struct GuidedImportSheet: View {
             Label("Fast import was switched off because mailin stopped unexpectedly during a fast import. Turn it on again here to use it.",
                   systemImage: "exclamationmark.triangle")
                 .font(.caption)
-                .foregroundStyle(.orange)
+                .foregroundStyle(.readableOrange)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("import.sheet.fastImportTripped")
         }
@@ -331,12 +331,12 @@ struct GuidedImportSheet: View {
                     Text(item.classification.summary)
                         .font(.caption2)
                         .foregroundStyle(item.classification.nameContentMismatch
-                                         ? .orange : .secondary)
+                                         ? .readableOrange : .secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let advice = item.classification.format.advice, !item.isSupported {
                         Text(advice)
                             .font(.caption2)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.readableOrange)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -407,7 +407,7 @@ struct GuidedImportSheet: View {
             ForEach(Array(warnings.enumerated()), id: \.offset) { _, warning in
                 Text(warning)
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text("""
@@ -461,7 +461,7 @@ struct GuidedImportSheet: View {
             if let plan, !plan.unsupported.isEmpty {
                 Text("\(plan.unsupported.count) file\(plan.unsupported.count == 1 ? "" : "s") will be skipped.")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
             }
             Spacer()
             Button("Cancel", role: .cancel) { onCancel() }
