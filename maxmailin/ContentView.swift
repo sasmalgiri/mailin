@@ -85,6 +85,10 @@ struct ContentView: View {
     @State private var showWorkCenter = false
     @State private var iosToolDestination: HubDestination?
     @State private var iPadSelectedEmailID: UUID?
+    /// iPad split view: which columns show (the system sidebar button changes it).
+    @State private var iPadColumnVisibility: NavigationSplitViewVisibility = .all
+    /// Rollback to the hand-built iPad panes (no UI; set by MDM/defaults only).
+    @AppStorage("ipad.legacyPanes") private var useLegacyIPadPanes = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
     #if os(macOS)
@@ -1655,201 +1659,14 @@ struct ContentView: View {
     // MARK: - iPad Layout (Regular)
     private var iPadLayout: some View {
         @Bindable var appState = appState
-        return GeometryReader { geo in
-            let totalWidth = geo.size.width
-            let hasSelection = iPadSelectedEmailID != nil &&
-                modelVM.visibleEmails.contains(where: { $0.id == iPadSelectedEmailID })
-            let showFiltersPane = modelVM.showParsedList
-            let filtersW = showFiltersPane ? totalWidth * 0.30 : 0
-            let remainingW = totalWidth - filtersW
-            let contentW = hasSelection ? remainingW * 0.55 : remainingW
-            let detailW = remainingW * 0.45
-            HStack(spacing: 0) {
-                if showFiltersPane {
-                    scrollingSidebar(horizontalPadding: 6, topPadding: 8)
-                    .frame(width: filtersW)
-                    .background(Color(.systemGroupedBackground))
-
-                    Divider()
-                }
-
-                VStack(spacing: 0) {
-                    HStack {
-                        if !showFiltersPane {
-                            Button { showFiltersSheet = true } label: {
-                                Image(systemName: "slider.horizontal.3")
-                            }
-                            .accessibilityLabel("Filters & Tools")
-                        }
-                        if viewModel.isParsed {
-                            Button { appState.showAIAssistant = true } label: {
-                                Image(systemName: "sparkles")
-                            }
-                            .accessibilityLabel("AI Assistant")
-                            if modules.isEnabled(.aiInsights) {
-                                Button { appState.showAnalytics = true } label: {
-                                    Image(systemName: "chart.bar")
-                                }
-                                .accessibilityLabel("Analytics")
-                            }
-                            Button {
-                                forensicManager.setForensicMode(!forensicManager.isEnabled, store: storeManager)
-                            } label: {
-                                Image(systemName: forensicManager.isEnabled ? "shield.checkered" : "shield")
-                            }
-                            .accessibilityLabel(forensicManager.isEnabled ? String(localized: "Disable Forensic Mode") : String(localized: "Enable Forensic Mode"))
-                            Button { askToClearArchive() } label: {
-                                Image(systemName: "house")
-                            }
-                            .accessibilityLabel("New Import")
-                            Menu {
-                                Button {
-                                    showFileImporter = true
-                                } label: {
-                                    Label("Add Files", systemImage: "plus")
-                                }
-                                Button {
-                                    if storeManager.requirePremium() {
-                                        appState.showDuplicateManager = true
-                                    }
-                                } label: {
-                                    Label("Find Duplicates Now", systemImage: "doc.on.doc.fill")
-                                }
-                                Divider()
-                                Toggle(isOn: $removeDuplicates) {
-                                    Label("Auto-Remove on Import", systemImage: "doc.on.doc")
-                                }
-                            } label: {
-                                Image(systemName: "ellipsis.circle")
-                            }
-                            .accessibilityLabel("More Actions")
-                        }
-                        Spacer()
-                        Button { showIOSSettings = true } label: {
-                            Image(systemName: "gearshape")
-                        }
-                        .accessibilityLabel("Settings")
-                    }
-                    .padding(.horizontal, Spacing.small)
-                    .padding(.vertical, Spacing.xxSmall)
-
-                    if modelVM.showParsedList {
-                        HStack(spacing: Spacing.xSmall) {
-                            Image(systemName: "magnifyingglass")
-                                .foregroundColor(AppColors.secondary)
-                            TextField("Search emails...", text: $modelVM.searchText)
-                                .textFieldStyle(.plain)
-                                // As the iPhone list's field does: re-query the archive as you type.
-                                // Without it the iPad list never filtered (only Apply did), while
-                                // every row was labelled "Body" for the typed word.
-                                .onChange(of: modelVM.searchText) { _, _ in modelVM.searchTextDidChange() }
-                        }
-                        .padding(.horizontal, Spacing.small)
-                        .padding(.vertical, Spacing.xSmall)
-                        .background(AppColors.backgroundSecondary)
-
-                        // IPAD-03: what the search said (a no-match notice says what was
-                        // searched), and never a blank pane for a search with no hits.
-                        if let notice = modelVM.searchNotice {
-                            Label(notice, systemImage: "exclamationmark.triangle.fill")
-                                .font(.caption)
-                                .foregroundColor(.readableOrange)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, Spacing.small)
-                                .padding(.vertical, Spacing.xxSmall)
-                                .accessibilityLabel("Search notice: \(notice)")
-                                .accessibilityIdentifier("ipad.list.searchNotice")
-                        }
-                        if modelVM.visibleEmails.isEmpty && !modelVM.isLoadingPage {
-                            // Gate 1 walk 2026-11-18: an empty folder or Trash says so
-                            // too — it used to be a blank pane (only a search spoke).
-                            let empty = ListEmptyState.of(searchText: modelVM.searchText,
-                                                          inTrash: modelVM.reviewStateFilter == .trashed,
-                                                          folderName: modelVM.selectedSourceFolder?.name)
-                            ContentUnavailableView(empty.title,
-                                                   systemImage: empty == .trash ? "trash" : (empty == .search ? "magnifyingglass" : "folder"))
-                                .frame(maxHeight: .infinity)
-                                .accessibilityIdentifier("ipad.list.noResults")
-                        } else {
-                        let evidenceProvider = modelVM.searchEvidenceProvider
-                        List(modelVM.visibleEmails, id: \.id, selection: $iPadSelectedEmailID) { email in
-                            // The open email stays blue. iPadOS greys the system
-                            // selection as soon as the reading pane takes focus (or
-                            // a scroll hands focus away), and tapping the same row
-                            // again does not bring it back — the open email looked
-                            // deselected (2026-10-18 simulator run). The row draws
-                            // the emphasized look itself; the List keeps the real
-                            // selection, so hardware-keyboard arrows still work.
-                            let isOpen = email.id == iPadSelectedEmailID
-                            EmailRowView(email: email, searchText: modelVM.isNaturalLanguageMode ? "" : modelVM.windowSearchText, showRiskIndicator: forensicManager.isEnabled,
-                                         evidenceProvider: evidenceProvider,
-                                         onOpenAttachment: evidenceProvider == nil ? nil : { id, ordinal, child in modelVM.openEvidenceAttachment(id, ordinal, child) })
-                                .padding(.vertical, Spacing.xxxSmall)
-                                .environment(\.backgroundProminence, isOpen ? .increased : .standard)
-                                .listRowBackground(isOpen ? EmailRowView.openRowFill : nil)
-                                .tag(email.id)
-                                .onAppear { modelVM.loadMoreIfNeeded(currentID: email.id) }
-                                // IPAD-05: Restore from the Trash on iPad (the
-                                // Trash row in the sidebar, or `in:trash`).
-                                .contextMenu { iPadTrashMenu(for: email.id) }
-                                .swipeActions(edge: .trailing) { iPadTrashMenu(for: email.id) }
-                        }
-                        .listStyle(.plain)
-                        .alert(String(localized: "Could not open the attachment"),
-                               isPresented: Binding(get: { modelVM.evidenceOpenFailure != nil }, set: { if !$0 { modelVM.evidenceOpenFailure = nil } })) {
-                            Button("OK", role: .cancel) { modelVM.evidenceOpenFailure = nil }
-                        } message: {
-                            Text(modelVM.evidenceOpenFailure ?? "")
-                        }
-                        .safeAreaInset(edge: .top) {
-                            if modelVM.reviewStateFilter == .trashed {
-                                Label("Trash: touch and hold an email, or swipe it, to restore it.", systemImage: "trash")
-                                    .font(Typography.caption1)
-                                    .foregroundColor(AppColors.secondary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.horizontal, Spacing.small)
-                                    .padding(.vertical, Spacing.xxSmall)
-                                    .background(.bar)
-                                    .accessibilityIdentifier("ipad.trash.banner")
-                            }
-                        }
-                        }
-                    } else {
-                        WelcomeHubView(onOpenArchive: { openPanelFallback() }, onBrowseFiles: { showFileImporter = true })
-                    }
-                }
-                .frame(width: contentW)
-                .background(Color(.systemBackground))
-
-                if hasSelection,
-                   let selectedID = iPadSelectedEmailID,
-                   let email = modelVM.visibleEmails.first(where: { $0.id == selectedID }) {
-                    Divider()
-
-                    VStack(spacing: 0) {
-                        EmailDetailView(
-                            email: email,
-                            orderedIDs: modelVM.visibleOrderedIDs,
-                            onNavigate: { newID in iPadSelectedEmailID = newID },
-                            onClose: { withAnimation { iPadSelectedEmailID = nil } },
-                            searchText: modelVM.searchText,
-                            positionOffset: modelVM.listPositionOffset,
-                            listTotal: modelVM.displayedEmailCount,
-                            canPageForward: modelVM.canPageAfterWindow,
-                            canPageBackward: modelVM.canPageBeforeWindow,
-                            loadAdjacentPage: { forward in await modelVM.loadAdjacentPage(forward: forward) }
-                        )
-                        .id(selectedID)
-
-                        if appState.dockedBottomPanel != nil && modelVM.isParsed {
-                            dockedBottomPanelView
-                        }
-                    }
-                    .frame(width: detailW)
-                    .background(Color(.systemBackground))
-                }
+        return Group {
+            // Apple's split view (sidebar · list · email) once an archive is
+            // open, like Mail; the welcome screen keeps the full width.
+            if modelVM.showParsedList && !useLegacyIPadPanes {
+                iPadSplitPanes
+            } else {
+                iPadLegacyPanes
             }
-            .background(Color(.systemBackground))
         }
         .onChange(of: iPadSelectedEmailID) { _, newValue in
             if let id = newValue {
@@ -1899,6 +1716,248 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showFileImporter = true }
         }
     }
+
+    /// The hand-built three panes (fixed 30/55/45% widths) iPad used until
+    /// 2026-12-19, and still uses before an archive is open. Kept as the
+    /// rollback for the split view (`ipad.legacyPanes`).
+    private var iPadLegacyPanes: some View {
+        GeometryReader { geo in
+            let totalWidth = geo.size.width
+            let hasSelection = iPadSelectedEmailID != nil &&
+                modelVM.visibleEmails.contains(where: { $0.id == iPadSelectedEmailID })
+            let showFiltersPane = modelVM.showParsedList
+            let filtersW = showFiltersPane ? totalWidth * 0.30 : 0
+            let remainingW = totalWidth - filtersW
+            let contentW = hasSelection ? remainingW * 0.55 : remainingW
+            let detailW = remainingW * 0.45
+            HStack(spacing: 0) {
+                if showFiltersPane {
+                    scrollingSidebar(horizontalPadding: 6, topPadding: 8)
+                    .frame(width: filtersW)
+                    .background(Color(.systemGroupedBackground))
+
+                    Divider()
+                }
+
+                iPadListColumn
+                .frame(width: contentW)
+                .background(Color(.systemBackground))
+
+                if hasSelection,
+                   let selectedID = iPadSelectedEmailID,
+                   let email = modelVM.visibleEmails.first(where: { $0.id == selectedID }) {
+                    Divider()
+
+                    iPadDetailColumn(for: email)
+                    .frame(width: detailW)
+                    .background(Color(.systemBackground))
+                }
+            }
+            .background(Color(.systemBackground))
+        }
+    }
+
+    /// iPad with an archive open: the system three-column split view — the
+    /// sidebar (filters and tools) collapses and shows like Mail's, the columns
+    /// resize with Split View and Stage Manager windows, and nothing selected
+    /// shows a placeholder instead of a missing pane.
+    private var iPadSplitPanes: some View {
+        NavigationSplitView(columnVisibility: $iPadColumnVisibility) {
+            scrollingSidebar(horizontalPadding: 6, topPadding: 8)
+                .navigationTitle("Filters & Tools")
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 380)
+        } content: {
+            iPadListColumn
+                .navigationTitle("Email Inbox")
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 560)
+        } detail: {
+            if let selectedID = iPadSelectedEmailID,
+               let email = modelVM.visibleEmails.first(where: { $0.id == selectedID }) {
+                iPadDetailColumn(for: email)
+                    .navigationBarTitleDisplayMode(.inline)
+            } else {
+                ContentUnavailableView("No Email Selected", systemImage: "envelope")
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    /// The email list with its action row and search field (both iPad layouts).
+    private var iPadListColumn: some View {
+        @Bindable var appState = appState
+        return 
+        VStack(spacing: 0) {
+            HStack {
+                if !modelVM.showParsedList {
+                    Button { showFiltersSheet = true } label: {
+                        Image(systemName: "slider.horizontal.3")
+                    }
+                    .accessibilityLabel("Filters & Tools")
+                }
+                if viewModel.isParsed {
+                    Button { appState.showAIAssistant = true } label: {
+                        Image(systemName: "sparkles")
+                    }
+                    .accessibilityLabel("AI Assistant")
+                    if modules.isEnabled(.aiInsights) {
+                        Button { appState.showAnalytics = true } label: {
+                            Image(systemName: "chart.bar")
+                        }
+                        .accessibilityLabel("Analytics")
+                    }
+                    Button {
+                        forensicManager.setForensicMode(!forensicManager.isEnabled, store: storeManager)
+                    } label: {
+                        Image(systemName: forensicManager.isEnabled ? "shield.checkered" : "shield")
+                    }
+                    .accessibilityLabel(forensicManager.isEnabled ? String(localized: "Disable Forensic Mode") : String(localized: "Enable Forensic Mode"))
+                    Button { askToClearArchive() } label: {
+                        Image(systemName: "house")
+                    }
+                    .accessibilityLabel("New Import")
+                    Menu {
+                        Button {
+                            showFileImporter = true
+                        } label: {
+                            Label("Add Files", systemImage: "plus")
+                        }
+                        Button {
+                            if storeManager.requirePremium() {
+                                appState.showDuplicateManager = true
+                            }
+                        } label: {
+                            Label("Find Duplicates Now", systemImage: "doc.on.doc.fill")
+                        }
+                        Divider()
+                        Toggle(isOn: $removeDuplicates) {
+                            Label("Auto-Remove on Import", systemImage: "doc.on.doc")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                    }
+                    .accessibilityLabel("More Actions")
+                }
+                Spacer()
+                Button { showIOSSettings = true } label: {
+                    Image(systemName: "gearshape")
+                }
+                .accessibilityLabel("Settings")
+            }
+            .padding(.horizontal, Spacing.small)
+            .padding(.vertical, Spacing.xxSmall)
+
+            if modelVM.showParsedList {
+                HStack(spacing: Spacing.xSmall) {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(AppColors.secondary)
+                    TextField("Search emails...", text: $modelVM.searchText)
+                        .textFieldStyle(.plain)
+                        // As the iPhone list's field does: re-query the archive as you type.
+                        // Without it the iPad list never filtered (only Apply did), while
+                        // every row was labelled "Body" for the typed word.
+                        .onChange(of: modelVM.searchText) { _, _ in modelVM.searchTextDidChange() }
+                }
+                .padding(.horizontal, Spacing.small)
+                .padding(.vertical, Spacing.xSmall)
+                .background(AppColors.backgroundSecondary)
+
+                // IPAD-03: what the search said (a no-match notice says what was
+                // searched), and never a blank pane for a search with no hits.
+                if let notice = modelVM.searchNotice {
+                    Label(notice, systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundColor(.readableOrange)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, Spacing.small)
+                        .padding(.vertical, Spacing.xxSmall)
+                        .accessibilityLabel("Search notice: \(notice)")
+                        .accessibilityIdentifier("ipad.list.searchNotice")
+                }
+                if modelVM.visibleEmails.isEmpty && !modelVM.isLoadingPage {
+                    // Gate 1 walk 2026-11-18: an empty folder or Trash says so
+                    // too — it used to be a blank pane (only a search spoke).
+                    let empty = ListEmptyState.of(searchText: modelVM.searchText,
+                                                  inTrash: modelVM.reviewStateFilter == .trashed,
+                                                  folderName: modelVM.selectedSourceFolder?.name)
+                    ContentUnavailableView(empty.title,
+                                           systemImage: empty == .trash ? "trash" : (empty == .search ? "magnifyingglass" : "folder"))
+                        .frame(maxHeight: .infinity)
+                        .accessibilityIdentifier("ipad.list.noResults")
+                } else {
+                let evidenceProvider = modelVM.searchEvidenceProvider
+                List(modelVM.visibleEmails, id: \.id, selection: $iPadSelectedEmailID) { email in
+                    // The open email stays blue. iPadOS greys the system
+                    // selection as soon as the reading pane takes focus (or
+                    // a scroll hands focus away), and tapping the same row
+                    // again does not bring it back — the open email looked
+                    // deselected (2026-10-18 simulator run). The row draws
+                    // the emphasized look itself; the List keeps the real
+                    // selection, so hardware-keyboard arrows still work.
+                    let isOpen = email.id == iPadSelectedEmailID
+                    EmailRowView(email: email, searchText: modelVM.isNaturalLanguageMode ? "" : modelVM.windowSearchText, showRiskIndicator: forensicManager.isEnabled,
+                                 evidenceProvider: evidenceProvider,
+                                 onOpenAttachment: evidenceProvider == nil ? nil : { id, ordinal, child in modelVM.openEvidenceAttachment(id, ordinal, child) })
+                        .padding(.vertical, Spacing.xxxSmall)
+                        .environment(\.backgroundProminence, isOpen ? .increased : .standard)
+                        .listRowBackground(isOpen ? EmailRowView.openRowFill : nil)
+                        .tag(email.id)
+                        .onAppear { modelVM.loadMoreIfNeeded(currentID: email.id) }
+                        // IPAD-05: Restore from the Trash on iPad (the
+                        // Trash row in the sidebar, or `in:trash`).
+                        .contextMenu { iPadTrashMenu(for: email.id) }
+                        .swipeActions(edge: .trailing) { iPadTrashMenu(for: email.id) }
+                }
+                .listStyle(.plain)
+                .alert(String(localized: "Could not open the attachment"),
+                       isPresented: Binding(get: { modelVM.evidenceOpenFailure != nil }, set: { if !$0 { modelVM.evidenceOpenFailure = nil } })) {
+                    Button("OK", role: .cancel) { modelVM.evidenceOpenFailure = nil }
+                } message: {
+                    Text(modelVM.evidenceOpenFailure ?? "")
+                }
+                .safeAreaInset(edge: .top) {
+                    if modelVM.reviewStateFilter == .trashed {
+                        Label("Trash: touch and hold an email, or swipe it, to restore it.", systemImage: "trash")
+                            .font(Typography.caption1)
+                            .foregroundColor(AppColors.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, Spacing.small)
+                            .padding(.vertical, Spacing.xxSmall)
+                            .background(.bar)
+                            .accessibilityIdentifier("ipad.trash.banner")
+                    }
+                }
+                }
+            } else {
+                WelcomeHubView(onOpenArchive: { openPanelFallback() }, onBrowseFiles: { showFileImporter = true })
+            }
+        }
+    }
+
+    /// The open email and the docked panel under it (both iPad layouts).
+    private func iPadDetailColumn(for email: MBOXParser.RawEmail) -> some View {
+        VStack(spacing: 0) {
+            EmailDetailView(
+                email: email,
+                orderedIDs: modelVM.visibleOrderedIDs,
+                onNavigate: { newID in iPadSelectedEmailID = newID },
+                onClose: { withAnimation { iPadSelectedEmailID = nil } },
+                searchText: modelVM.searchText,
+                positionOffset: modelVM.listPositionOffset,
+                listTotal: modelVM.displayedEmailCount,
+                canPageForward: modelVM.canPageAfterWindow,
+                canPageBackward: modelVM.canPageBeforeWindow,
+                loadAdjacentPage: { forward in await modelVM.loadAdjacentPage(forward: forward) }
+            )
+            .id(email.id)
+
+            if appState.dockedBottomPanel != nil && modelVM.isParsed {
+                dockedBottomPanelView
+            }
+        }
+    }
+
     #endif
 
     // MARK: - Forensic Mode Banner

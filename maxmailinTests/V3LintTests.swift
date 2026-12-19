@@ -393,3 +393,32 @@ struct MotionSafeTransitionTests {
         #expect(String(describing: MotionSafeTransition.transition(slide, reduceMotion: false)) == String(describing: slide))
     }
 }
+
+/// HIG: with an archive open, iPad uses the system split view (sidebar · list ·
+/// email), not hand-built fixed-width panes.
+@Suite("iPad layout")
+struct IPadLayoutTests {
+    private static let contentView = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("maxmailin/ContentView.swift")
+
+    /// The source between `start` and the next `private var`/`private func`.
+    private static func member(_ start: String, in text: String) -> String? {
+        guard let a = text.range(of: start) else { return nil }
+        let rest = text[a.upperBound...]
+        let end = rest.range(of: #"\n    private (var|func) "#, options: .regularExpression)?.lowerBound ?? rest.endIndex
+        return String(rest[..<end])
+    }
+
+    @Test("An open archive shows NavigationSplitView with three columns")
+    func splitViewIsDefault() throws {
+        let text = try String(contentsOf: Self.contentView, encoding: .utf8)
+        let layout = try #require(Self.member("private var iPadLayout: some View {", in: text))
+        #expect(layout.contains("if modelVM.showParsedList && !useLegacyIPadPanes {\n                iPadSplitPanes"))
+        let split = try #require(Self.member("private var iPadSplitPanes: some View {", in: text))
+        #expect(split.contains("NavigationSplitView(columnVisibility:"))
+        #expect(split.contains("} content: {") && split.contains("} detail: {"))
+        #expect(split.contains("ContentUnavailableView(\"No Email Selected\""))
+        #expect(text.contains("@AppStorage(\"ipad.legacyPanes\") private var useLegacyIPadPanes = false"))
+    }
+}
