@@ -1,0 +1,414 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "mailin"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "maxmailin"
+          }
+        }
+      }
+    },
+    "mailin Review Pack" : {
+
+    },
+    "mailin Review Response" : {
+
+    },
+    "mailin Script" : {
+
+    },
+    "MBOX Email Archive" : {
+
+    },
+    "NSDesktopFolderUsageDescription" : {
+      "comment" : "Privacy - Desktop Folder Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin greift auf deinen Schreibtisch zu, um E-Mail-Archivdateien zu öffnen, die du zum Importieren auswählst, und um exportierte Ergebnisse zu sichern. Zum Beispiel eine auf dem Schreibtisch gesicherte .eml-Datei öffnen oder einen forensischen Bericht als CSV exportieren. Es wird nur auf Dateien zugegriffen, die du ausdrücklich auswählst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "mailin accesses your Desktop to open email archive files you select for import and to save exported results. For example, opening an .eml file saved on your Desktop, or exporting a forensic report as CSV. Only files you explicitly choose are accessed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accede a tu Escritorio para abrir los archivos de correo que seleccionas para importar y para guardar los resultados exportados. Por ejemplo, abrir un archivo .eml guardado en el Escritorio o exportar un informe forense como CSV. Solo se accede a los archivos que eliges expresamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accède à votre Bureau pour ouvrir les fichiers d’archive de messagerie que vous choisissez d’importer et pour enregistrer les résultats exportés. Par exemple, ouvrir un fichier .eml enregistré sur le Bureau ou exporter un rapport forensique au format CSV. Seuls les fichiers que vous choisissez explicitement sont utilisés."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin आपके डेस्कटॉप तक पहुँचता है ताकि आयात के लिए चुनी गई ईमेल संग्रह फ़ाइलें खोल सके और निर्यात किए गए परिणाम सहेज सके। उदाहरण के लिए, डेस्कटॉप पर सहेजी गई .eml फ़ाइल खोलना या फ़ॉरेंसिक रिपोर्ट को CSV के रूप में निर्यात करना। केवल वही फ़ाइलें खोली जाती हैं जिन्हें आप स्वयं चुनते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accede alla Scrivania per aprire i file di archivio email che selezioni per l’importazione e per salvare i risultati esportati. Ad esempio, aprire un file .eml salvato sulla Scrivania o esportare un rapporto forense in CSV. Si accede solo ai file che scegli esplicitamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailinは、読み込むために選択したメールアーカイブファイルを開いたり、書き出した結果を保存したりするためにデスクトップにアクセスします。たとえば、デスクトップに保存した.emlファイルを開いたり、フォレンジックレポートをCSVとして書き出したりします。アクセスするのは明示的に選択したファイルだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin은 가져오기 위해 선택한 이메일 아카이브 파일을 열고 내보낸 결과를 저장하기 위해 데스크탑에 접근합니다. 예를 들어 데스크탑에 저장된 .eml 파일을 열거나 포렌식 보고서를 CSV로 내보낼 때입니다. 직접 선택한 파일에만 접근합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mailin acessa sua Mesa para abrir os arquivos de e-mail que você seleciona para importar e para salvar os resultados exportados. Por exemplo, abrir um arquivo .eml salvo na Mesa ou exportar um relatório forense como CSV. Somente os arquivos que você escolhe explicitamente são acessados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 访问你的桌面，以打开你选择导入的邮件归档文件，并存储导出的结果。例如，打开存储在桌面上的 .eml 文件，或将取证报告导出为 CSV。只会访问你明确选择的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 會取用你的桌面，以打開你選擇匯入的郵件封存檔，並儲存匯出的結果。例如，打開儲存在桌面上的 .eml 檔，或將鑑識報告匯出為 CSV。只會取用你明確選擇的檔案。"
+          }
+        }
+      }
+    },
+    "NSDocumentsFolderUsageDescription" : {
+      "comment" : "Privacy - Documents Folder Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin greift auf deinen Dokumente-Ordner zu, um E-Mail-Archivdateien zu öffnen, die du zum Importieren auswählst, und um exportierte Ergebnisse zu sichern. Zum Beispiel eine in Dokumente gesicherte .mbox-Datei aus Gmail Takeout öffnen oder analysierte E-Mails als PDF exportieren. Es wird nur auf Dateien zugegriffen, die du ausdrücklich auswählst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "mailin accesses your Documents folder to open email archive files you select for import and to save exported results. For example, opening a Gmail Takeout .mbox file stored in Documents, or saving a PDF export of analyzed emails. Only files you explicitly choose are accessed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accede a tu carpeta Documentos para abrir los archivos de correo que seleccionas para importar y para guardar los resultados exportados. Por ejemplo, abrir un archivo .mbox de Gmail Takeout guardado en Documentos o guardar como PDF los correos analizados. Solo se accede a los archivos que eliges expresamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accède à votre dossier Documents pour ouvrir les fichiers d’archive de messagerie que vous choisissez d’importer et pour enregistrer les résultats exportés. Par exemple, ouvrir un fichier .mbox de Gmail Takeout stocké dans Documents ou enregistrer en PDF les e-mails analysés. Seuls les fichiers que vous choisissez explicitement sont utilisés."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin आपके दस्तावेज़ फ़ोल्डर तक पहुँचता है ताकि आयात के लिए चुनी गई ईमेल संग्रह फ़ाइलें खोल सके और निर्यात किए गए परिणाम सहेज सके। उदाहरण के लिए, दस्तावेज़ में रखी Gmail Takeout की .mbox फ़ाइल खोलना या विश्लेषित ईमेल को PDF के रूप में सहेजना। केवल वही फ़ाइलें खोली जाती हैं जिन्हें आप स्वयं चुनते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accede alla cartella Documenti per aprire i file di archivio email che selezioni per l’importazione e per salvare i risultati esportati. Ad esempio, aprire un file .mbox di Gmail Takeout salvato in Documenti o salvare in PDF le email analizzate. Si accede solo ai file che scegli esplicitamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailinは、読み込むために選択したメールアーカイブファイルを開いたり、書き出した結果を保存したりするために書類フォルダにアクセスします。たとえば、書類に保存したGmail Takeoutの.mboxファイルを開いたり、分析したメールをPDFとして保存したりします。アクセスするのは明示的に選択したファイルだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin은 가져오기 위해 선택한 이메일 아카이브 파일을 열고 내보낸 결과를 저장하기 위해 문서 폴더에 접근합니다. 예를 들어 문서에 저장된 Gmail Takeout .mbox 파일을 열거나 분석한 이메일을 PDF로 저장할 때입니다. 직접 선택한 파일에만 접근합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mailin acessa sua pasta Documentos para abrir os arquivos de e-mail que você seleciona para importar e para salvar os resultados exportados. Por exemplo, abrir um arquivo .mbox do Gmail Takeout guardado em Documentos ou salvar em PDF os e-mails analisados. Somente os arquivos que você escolhe explicitamente são acessados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 访问你的“文稿”文件夹，以打开你选择导入的邮件归档文件，并存储导出的结果。例如，打开存储在“文稿”中的 Gmail Takeout .mbox 文件，或将分析过的邮件存储为 PDF。只会访问你明确选择的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 會取用你的「文件」檔案夾，以打開你選擇匯入的郵件封存檔，並儲存匯出的結果。例如，打開儲存在「文件」中的 Gmail Takeout .mbox 檔，或將分析過的郵件儲存為 PDF。只會取用你明確選擇的檔案。"
+          }
+        }
+      }
+    },
+    "NSDownloadsFolderUsageDescription" : {
+      "comment" : "Privacy - Downloads Folder Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin greift auf deinen Downloads-Ordner zu, um heruntergeladene E-Mail-Archivdateien zu öffnen. Zum Beispiel ein Google-Takeout-.mbox-Archiv oder eine Outlook-.pst-Datei, die du von deinem E-Mail-Anbieter geladen hast. Es wird nur auf Dateien zugegriffen, die du ausdrücklich auswählst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "mailin accesses your Downloads folder to open email archive files you have downloaded. For example, opening a Google Takeout .mbox archive or an Outlook .pst file downloaded from your email provider. Only files you explicitly choose are accessed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accede a tu carpeta Descargas para abrir los archivos de correo que has descargado. Por ejemplo, abrir un archivo .mbox de Google Takeout o un archivo .pst de Outlook descargado de tu proveedor de correo. Solo se accede a los archivos que eliges expresamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accède à votre dossier Téléchargements pour ouvrir les fichiers d’archive de messagerie que vous avez téléchargés. Par exemple, ouvrir une archive .mbox de Google Takeout ou un fichier .pst d’Outlook téléchargé depuis votre fournisseur de messagerie. Seuls les fichiers que vous choisissez explicitement sont utilisés."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin आपके डाउनलोड फ़ोल्डर तक पहुँचता है ताकि आपके द्वारा डाउनलोड की गई ईमेल संग्रह फ़ाइलें खोल सके। उदाहरण के लिए, अपने ईमेल प्रदाता से डाउनलोड किया गया Google Takeout .mbox संग्रह या Outlook .pst फ़ाइल खोलना। केवल वही फ़ाइलें खोली जाती हैं जिन्हें आप स्वयं चुनते हैं।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin accede alla cartella Download per aprire i file di archivio email che hai scaricato. Ad esempio, aprire un archivio .mbox di Google Takeout o un file .pst di Outlook scaricato dal tuo provider di posta. Si accede solo ai file che scegli esplicitamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailinは、ダウンロードしたメールアーカイブファイルを開くためにダウンロードフォルダにアクセスします。たとえば、メールプロバイダからダウンロードしたGoogle Takeoutの.mboxアーカイブやOutlookの.pstファイルを開きます。アクセスするのは明示的に選択したファイルだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin은 다운로드한 이메일 아카이브 파일을 열기 위해 다운로드 폴더에 접근합니다. 예를 들어 이메일 제공업체에서 다운로드한 Google Takeout .mbox 아카이브나 Outlook .pst 파일을 열 때입니다. 직접 선택한 파일에만 접근합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mailin acessa sua pasta Downloads para abrir os arquivos de e-mail que você baixou. Por exemplo, abrir um arquivo .mbox do Google Takeout ou um arquivo .pst do Outlook baixado do seu provedor de e-mail. Somente os arquivos que você escolhe explicitamente são acessados."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 访问你的“下载”文件夹，以打开你下载的邮件归档文件。例如，打开从邮件服务商下载的 Google Takeout .mbox 归档或 Outlook .pst 文件。只会访问你明确选择的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 會取用你的「下載項目」檔案夾，以打開你下載的郵件封存檔。例如，打開從郵件服務商下載的 Google Takeout .mbox 封存檔或 Outlook .pst 檔。只會取用你明確選擇的檔案。"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Privacy - Face ID Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin verwendet Face ID, um deine Identität zu bestätigen, bevor die App entsperrt wird. Wenn du zum Beispiel die biometrische Sperre in den Einstellungen aktiviert hast, wird Face ID bei jedem Öffnen der App verlangt, damit deine E-Mail-Archive vor unbefugtem Zugriff geschützt sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "mailin uses Face ID to verify your identity before unlocking the app. For example, when you have enabled biometric lock in Settings, Face ID is required each time you open the app to protect your email archives from unauthorized access."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin usa Face ID para verificar tu identidad antes de desbloquear la app. Por ejemplo, si has activado el bloqueo biométrico en Ajustes, se pedirá Face ID cada vez que abras la app para proteger tus archivos de correo frente a accesos no autorizados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin utilise Face ID pour vérifier votre identité avant de déverrouiller l’app. Par exemple, si vous avez activé le verrouillage biométrique dans les Réglages, Face ID est demandé à chaque ouverture de l’app afin de protéger vos archives de messagerie contre tout accès non autorisé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin ऐप अनलॉक करने से पहले आपकी पहचान सत्यापित करने के लिए Face ID का उपयोग करता है। उदाहरण के लिए, यदि आपने सेटिंग्स में बायोमेट्रिक लॉक चालू किया है, तो आपके ईमेल संग्रहों को अनधिकृत पहुँच से बचाने के लिए हर बार ऐप खोलने पर Face ID आवश्यक होता है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin usa Face ID per verificare la tua identità prima di sbloccare l’app. Ad esempio, se hai attivato il blocco biometrico in Impostazioni, Face ID viene richiesto a ogni apertura dell’app per proteggere i tuoi archivi email da accessi non autorizzati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailinは、Appのロックを解除する前に本人確認のためFace IDを使用します。たとえば、設定で生体認証ロックをオンにしている場合、メールアーカイブを不正なアクセスから守るため、Appを開くたびにFace IDが必要になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin은 앱의 잠금을 해제하기 전에 본인을 확인하기 위해 Face ID를 사용합니다. 예를 들어 설정에서 생체 인식 잠금을 켠 경우, 이메일 아카이브를 무단 접근으로부터 보호하기 위해 앱을 열 때마다 Face ID가 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mailin usa o Face ID para verificar sua identidade antes de desbloquear o app. Por exemplo, se você ativou o bloqueio biométrico em Ajustes, o Face ID será solicitado sempre que abrir o app, protegendo seus arquivos de e-mail contra acesso não autorizado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 在解锁 App 前使用面容 ID 验证你的身份。例如，如果你在“设置”中开启了生物识别锁定，每次打开 App 都需要面容 ID，以防你的邮件归档被未经授权访问。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 在解鎖 App 前使用 Face ID 驗證你的身分。例如，若你在「設定」中開啟了生物辨識鎖定，每次打開 App 都需要 Face ID，以防你的郵件封存檔遭未經授權的取用。"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright" : {
+      "comment" : "Copyright (human-readable)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Copyright © 2025-2026 mailin. All rights reserved."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "Privacy - Speech Recognition Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin erkennt die Sprache in Audio- und Videoanhängen auf diesem Gerät, damit die Worte einer Aufnahme wie ein Dokument durchsucht werden können. Zum Beispiel die Sprachnotiz finden, in der eine Vertragsklausel besprochen wurde. Nichts wird irgendwohin gesendet; die Erkennung läuft nur, wenn der Schalter unter Einstellungen ▸ Module eingeschaltet ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "mailin recognises the speech in audio and video attachments on this device, so a recording's words can be searched like a document. For example, finding the voice memo in which a contract term was discussed. Nothing is sent anywhere; recognition runs only when the switch in Settings ▸ Modules is on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin reconoce el habla de los adjuntos de audio y vídeo en este dispositivo, para que las palabras de una grabación puedan buscarse como un documento. Por ejemplo, encontrar la nota de voz en la que se habló de una cláusula del contrato. No se envía nada a ningún sitio; el reconocimiento solo funciona cuando el interruptor de Ajustes ▸ Módulos está activado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin reconnaît la parole dans les pièces jointes audio et vidéo sur cet appareil, afin que les mots d’un enregistrement puissent être recherchés comme dans un document. Par exemple, retrouver le mémo vocal où une clause de contrat a été discutée. Rien n’est envoyé nulle part ; la reconnaissance ne fonctionne que si l’interrupteur dans Réglages ▸ Modules est activé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin इस डिवाइस पर ऑडियो और वीडियो अटैचमेंट की बोली पहचानता है, ताकि किसी रिकॉर्डिंग के शब्द दस्तावेज़ की तरह खोजे जा सकें। उदाहरण के लिए, वह वॉइस मेमो ढूँढना जिसमें अनुबंध की किसी शर्त पर बात हुई थी। कुछ भी कहीं नहीं भेजा जाता; पहचान केवल तभी चलती है जब सेटिंग्स ▸ मॉड्यूल में स्विच चालू हो।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin riconosce il parlato negli allegati audio e video su questo dispositivo, così le parole di una registrazione possono essere cercate come in un documento. Ad esempio, trovare il memo vocale in cui si è discussa una clausola del contratto. Nulla viene inviato altrove; il riconoscimento funziona solo quando l’interruttore in Impostazioni ▸ Moduli è attivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailinは、このデバイス上で音声・ビデオの添付ファイルの音声を認識し、録音の言葉を書類のように検索できるようにします。たとえば、契約条件について話したボイスメモを見つけます。データはどこにも送信されません。認識は「設定 ▸ モジュール」のスイッチがオンのときだけ行われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin은 이 기기에서 오디오 및 비디오 첨부 파일의 음성을 인식하여 녹음된 말을 문서처럼 검색할 수 있게 합니다. 예를 들어 계약 조항을 논의한 음성 메모를 찾을 때입니다. 어떤 것도 외부로 전송되지 않으며, 인식은 설정 ▸ 모듈의 스위치가 켜져 있을 때만 실행됩니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O mailin reconhece a fala em anexos de áudio e vídeo neste dispositivo, para que as palavras de uma gravação possam ser pesquisadas como num documento. Por exemplo, encontrar o memorando de voz em que uma cláusula do contrato foi discutida. Nada é enviado para lugar nenhum; o reconhecimento só funciona quando o botão em Ajustes ▸ Módulos está ativado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 在此设备上识别音频和视频附件中的语音，让录音中的话语可以像文稿一样被搜索。例如，找到讨论过某项合同条款的语音备忘录。不会向任何地方发送任何内容；只有在“设置 ▸ 模块”中的开关打开时才会进行识别。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mailin 在此裝置上辨識音訊和影片附件中的語音，讓錄音中的話語可以像文件一樣被搜尋。例如，找到討論過某項合約條款的語音備忘錄。不會向任何地方傳送任何內容；只有在「設定 ▸ 模組」中的開關開啟時才會進行辨識。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

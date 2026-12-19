@@ -422,3 +422,50 @@ struct IPadLayoutTests {
         #expect(text.contains("@AppStorage(\"ipad.legacyPanes\") private var useLegacyIPadPanes = false"))
     }
 }
+
+/// Platform conventions checked on the built app (Apple-standards item 6).
+@Suite("Platform conventions")
+struct PlatformConventionTests {
+    static let usageKeys = ["NSDesktopFolderUsageDescription", "NSDocumentsFolderUsageDescription",
+                            "NSDownloadsFolderUsageDescription", "NSFaceIDUsageDescription",
+                            "NSSpeechRecognitionUsageDescription"]
+    static let languages = ["de", "es", "fr", "hi", "it", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"]
+
+    @Test("Every permission prompt ships translated in all 10 languages")
+    func permissionPromptsAreTranslated() throws {
+        for language in Self.languages {
+            let path = try #require(Bundle.main.path(forResource: "InfoPlist", ofType: "strings", inDirectory: nil, forLocalization: language),
+                                    "InfoPlist.strings for \(language)")
+            let table = try #require(NSDictionary(contentsOfFile: path) as? [String: String])
+            for key in Self.usageKeys {
+                let english = Bundle.main.object(forInfoDictionaryKey: key) as? String
+                let value = try #require(table[key], "\(key) in \(language)")
+                #expect(!value.isEmpty && value != english, "\(key) in \(language) is translated")
+            }
+        }
+    }
+
+    /// The Mac build writes an empty UIBackgroundModes (iOS-only key), so the
+    /// check reads the Info.plist files both editions are built from.
+    @Test("The background analysis task can be scheduled on iPhone and iPad")
+    @MainActor
+    func backgroundProcessingIsDeclared() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        for name in ["Info.plist", "Info-Connected.plist"] {
+            let data = try Data(contentsOf: root.appendingPathComponent(name))
+            let plist = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+            let modes = plist["UIBackgroundModes"] as? [String] ?? []
+            #expect(modes.contains("processing"), "\(name): BGProcessingTaskRequest is refused without the processing mode")
+            let permitted = plist["BGTaskSchedulerPermittedIdentifiers"] as? [String] ?? []
+            #expect(permitted.contains(BackgroundAnalysisManager.taskIdentifier), "\(name)")
+        }
+    }
+
+    @Test("⌘? is left to the Help menu's search field")
+    func helpSearchShortcutIsFree() throws {
+        let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("maxmailin/mailinApp.swift")
+        let text = try String(contentsOf: app, encoding: .utf8)
+        #expect(!text.contains(#".keyboardShortcut("?", modifiers: [.command])"#))
+    }
+}
