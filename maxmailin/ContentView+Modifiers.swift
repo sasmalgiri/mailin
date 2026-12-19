@@ -1480,12 +1480,13 @@ struct InvestigationPDFExportFile: FileDocument {
 struct EmailManagementModifier: ViewModifier {
     @ObservedObject var modelVM: ParsedEmailListViewModel
     @Binding var selectedEmailIDs: Set<UUID>
+    @Environment(\.undoManager) private var undoManager
 
     func body(content: Content) -> some View {
         content
             .onReceive(NotificationCenter.default.publisher(for: .deleteCurrentEmail)) { notification in
                 if let emailID = notification.object as? UUID {
-                    modelVM.deleteEmail(emailID)
+                    modelVM.deleteEmail(emailID, undoManager: undoManager)
                     selectedEmailIDs.remove(emailID)
                     modelVM.applyFilters()
                 }

@@ -85,6 +85,7 @@ struct ContentView: View {
     @State private var showWorkCenter = false
     @State private var iosToolDestination: HubDestination?
     @State private var iPadSelectedEmailID: UUID?
+    @Environment(\.undoManager) private var undoManager
     /// iPad split view: which columns show (the system sidebar button changes it).
     @State private var iPadColumnVisibility: NavigationSplitViewVisibility = .all
     /// Rollback to the hand-built iPad panes (no UI; set by MDM/defaults only).
@@ -1649,7 +1650,7 @@ struct ContentView: View {
             .tint(.blue)
         } else {
             Button(role: .destructive) {
-                modelVM.deleteEmail(id)
+                modelVM.deleteEmail(id, undoManager: undoManager)
             } label: {
                 Label("Move to Trash", systemImage: "trash")
             }

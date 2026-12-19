@@ -8797,6 +8797,44 @@ final class V2CutoverTests: XCTestCase {
         XCTAssertEqual(vm.visibleEmails.count, 10)
     }
 
+    /// Apple-standards item 6 (2026-12-19): Edit ▸ Undo (⌘Z) puts a trashed
+    /// email back, as in Mail, and Redo trashes it again.
+    func testUndoRestoresATrashedEmailAndRedoTrashesItAgain() async throws {
+        let env = try makeEnv()
+        _ = try await seed(env, count: 10)
+
+        let saved = ReviewStateService.testStoreOverride
+        ReviewStateService.testStoreOverride = env.store
+        addTeardownBlock { @MainActor in ReviewStateService.testStoreOverride = saved }
+
+        let vm = ParsedEmailListViewModel(viewModel: ContentViewModel(), archive: env.archive,
+                                          pageSize: 10, maxRetained: 50)
+        vm.isPremiumUser = true
+        await vm.reloadForQueryChangeNow()
+        let all = vm.visibleEmails.map(\.id)
+        await ReviewStateService.shared.hydrateWindow(ids: all)
+        let victim = try XCTUnwrap(all.first)
+
+        let undo = UndoManager()
+        undo.groupsByEvent = false
+        undo.beginUndoGrouping()
+        vm.deleteEmail(victim, undoManager: undo)
+        undo.endUndoGrouping()
+        XCTAssertTrue(vm.isDeleted(victim))
+        XCTAssertFalse(vm.visibleEmails.map(\.id).contains(victim))
+        XCTAssertTrue(undo.canUndo, "Move to Trash registers an undo")
+        XCTAssertEqual(undo.undoActionName, String(localized: "Move to Trash"))
+
+        undo.undo()
+        XCTAssertFalse(vm.isDeleted(victim), "Undo restores the email")
+        XCTAssertTrue(vm.visibleEmails.map(\.id).contains(victim))
+        XCTAssertTrue(undo.canRedo)
+
+        undo.redo()
+        XCTAssertTrue(vm.isDeleted(victim), "Redo trashes it again")
+        XCTAssertFalse(vm.visibleEmails.map(\.id).contains(victim))
+    }
+
     /// The same promise is made about archiving — "find it again with the
     /// Archived filter" — and `unarchiveEmail` had neither a caller nor a test.
     func testArchivedEmailIsVisibleInTheArchivedFilterAndRestorable() async throws {
