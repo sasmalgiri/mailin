@@ -1788,8 +1788,7 @@ struct ContentView: View {
     /// The email list with its action row and search field (both iPad layouts).
     private var iPadListColumn: some View {
         @Bindable var appState = appState
-        return 
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             HStack {
                 if !modelVM.showParsedList {
                     Button { showFiltersSheet = true } label: {
