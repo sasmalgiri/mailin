@@ -340,7 +340,7 @@ struct ArchiveComparisonView: View {
             Text(LocalizedStringKey(row.source.rawValue))
                 .font(.system(.caption2, design: .rounded))
                 .fontWeight(.bold)
-                .foregroundColor(.white)
+                .readableText(on: row.source == .onlyInA ? Color.blue : row.source == .onlyInB ? Color.orange : Color.green)
                 .frame(width: 34, height: 20)
                 .background(
                     RoundedRectangle(cornerRadius: CornerRadius.small)
@@ -361,7 +361,7 @@ struct ArchiveComparisonView: View {
                         .lineLimit(1)
                     Text(row.date, format: .dateTime.year().month(.abbreviated).day().hour().minute())
                         .font(Typography.caption2)
-                        .foregroundColor(AppColors.secondary.opacity(0.7))
+                        .foregroundColor(AppColors.secondary)
                         .lineLimit(1)
                 }
                 if let matched = row.matchedSubject, matched != row.subject {

@@ -25,7 +25,7 @@ struct AnalysisProgressOverlay: View {
                                 .rotationEffect(.degrees(-90))
 
                             Text("\(Int(coordinator.progress * 100))%")
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
+                                .scaledFont(size: 14, weight: .bold, design: .rounded)
                                 .foregroundColor(coordinator.accentColor)
                                 .contentTransition(.numericText())
                         }
@@ -42,20 +42,20 @@ struct AnalysisProgressOverlay: View {
 
                         HStack(spacing: 12) {
                             Text("Step \(coordinator.currentStep)/\(coordinator.totalSteps)")
-                                .font(.system(size: 11, design: .rounded))
+                                .scaledFont(size: 11, design: .rounded)
                                 .foregroundColor(.secondary)
                             Text(coordinator.elapsedFormatted)
-                                .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                .scaledFont(size: 11, weight: .medium, design: .monospaced)
                                 .foregroundColor(.secondary)
                         }
 
                         if coordinator.isStalled {
                             stallWarning
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                                .motionSafeTransition(.opacity.combined(with: .move(edge: .bottom)))
                         } else {
                             Button { coordinator.cancel() } label: {
                                 Text("Cancel")
-                                    .font(.system(size: 11))
+                                    .scaledFont(size: 11)
                                     .foregroundColor(.secondary)
                             }
                             .buttonStyle(.plain)
@@ -88,11 +88,11 @@ struct AnalysisProgressOverlay: View {
         VStack(spacing: 8) {
             HStack(spacing: 4) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundColor(.orange)
-                    .font(.system(size: 12))
+                    .foregroundColor(.readableOrange)
+                    .scaledFont(size: 12)
                 Text("No progress for \(coordinator.stallSeconds)s")
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(.orange)
+                    .scaledFont(size: 11, weight: .medium)
+                    .foregroundColor(.readableOrange)
             }
 
             HStack(spacing: 8) {

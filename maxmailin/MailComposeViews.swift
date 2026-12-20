@@ -42,7 +42,7 @@ struct MailDraftsList: View {
             }
             if model.unreadableDrafts > 0 {
                 Label(String(localized: "\(model.unreadableDrafts) drafts could not be read"), systemImage: "exclamationmark.triangle")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
             }
             ForEach(model.drafts) { draft in
                 // DRAFT-02 (owner 2026-11-21: "not selectable on clicking on it except the no
@@ -469,13 +469,13 @@ struct MailComposeSheet: View {
         let why = unavailable[attachment.id]
         return HStack(spacing: 6) {
             Image(systemName: why == nil ? "doc" : "exclamationmark.triangle")
-                .foregroundStyle(why == nil ? Color.secondary : Color.orange)
+                .foregroundStyle(why == nil ? Color.secondary : Color.readableOrange)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Text(attachment.filename).lineLimit(1)
                 Text(why ?? ByteCountFormatter.string(fromByteCount: attachment.size, countStyle: .file))
                     .font(.caption2)
-                    .foregroundStyle(why == nil ? Color.secondary : Color.orange)
+                    .foregroundStyle(why == nil ? Color.secondary : Color.readableOrange)
                     .lineLimit(2)
             }
             Button {

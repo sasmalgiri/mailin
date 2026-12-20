@@ -291,7 +291,7 @@ struct MailClientExportSheet: View {
                   : "Written \(r.records) messages but read back \(r.reparsed) (\(r.reparseFailed) damaged) — do not import this until the difference is understood.",
                   systemImage: r.verified ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
                 .font(.callout)
-                .foregroundStyle(r.verified ? .green : .orange)
+                .foregroundStyle(r.verified ? .readableGreen : .readableOrange)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("handoff.export.verdict")
             if r.verified {

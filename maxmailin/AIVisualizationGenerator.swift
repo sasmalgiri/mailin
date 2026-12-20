@@ -407,7 +407,7 @@ struct TopicFlowChartView: View {
             HStack(spacing: 0) {
                 ForEach(data.periods, id: \.self) { period in
                     Text(shortPeriod(period))
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(AppColors.secondary)
                         .frame(width: 80)
                 }
@@ -468,7 +468,7 @@ struct CommunicationHeatmapView: View {
                 .frame(width: labelWidth)
             ForEach([0, 3, 6, 9, 12, 15, 18, 21], id: \.self) { hour in
                 Text(CommunicationHeatmapData.hourLabels[hour])
-                    .font(.system(size: 8))
+                    .scaledFont(size: 8)
                     .foregroundColor(AppColors.secondary)
                     .frame(width: cellSize * 3 + 4, alignment: .leading)
             }
@@ -478,7 +478,7 @@ struct CommunicationHeatmapView: View {
     private func dayRow(day: Int) -> some View {
         HStack(spacing: 2) {
             Text(CommunicationHeatmapData.dayLabels[day])
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .foregroundColor(AppColors.secondary)
                 .frame(width: labelWidth, alignment: .trailing)
             ForEach(0..<24, id: \.self) { hour in
@@ -495,7 +495,7 @@ struct CommunicationHeatmapView: View {
     private var intensityLegend: some View {
         HStack(spacing: Spacing.xSmall) {
             Text("Less")
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
                 .foregroundColor(AppColors.secondary)
             ForEach([0.0, 0.25, 0.5, 0.75, 1.0], id: \.self) { intensity in
                 RoundedRectangle(cornerRadius: 2)
@@ -503,11 +503,11 @@ struct CommunicationHeatmapView: View {
                     .frame(width: 14, height: 14)
             }
             Text("More")
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
                 .foregroundColor(AppColors.secondary)
             Spacer()
             Text("Peak: \(data.maxCount) emails")
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
                 .foregroundColor(AppColors.secondary)
         }
     }
@@ -588,9 +588,9 @@ struct SentimentTimelineView: View {
                         context.fill(Path(ellipseIn: rect), with: .color(color))
                     }
 
-                    context.draw(Text("+1").font(.system(size: 8)).foregroundColor(.secondary), at: CGPoint(x: size.width - 12, y: 10))
-                    context.draw(Text("0").font(.system(size: 8)).foregroundColor(.secondary), at: CGPoint(x: size.width - 8, y: midY))
-                    context.draw(Text("-1").font(.system(size: 8)).foregroundColor(.secondary), at: CGPoint(x: size.width - 10, y: size.height - 10))
+                    context.draw(Text("+1").font(.caption2).foregroundColor(.secondary), at: CGPoint(x: size.width - 12, y: 10))
+                    context.draw(Text("0").font(.caption2).foregroundColor(.secondary), at: CGPoint(x: size.width - 8, y: midY))
+                    context.draw(Text("-1").font(.caption2).foregroundColor(.secondary), at: CGPoint(x: size.width - 10, y: size.height - 10))
                 }
                 .frame(width: width, height: height)
             }
@@ -600,7 +600,7 @@ struct SentimentTimelineView: View {
                 HStack(spacing: 0) {
                     ForEach(data.dataPoints) { point in
                         Text(shortPeriod(point.period))
-                            .font(.system(size: 8))
+                            .scaledFont(size: 8)
                             .foregroundColor(AppColors.secondary)
                             .frame(maxWidth: .infinity)
                     }
@@ -803,7 +803,7 @@ struct AIVisualizationDashboardView: View {
 
     private func importanceBadge(_ importance: Double) -> some View {
         Text(String(format: "%.0f%%", importance * 100))
-            .font(.system(size: 10))
+            .scaledFont(size: 10)
             .fontWeight(.semibold)
             .foregroundColor(importance > 0.7 ? AppColors.error : importance > 0.4 ? AppColors.warning : AppColors.secondary)
             .glassBadge()

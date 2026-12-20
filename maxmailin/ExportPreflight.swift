@@ -129,7 +129,7 @@ struct ExportPreflightSheet: View {
                 // OUT-01: what this format preserves, before Start.
                 Text(LocalizedStringKey(request.format.fidelity.note))
                     .font(.caption2)
-                    .foregroundStyle(request.format.fidelity == .mailPreserving ? AnyShapeStyle(.secondary) : AnyShapeStyle(.orange))
+                    .foregroundStyle(request.format.fidelity == .mailPreserving ? AnyShapeStyle(.secondary) : AnyShapeStyle(.readableOrange))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("export.preflight.fidelity")
             }

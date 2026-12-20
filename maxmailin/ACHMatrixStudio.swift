@@ -371,7 +371,7 @@ struct ACHMatrixEditorView: View {
             if let posted = model.postedDocumentNumber {
                 Label(posted, systemImage: "number.square")
                     .font(.caption.monospaced())
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.readableGreen)
             }
         }
         .padding(.horizontal)
@@ -397,6 +397,7 @@ struct ACHMatrixEditorView: View {
                         } label: {
                             Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(.tertiary)
                         }
+                        .accessibilityLabel("Remove hypothesis")
                         .buttonStyle(.plain)
                     }
                     .padding(.horizontal, Spacing.xSmall).padding(.vertical, 4)
@@ -472,7 +473,7 @@ struct ACHMatrixEditorView: View {
                 .lineLimit(2)
             Text(e.locatorLine)
                 .font(.caption2)
-                .foregroundStyle(e.isCited ? Color.secondary : Color.orange)
+                .foregroundStyle(e.isCited ? Color.secondary : Color.readableOrange)
                 .lineLimit(1)
         }
         .frame(width: evidenceColumnWidth, alignment: .leading)
@@ -519,7 +520,7 @@ struct ACHMatrixEditorView: View {
                 HStack {
                     Text("\(idx + 1).")
                         .font(Typography.caption1.weight(.bold))
-                        .foregroundStyle(idx == 0 ? Color.green : Color.secondary)
+                        .foregroundStyle(idx == 0 ? Color.readableGreen : Color.secondary)
                     Text(entry.hypothesis.title).font(Typography.caption1)
                     Spacer()
                     Text("inconsistency \(entry.score)")
@@ -533,7 +534,7 @@ struct ACHMatrixEditorView: View {
                first.score == second.score {
                 Label("Top hypotheses are tied — the evidence does not discriminate. Collect more before concluding.", systemImage: "exclamationmark.triangle")
                     .font(Typography.caption1)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
             }
         }
     }
@@ -556,7 +557,7 @@ struct ACHMatrixEditorView: View {
             let blockers = model.postBlockers
             if !blockers.isEmpty {
                 ForEach(blockers, id: \.self) { b in
-                    Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.orange)
+                    Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.readableOrange)
                 }
             }
             HStack {

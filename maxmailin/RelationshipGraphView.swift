@@ -538,7 +538,7 @@ struct RelationshipGraphView: View {
                     let textPoint = CGPoint(x: node.position.x, y: node.position.y + baseRadius + 10)
                     context.draw(
                         Text(label)
-                            .font(.system(size: 10))
+                            .font(.caption2)   // a text style: Canvas text scales with the text size too
                             .foregroundColor(.primary),
                         at: textPoint
                     )
@@ -547,7 +547,7 @@ struct RelationshipGraphView: View {
                     if kgAnnotations.contains(where: { $0.nodeID.lowercased() == node.id.lowercased() && $0.annotationType == .keyConnector }) {
                         let badgeRect = CGRect(x: node.position.x + baseRadius - 2, y: node.position.y - baseRadius - 2, width: 10, height: 10)
                         context.fill(Path(ellipseIn: badgeRect), with: .color(.purple))
-                        context.draw(Text("★").font(.system(size: 7)).foregroundColor(.white), at: CGPoint(x: badgeRect.midX, y: badgeRect.midY))
+                        context.draw(Text("★").font(.caption2).foregroundColor(.white), at: CGPoint(x: badgeRect.midX, y: badgeRect.midY))
                     }
                 }
             }
@@ -561,7 +561,7 @@ struct RelationshipGraphView: View {
                 graphSize = newSize
             }
             .contentShape(Rectangle())
-            .onTapGesture { location in
+            .onTapGesture { location in   // lint:allow graph taps by position; nodes need their own accessibility elements (follow-up)
                 handleTap(at: location)
             }
             .accessibilityElement(children: .ignore)
@@ -670,15 +670,15 @@ struct RelationshipGraphView: View {
 
             HStack {
                 Text("Negative")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(AppColors.error)
                 Spacer()
                 Text("Neutral")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(AppColors.secondary)
                 Spacer()
                 Text("Positive")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(AppColors.success)
             }
         }

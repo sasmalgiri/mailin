@@ -143,7 +143,7 @@ struct ForensicReviewView: View {
                     .overlay(alignment: .topLeading) {
                         Button { selectedEmailIDs.removeAll() } label: {
                             Label("Back to List", systemImage: "chevron.left")
-                                .font(.system(size: 12, weight: .medium))
+                                .scaledFont(size: 12, weight: .medium)
                         }
                         .buttonStyle(.plain)
                         .padding(8)
@@ -268,7 +268,7 @@ struct ForensicReviewView: View {
                 Divider().frame(height: 14)
 
                 TextField("Search...", text: $filterSearchText)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 140)
 
@@ -276,7 +276,7 @@ struct ForensicReviewView: View {
                     Button("Clear All") {
                         clearFilters()
                     }
-                    .font(.system(size: 9, weight: .medium))
+                    .scaledFont(size: 9, weight: .medium)
                     .foregroundColor(.red)
                     .buttonStyle(.plain)
                 }
@@ -284,18 +284,18 @@ struct ForensicReviewView: View {
                 Spacer()
 
                 Text("\(visibleEmails.count)/\(workingSet.count)")   // WIN-01
-                    .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                    .scaledFont(size: 10, weight: .semibold, design: .monospaced)
                     .foregroundColor(.secondary)
 
                 Divider().frame(height: 14)
 
                 Button { showHotFolders.toggle() } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "flame").font(.system(size: 9))
-                        Text("Hot Docs").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "flame").scaledFont(size: 9)
+                        Text("Hot Docs").scaledFont(size: 9, weight: .medium)
                         if !reviewManager.hotFolders.isEmpty {
                             Text("\(reviewManager.hotFolders.count)")
-                                .font(.system(size: 8, weight: .bold))
+                                .scaledFont(size: 8, weight: .bold)
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 4)
                                 .background(Capsule().fill(.red))
@@ -307,8 +307,8 @@ struct ForensicReviewView: View {
 
                 Button { showProductionSets = true } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "shippingbox").font(.system(size: 9))
-                        Text("Productions").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "shippingbox").scaledFont(size: 9)
+                        Text("Productions").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.secondary)
                 }
@@ -316,8 +316,8 @@ struct ForensicReviewView: View {
 
                 Button { showDashboard = true } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "chart.bar").font(.system(size: 9))
-                        Text("Dashboard").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "chart.bar").scaledFont(size: 9)
+                        Text("Dashboard").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.secondary)
                 }
@@ -325,9 +325,10 @@ struct ForensicReviewView: View {
 
                 Button { showCodingPanel.toggle() } label: {
                     Image(systemName: showCodingPanel ? "sidebar.trailing" : "sidebar.right")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(showCodingPanel ? .blue : .secondary)
                 }
+                .accessibilityLabel(showCodingPanel ? Text("Hide coding panel") : Text("Show coding panel"))
                 .buttonStyle(.plain)
                 .help(showCodingPanel ? String(localized: "Hide coding panel") : String(localized: "Show coding panel"))
 
@@ -402,18 +403,18 @@ struct ForensicReviewView: View {
 
     private func filterLabel(_ text: String, icon: String) -> some View {
         HStack(spacing: 3) {
-            Image(systemName: icon).font(.system(size: 9))
-            Text(text).font(.system(size: 9, weight: .semibold))
+            Image(systemName: icon).scaledFont(size: 9)
+            Text(text).scaledFont(size: 9, weight: .semibold)
         }
         .foregroundColor(.secondary)
     }
 
     private func filterChip(_ title: String, active: Bool, detail: String?) -> some View {
         HStack(spacing: 2) {
-            Text(title).font(.system(size: 9, weight: active ? .semibold : .regular))
+            Text(title).scaledFont(size: 9, weight: active ? .semibold : .regular)
             if let d = detail {
                 Text(d)
-                    .font(.system(size: 8, weight: .bold))
+                    .scaledFont(size: 8, weight: .bold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 3)
                     .background(Capsule().fill(.blue))
@@ -570,7 +571,7 @@ struct ForensicReviewView: View {
         HStack(spacing: Spacing.xSmall) {
             if selectedEmailIDs.count > 1 {
                 Text("\(selectedEmailIDs.count) selected")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(size: 10, weight: .semibold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Color.blue).cornerRadius(3)
@@ -579,16 +580,18 @@ struct ForensicReviewView: View {
                     Button {
                         for id in selectedEmailIDs { forensicManager.tag(id, as: tag) }
                     } label: {
-                        Image(systemName: tag.icon).font(.system(size: 10)).foregroundColor(tag.color)
+                        Image(systemName: tag.icon).scaledFont(size: 10).foregroundColor(tag.color)
                     }
+                    .accessibilityLabel("Tag all as \(tag.rawValue)")
                     .buttonStyle(.plain).help("Tag all as \(tag.rawValue)")
                 }
 
                 Button {
                     for id in selectedEmailIDs { forensicManager.tag(id, as: .none) }
                 } label: {
-                    Image(systemName: "tag.slash").font(.system(size: 10)).foregroundColor(.red)
+                    Image(systemName: "tag.slash").scaledFont(size: 10).foregroundColor(.red)
                 }
+                .accessibilityLabel("Remove tags from all selected")
                 .buttonStyle(.plain).help("Remove tags from all selected")
 
                 Divider().frame(height: 14)
@@ -602,8 +605,8 @@ struct ForensicReviewView: View {
 
             Button { showCrossPartyFilter.toggle() } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "person.2").font(.system(size: 9))
-                    Text("Party").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "person.2").scaledFont(size: 9)
+                    Text("Party").scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(showCrossPartyFilter ? .blue : .secondary)
             }
@@ -614,8 +617,8 @@ struct ForensicReviewView: View {
                 qcSampleIDs = Set(ids)
             } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "dice").font(.system(size: 9))
-                    Text("QC 10%").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "dice").scaledFont(size: 9)
+                    Text("QC 10%").scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(.secondary)
             }
@@ -623,10 +626,10 @@ struct ForensicReviewView: View {
 
             Button { PrivilegeScanEngine.run(modules: v3Modules, query: v3Scope.query, loaded: workingSet) } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "lock.shield").font(.system(size: 9))
-                    Text("Privilege Scan").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "lock.shield").scaledFont(size: 9)
+                    Text("Privilege Scan").scaledFont(size: 9, weight: .medium)
                 }
-                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .orange)
+                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .readableOrange)
             }
             .buttonStyle(.plain)
 
@@ -635,8 +638,8 @@ struct ForensicReviewView: View {
                     reviewManager.stopReviewQueue()
                 } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "stop.circle.fill").font(.system(size: 9))
-                        Text("Stop Queue").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "stop.circle.fill").scaledFont(size: 9)
+                        Text("Stop Queue").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.red)
                 }
@@ -646,10 +649,10 @@ struct ForensicReviewView: View {
                     startQueueReview()
                 } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "play.circle").font(.system(size: 9))
-                        Text("Queue Review").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "play.circle").scaledFont(size: 9)
+                        Text("Queue Review").scaledFont(size: 9, weight: .medium)
                     }
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
                 }
                 .buttonStyle(.plain)
                 .help("Start linear review queue through unreviewed emails")
@@ -662,8 +665,8 @@ struct ForensicReviewView: View {
 
     private var keyboardLegend: some View {
         HStack(spacing: 6) {
-            Image(systemName: "keyboard").font(.system(size: 9)).foregroundColor(.secondary)
-            Text("Quick Tag:").font(.system(size: 8)).foregroundColor(.secondary)
+            Image(systemName: "keyboard").scaledFont(size: 9).foregroundColor(.secondary)
+            Text("Quick Tag:").scaledFont(size: 8).foregroundColor(.secondary)
             keyBadge("1", label: String(localized: "Relevant"), color: .green)
             keyBadge("2", label: String(localized: "Privileged"), color: .orange)
             keyBadge("3", label: String(localized: "Irrelevant"), color: .gray)
@@ -678,12 +681,12 @@ struct ForensicReviewView: View {
     private func keyBadge(_ key: String, label: String, color: Color) -> some View {
         HStack(spacing: 2) {
             Text(key)
-                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                .scaledFont(size: 8, weight: .bold, design: .monospaced)
                 .frame(width: 12, height: 12)
                 .background(color.opacity(0.15))
                 .cornerRadius(2)
             Text(label)
-                .font(.system(size: 8))
+                .scaledFont(size: 8)
         }
         .foregroundColor(color)
     }
@@ -705,8 +708,8 @@ struct ForensicReviewView: View {
             }
         } label: {
             HStack(spacing: 2) {
-                Image(systemName: "flame").font(.system(size: 9))
-                Text("Hot").font(.system(size: 9, weight: .medium))
+                Image(systemName: "flame").scaledFont(size: 9)
+                Text("Hot").scaledFont(size: 9, weight: .medium)
             }
             .foregroundColor(.red)
         }
@@ -742,15 +745,15 @@ struct ForensicReviewView: View {
 
     private var crossPartyFilterBar: some View {
         HStack(spacing: Spacing.xSmall) {
-            Image(systemName: "person.2").font(.system(size: 10)).foregroundColor(.blue)
+            Image(systemName: "person.2").scaledFont(size: 10).foregroundColor(.blue)
             TextField("From contains...", text: $crossPartyFrom)
-                .font(.system(size: 10)).textFieldStyle(.roundedBorder).frame(width: 140)
-            Image(systemName: "arrow.right").font(.system(size: 9)).foregroundColor(.secondary)
+                .scaledFont(size: 10).textFieldStyle(.roundedBorder).frame(width: 140)
+            Image(systemName: "arrow.right").scaledFont(size: 9).foregroundColor(.secondary)
             TextField("To contains...", text: $crossPartyTo)
-                .font(.system(size: 10)).textFieldStyle(.roundedBorder).frame(width: 140)
+                .scaledFont(size: 10).textFieldStyle(.roundedBorder).frame(width: 140)
             if !crossPartyFrom.isEmpty || !crossPartyTo.isEmpty {
                 Button("Clear") { crossPartyFrom = ""; crossPartyTo = "" }
-                    .font(.system(size: 9)).buttonStyle(.plain).foregroundColor(.red)
+                    .scaledFont(size: 9).buttonStyle(.plain).foregroundColor(.red)
             }
             Spacer()
         }
@@ -763,7 +766,7 @@ struct ForensicReviewView: View {
     private var hotFolderBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                Image(systemName: "flame.fill").font(.system(size: 10)).foregroundColor(.red)
+                Image(systemName: "flame.fill").scaledFont(size: 10).foregroundColor(.red)
 
                 ForEach(reviewManager.hotFolders) { folder in
                     Button {
@@ -773,9 +776,9 @@ struct ForensicReviewView: View {
                         selectedEmailIDs = ids.isEmpty ? [] : Set([folder.emailIDs.first!])
                     } label: {
                         HStack(spacing: 3) {
-                            Text(folder.name).font(.system(size: 9, weight: .medium))
+                            Text(folder.name).scaledFont(size: 9, weight: .medium)
                             Text("\(folder.emailIDs.count)")
-                                .font(.system(size: 8, weight: .bold))
+                                .scaledFont(size: 8, weight: .bold)
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 3)
                                 .background(Capsule().fill(.red.opacity(0.7)))
@@ -794,8 +797,9 @@ struct ForensicReviewView: View {
                 }
 
                 Button { showNewHotFolder = true } label: {
-                    Image(systemName: "plus.circle").font(.system(size: 10)).foregroundColor(.secondary)
+                    Image(systemName: "plus.circle").scaledFont(size: 10).foregroundColor(.secondary)
                 }
+                .accessibilityLabel("New hot folder")
                 .buttonStyle(.plain)
 
                 Spacer()
@@ -823,7 +827,7 @@ struct ForensicReviewView: View {
             Text("NOTES").frame(width: 36, alignment: .center)
             Text("STATUS").frame(width: 60, alignment: .center)
         }
-        .font(.system(size: 9, weight: .semibold))
+        .scaledFont(size: 9, weight: .semibold)
         .foregroundColor(.secondary)
         .textCase(.uppercase)
         .padding(.horizontal, Spacing.xSmall).padding(.vertical, 4)
@@ -839,7 +843,7 @@ struct ForensicReviewView: View {
                 Text(title)
                 if sortKey == key {
                     Image(systemName: sortAscending ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 7, weight: .bold))
+                        .scaledFont(size: 7, weight: .bold)
                 }
             }
             .frame(width: width, alignment: alignment)
@@ -870,7 +874,7 @@ struct ForensicReviewView: View {
             // Tag
             if tag != .none {
                 Text(LocalizedStringKey(tag.rawValue))
-                    .font(.system(size: 9, weight: .semibold))
+                    .scaledFont(size: 9, weight: .semibold)
                     .foregroundColor(tag.color)
                     .padding(.horizontal, 3).padding(.vertical, 1)
                     .background(tag.color.opacity(0.12)).cornerRadius(2)
@@ -892,44 +896,44 @@ struct ForensicReviewView: View {
                     }
             } else if isPrivFlagged {
                 HStack(spacing: 1) {
-                    Image(systemName: "lock.shield").font(.system(size: 7))
-                    Text("Priv?").font(.system(size: 8, weight: .medium)).help("Possible privilege flags detected — review required")
+                    Image(systemName: "lock.shield").scaledFont(size: 7)
+                    Text("Priv?").scaledFont(size: 8, weight: .medium).help("Possible privilege flags detected — review required")
                 }
-                .foregroundColor(.orange).frame(width: 68, alignment: .leading)
+                .foregroundColor(.readableOrange).frame(width: 68, alignment: .leading)
             } else {
-                Text("—").font(.system(size: 9)).foregroundColor(.secondary.opacity(0.3))
+                Text("—").scaledFont(size: 9).foregroundColor(.secondary)
                     .frame(width: 68, alignment: .leading)
             }
 
             // Bates
             if let bates {
-                Text(bates).font(.system(size: 9, weight: .medium, design: .monospaced))
+                Text(bates).scaledFont(size: 9, weight: .medium, design: .monospaced)
                     .foregroundColor(.purple).frame(width: 90, alignment: .leading).lineLimit(1)
             } else {
-                Text("—").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary.opacity(0.3))
+                Text("—").scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                     .frame(width: 90, alignment: .leading)
             }
 
             // Risk
             Text("\(risk.score)")
-                .font(.system(size: 9, weight: risk.score > 0 ? .bold : .regular, design: .monospaced))
+                .scaledFont(size: 9, weight: risk.score > 0 ? .bold : .regular, design: .monospaced)
                 .foregroundColor(riskColor(risk.score))
                 .frame(width: 42, alignment: .center)
                 .help("Risk score 0-100. Safe: 0-20, Low: 21-40, Medium: 41-60, High: 61-80, Critical: 81-100")
 
             // From / To / Subject
-            Text(from).font(.system(size: 10)).lineLimit(1).frame(width: 130, alignment: .leading).padding(.leading, 4)
-            Text(to).font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1).frame(width: 110, alignment: .leading)
-            Text(subject).font(.system(size: 10)).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+            Text(from).scaledFont(size: 10).lineLimit(1).frame(width: 130, alignment: .leading).padding(.leading, 4)
+            Text(to).scaledFont(size: 10).foregroundColor(.secondary).lineLimit(1).frame(width: 110, alignment: .leading)
+            Text(subject).scaledFont(size: 10).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
 
             // Date
             Text(Self.formatDate(email.headers["Date"]))
-                .font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                .scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                 .frame(width: 80, alignment: .trailing)
 
             // Attachments
             if !email.attachments.isEmpty {
-                Text("\(email.attachments.count)").font(.system(size: 9, weight: .medium)).foregroundColor(.blue)
+                Text("\(email.attachments.count)").scaledFont(size: 9, weight: .medium).foregroundColor(.blue)
                     .frame(width: 24, alignment: .center)
             } else {
                 Text("").frame(width: 24)
@@ -938,8 +942,8 @@ struct ForensicReviewView: View {
             // Notes indicator
             if noteCount > 0 {
                 HStack(spacing: 1) {
-                    Image(systemName: "note.text").font(.system(size: 7))
-                    Text("\(noteCount)").font(.system(size: 8, weight: .medium))
+                    Image(systemName: "note.text").scaledFont(size: 7)
+                    Text("\(noteCount)").scaledFont(size: 8, weight: .medium)
                 }
                 .foregroundColor(.blue).frame(width: 36, alignment: .center)
             } else {
@@ -948,12 +952,12 @@ struct ForensicReviewView: View {
 
             // Status icons
             HStack(spacing: 2) {
-                if isHeld { Image(systemName: "lock.shield.fill").font(.system(size: 8)).foregroundColor(.orange) }
-                if isQC { Image(systemName: "dice.fill").font(.system(size: 8)).foregroundColor(.blue) }
+                if isHeld { Image(systemName: "lock.shield.fill").scaledFont(size: 8).foregroundColor(.readableOrange) }
+                if isQC { Image(systemName: "dice.fill").scaledFont(size: 8).foregroundColor(.blue) }
                 if isReviewed {
-                    Image(systemName: "checkmark.circle.fill").font(.system(size: 8)).foregroundColor(.green)
+                    Image(systemName: "checkmark.circle.fill").scaledFont(size: 8).foregroundColor(.readableGreen)
                 } else {
-                    Image(systemName: "circle").font(.system(size: 8)).foregroundColor(.secondary.opacity(0.3))
+                    Image(systemName: "circle").scaledFont(size: 8).foregroundColor(.secondary)
                 }
             }
             .frame(width: 60, alignment: .center)
@@ -984,23 +988,24 @@ struct ForensicReviewView: View {
             Divider()
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("From: \(email.headers["From"] ?? "")").font(.system(size: 10, weight: .medium))
-                    Text("To: \(email.headers["To"] ?? "")").font(.system(size: 10))
+                    Text("From: \(email.headers["From"] ?? "")").scaledFont(size: 10, weight: .medium)
+                    Text("To: \(email.headers["To"] ?? "")").scaledFont(size: 10)
                     if let cc = email.headers["Cc"], !cc.isEmpty {
-                        Text("Cc: \(cc)").font(.system(size: 10)).foregroundColor(.secondary)
+                        Text("Cc: \(cc)").scaledFont(size: 10).foregroundColor(.secondary)
                     }
-                    Text("Date: \(email.headers["Date"] ?? "")").font(.system(size: 10)).foregroundColor(.secondary)
+                    Text("Date: \(email.headers["Date"] ?? "")").scaledFont(size: 10).foregroundColor(.secondary)
                 }
                 Spacer()
                 Button { expandedEmailID = nil } label: {
                     Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             Divider()
             Text(String(email.plainBody.prefix(800)))
-                .font(.system(size: 10))
-                .foregroundColor(.primary.opacity(0.85))
+                .scaledFont(size: 10)
+                .foregroundColor(.secondary)
                 .lineLimit(12)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1046,22 +1051,22 @@ struct ForensicReviewView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Image(systemName: "doc.text.magnifyingglass").foregroundColor(.blue)
-                Text("Coding Panel").font(.system(size: 11, weight: .semibold))
+                Text("Coding Panel").scaledFont(size: 11, weight: .semibold)
                     .help("Review and classify the selected email here — read the preview, assign a tag, and add notes")
                 Spacer()
                 if let bates = batesManager.getBatesNumber(for: email.id) {
-                    Text(bates).font(.system(size: 10, weight: .medium, design: .monospaced)).foregroundColor(.purple)
+                    Text(bates).scaledFont(size: 10, weight: .medium, design: .monospaced).foregroundColor(.purple)
                         .help("Bates number — a unique tracking ID assigned to this document for legal reference")
                 }
             }
             Text(email.headers["Subject"] ?? "(No Subject)")
-                .font(.system(size: 11, weight: .medium))
+                .scaledFont(size: 11, weight: .medium)
                 .lineLimit(2)
             HStack(spacing: 8) {
                 Text("From: \(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
                 Text(email.headers["Date"] ?? "")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
     }
@@ -1069,13 +1074,13 @@ struct ForensicReviewView: View {
     private func documentPreview(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text("Document Preview").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("Document Preview").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     .help("A quick look at the email content — read this to decide how to tag the email")
                 Spacer()
             }
             Text(String(email.plainBody.prefix(1200)))
-                .font(.system(size: 10))
-                .foregroundColor(.primary.opacity(0.85))
+                .scaledFont(size: 10)
+                .foregroundColor(.secondary)
                 .frame(maxHeight: 200)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -1083,7 +1088,7 @@ struct ForensicReviewView: View {
 
     private func evidenceTagSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Evidence Tag — Click to classify this email").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Evidence Tag — Click to classify this email").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Classify this email by clicking a tag below. Relevant = important evidence. Privileged = legally protected. Flagged = needs attention. Suspicious = potentially tampered.")
             HStack(spacing: 4) {
                 ForEach(ForensicManager.EvidenceTag.allCases, id: \.self) { tagOpt in
@@ -1092,10 +1097,10 @@ struct ForensicReviewView: View {
                     } label: {
                         VStack(spacing: 2) {
                             Image(systemName: tagOpt.icon)
-                                .font(.system(size: 12))
+                                .scaledFont(size: 12)
                                 .foregroundColor(tagOpt.color)
                             Text(LocalizedStringKey(tagOpt.rawValue))
-                                .font(.system(size: 8))
+                                .scaledFont(size: 8)
                                 .foregroundColor(forensicManager.tagForEmail(email.id) == tagOpt ? tagOpt.color : .secondary)
                         }
                         .frame(width: 50, height: 38)
@@ -1117,8 +1122,8 @@ struct ForensicReviewView: View {
                     forensicManager.tag(email.id, as: .none)
                 } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: "tag.slash").font(.system(size: 9))
-                        Text("Remove Tag").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "tag.slash").scaledFont(size: 9)
+                        Text("Remove Tag").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.red)
                 }
@@ -1127,9 +1132,9 @@ struct ForensicReviewView: View {
 
             if let flags = forensicManager.privilegeFlags[email.id], !flags.isEmpty {
                 HStack(spacing: 4) {
-                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.orange)
+                    Image(systemName: "lock.shield.fill").scaledFont(size: 9).foregroundColor(.readableOrange)
                     Text("Privilege indicators: \(flags.joined(separator: ", "))")
-                        .font(.system(size: 9)).foregroundColor(.orange)
+                        .scaledFont(size: 9).foregroundColor(.readableOrange)
                 }
             }
         }
@@ -1138,10 +1143,10 @@ struct ForensicReviewView: View {
     private func notesSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Notes").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("Notes").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 Spacer()
                 Text("\(reviewManager.emailNotes[email.id]?.count ?? 0)")
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(size: 9, weight: .bold)
                     .foregroundColor(.blue)
             }
 
@@ -1149,22 +1154,23 @@ struct ForensicReviewView: View {
                 ForEach(notes) { note in
                     HStack(alignment: .top, spacing: 6) {
                         Image(systemName: note.category.icon)
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(note.category.color)
                             .frame(width: 14)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(note.text).font(.system(size: 10))
+                            Text(note.text).scaledFont(size: 10)
                             HStack {
-                                Text(note.author).font(.system(size: 8)).foregroundColor(.secondary)
-                                Text(note.timestamp, style: .relative).font(.system(size: 8)).foregroundColor(.secondary)
+                                Text(note.author).scaledFont(size: 8).foregroundColor(.secondary)
+                                Text(note.timestamp, style: .relative).scaledFont(size: 8).foregroundColor(.secondary)
                             }
                         }
                         Spacer()
                         Button {
                             reviewManager.deleteNote(note.id, from: email.id)
                         } label: {
-                            Image(systemName: "xmark").font(.system(size: 8)).foregroundColor(.secondary)
+                            Image(systemName: "xmark").scaledFont(size: 8).foregroundColor(.secondary)
                         }
+                        .accessibilityLabel("Delete note")
                         .buttonStyle(.plain)
                     }
                     .padding(6)
@@ -1183,14 +1189,14 @@ struct ForensicReviewView: View {
                     }
                 } label: {
                     Image(systemName: noteCategory.icon)
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(noteCategory.color)
                 }
                 .menuStyle(.borderlessButton)
                 .frame(width: 24)
 
                 TextField("Add note...", text: $noteText)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .textFieldStyle(.roundedBorder)
                     .onSubmit {
                         if !noteText.isEmpty {
@@ -1205,8 +1211,9 @@ struct ForensicReviewView: View {
                         noteText = ""
                     }
                 } label: {
-                    Image(systemName: "plus.circle.fill").font(.system(size: 12)).foregroundColor(.blue)
+                    Image(systemName: "plus.circle.fill").scaledFont(size: 12).foregroundColor(.blue)
                 }
+                .accessibilityLabel("Add note")
                 .buttonStyle(.plain)
                 .disabled(noteText.isEmpty)
             }
@@ -1215,38 +1222,38 @@ struct ForensicReviewView: View {
 
     private func metadataSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Metadata").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Metadata").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
 
             let risk = ForensicManager.assessRisk(for: email)
             HStack {
-                Text("Risk Score:").font(.system(size: 10)).foregroundColor(.secondary)
-                Text("\(risk.score)/100").font(.system(size: 10, weight: .bold)).foregroundColor(riskColor(risk.score))
+                Text("Risk Score:").scaledFont(size: 10).foregroundColor(.secondary)
+                Text("\(risk.score)/100").scaledFont(size: 10, weight: .bold).foregroundColor(riskColor(risk.score))
                     .help("Risk score 0-100. Safe: 0-20, Low: 21-40, Medium: 41-60, High: 61-80, Critical: 81-100")
-                Text(LocalizedStringKey(risk.level.rawValue)).font(.system(size: 9)).foregroundColor(.secondary)
+                Text(LocalizedStringKey(risk.level.rawValue)).scaledFont(size: 9).foregroundColor(.secondary)
             }
 
             if let custodian = custodianManager.custodian(for: email.id) {
                 HStack {
-                    Text("Custodian:").font(.system(size: 10)).foregroundColor(.secondary)
-                    Text(custodian).font(.system(size: 10, weight: .medium))
+                    Text("Custodian:").scaledFont(size: 10).foregroundColor(.secondary)
+                    Text(custodian).scaledFont(size: 10, weight: .medium)
                 }
             }
 
             if custodianManager.isUnderLegalHold(email.id) {
                 HStack(spacing: 3) {
-                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.orange)
-                    Text("Under Legal Hold").font(.system(size: 10, weight: .medium)).foregroundColor(.orange)
+                    Image(systemName: "lock.shield.fill").scaledFont(size: 9).foregroundColor(.readableOrange)
+                    Text("Under Legal Hold").scaledFont(size: 10, weight: .medium).foregroundColor(.readableOrange)
                 }
             }
 
             HStack {
-                Text("Attachments:").font(.system(size: 10)).foregroundColor(.secondary)
-                Text("\(email.attachments.count)").font(.system(size: 10, weight: .medium))
+                Text("Attachments:").scaledFont(size: 10).foregroundColor(.secondary)
+                Text("\(email.attachments.count)").scaledFont(size: 10, weight: .medium)
             }
 
             if let msgID = email.headers["Message-ID"] ?? email.headers["Message-Id"] {
                 Text("Message-ID: \(msgID)")
-                    .font(.system(size: 9, design: .monospaced))
+                    .scaledFont(size: 9, design: .monospaced)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }
@@ -1255,21 +1262,22 @@ struct ForensicReviewView: View {
 
     private func hotFolderSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Hot Folders").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Hot Folders").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
             let memberOf = reviewManager.hotFolders.filter { $0.emailIDs.contains(email.id) }
             if memberOf.isEmpty {
-                Text("Not in any hot folder").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("Not in any hot folder").scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 ForEach(memberOf) { folder in
                     HStack(spacing: 4) {
-                        Image(systemName: "flame.fill").font(.system(size: 8)).foregroundColor(.red)
-                        Text(folder.name).font(.system(size: 10))
+                        Image(systemName: "flame.fill").scaledFont(size: 8).foregroundColor(.red)
+                        Text(folder.name).scaledFont(size: 10)
                         Spacer()
                         Button {
                             reviewManager.removeFromHotFolder(folder.id, emailIDs: [email.id])
                         } label: {
-                            Image(systemName: "minus.circle").font(.system(size: 9)).foregroundColor(.red)
+                            Image(systemName: "minus.circle").scaledFont(size: 9).foregroundColor(.red)
                         }
+                        .accessibilityLabel("Remove from hot folder")
                         .buttonStyle(.plain)
                     }
                 }
@@ -1283,31 +1291,32 @@ struct ForensicReviewView: View {
                         }
                     }
                 }
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
             }
         }
     }
 
     private func productionSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Production Sets").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Production Sets").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
             let memberOf = reviewManager.productionSets.filter { $0.emailIDs.contains(email.id) }
             if memberOf.isEmpty {
-                Text("Not in any production").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("Not in any production").scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 ForEach(memberOf) { prod in
                     HStack(spacing: 4) {
-                        Image(systemName: prod.status.icon).font(.system(size: 8)).foregroundColor(prod.status.color)
-                        Text(prod.name).font(.system(size: 10))
-                        Text(LocalizedStringKey(prod.status.rawValue)).font(.system(size: 8)).foregroundColor(prod.status.color)
+                        Image(systemName: prod.status.icon).scaledFont(size: 8).foregroundColor(prod.status.color)
+                        Text(prod.name).scaledFont(size: 10)
+                        Text(LocalizedStringKey(prod.status.rawValue)).scaledFont(size: 8).foregroundColor(prod.status.color)
                         Spacer()
                         Button(role: .destructive) {
                             reviewManager.removeFromProductionSet(prod.id, emailIDs: [email.id])
                         } label: {
                             Image(systemName: "minus.circle.fill")
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 .foregroundColor(.red)
                         }
+                        .accessibilityLabel("Remove from \(prod.name)")
                         .buttonStyle(.plain)
                         .help("Remove from \(prod.name)")
                     }
@@ -1323,7 +1332,7 @@ struct ForensicReviewView: View {
                             }
                         }
                     }
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
 
                     if !memberOf.isEmpty {
                         Menu("Remove from production...") {
@@ -1333,7 +1342,7 @@ struct ForensicReviewView: View {
                                 }
                             }
                         }
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     }
                 }
             }
@@ -1343,15 +1352,15 @@ struct ForensicReviewView: View {
     private var emptyCodePanel: some View {
         VStack(spacing: 12) {
             Image(systemName: "doc.text.magnifyingglass")
-                .font(.system(size: 32))
+                .scaledFont(size: 32)
                 .foregroundColor(.blue.opacity(0.3))
 
             Text("Select an email to start reviewing")
-                .font(.system(size: 12, weight: .medium))
+                .scaledFont(size: 12, weight: .medium)
                 .foregroundColor(.secondary)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("How to review emails:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("How to review emails:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 guideRow(icon: "1.circle.fill", color: .blue, text: "Click any email from the list on the left")
                 guideRow(icon: "2.circle.fill", color: .blue, text: "Read the preview and check its metadata here")
                 guideRow(icon: "3.circle.fill", color: .blue, text: "Tag it as Relevant, Privileged, Flagged, etc.")
@@ -1361,7 +1370,7 @@ struct ForensicReviewView: View {
             .background(RoundedRectangle(cornerRadius: 8).fill(Color.blue.opacity(0.05)))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Keyboard shortcuts").font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
+                Text("Keyboard shortcuts").scaledFont(size: 9, weight: .semibold).foregroundColor(.secondary)
                 HStack(spacing: 8) {
                     miniKey("1", desc: "Relevant")
                     miniKey("2", desc: "Privileged")
@@ -1382,17 +1391,17 @@ struct ForensicReviewView: View {
 
     private func guideRow(icon: String, color: Color, text: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 10)).foregroundColor(color)
-            Text(text).font(.system(size: 10)).foregroundColor(.primary.opacity(0.7))
+            Image(systemName: icon).scaledFont(size: 10).foregroundColor(color)
+            Text(text).scaledFont(size: 10).foregroundColor(.secondary)
         }
     }
 
     private func miniKey(_ key: String, desc: String) -> some View {
         HStack(spacing: 3) {
-            Text(key).font(.system(size: 9, weight: .bold, design: .monospaced))
+            Text(key).scaledFont(size: 9, weight: .bold, design: .monospaced)
                 .frame(width: 14, height: 14)
                 .background(RoundedRectangle(cornerRadius: 3).fill(Color.secondary.opacity(0.12)))
-            Text(desc).font(.system(size: 8)).foregroundColor(.secondary)
+            Text(desc).scaledFont(size: 8).foregroundColor(.secondary)
         }
     }
 
@@ -1405,8 +1414,8 @@ struct ForensicReviewView: View {
                     selectedEmailIDs.removeAll()
                 } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: "chevron.left").font(.system(size: 10, weight: .semibold))
-                        Text("Back to List").font(.system(size: 11, weight: .medium))
+                        Image(systemName: "chevron.left").scaledFont(size: 10, weight: .semibold)
+                        Text("Back to List").scaledFont(size: 11, weight: .medium)
                     }
                     .foregroundColor(.blue)
                 }
@@ -1415,13 +1424,13 @@ struct ForensicReviewView: View {
                 Divider().frame(height: 14)
 
                 Text(email.headers["Subject"] ?? "(No Subject)")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(size: 11, weight: .semibold)
                     .lineLimit(1)
 
                 Spacer()
 
                 Text(email.headers["Date"] ?? "")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
             }
             .padding(.horizontal, 10)
@@ -1434,17 +1443,17 @@ struct ForensicReviewView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 4) {
-                            Text("From:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                            Text(email.headers["From"] ?? "").font(.system(size: 10)).lineLimit(2)
+                            Text("From:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
+                            Text(email.headers["From"] ?? "").scaledFont(size: 10).lineLimit(2)
                         }
                         HStack(spacing: 4) {
-                            Text("To:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                            Text(email.headers["To"] ?? "").font(.system(size: 10)).lineLimit(2)
+                            Text("To:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
+                            Text(email.headers["To"] ?? "").scaledFont(size: 10).lineLimit(2)
                         }
                         if let cc = email.headers["Cc"], !cc.isEmpty {
                             HStack(spacing: 4) {
-                                Text("Cc:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                                Text(cc).font(.system(size: 10)).lineLimit(2)
+                                Text("Cc:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
+                                Text(cc).scaledFont(size: 10).lineLimit(2)
                             }
                         }
                     }
@@ -1453,15 +1462,15 @@ struct ForensicReviewView: View {
 
                     if !email.attachments.isEmpty {
                         HStack(spacing: 4) {
-                            Image(systemName: "paperclip").font(.system(size: 10)).foregroundColor(.secondary)
+                            Image(systemName: "paperclip").scaledFont(size: 10).foregroundColor(.secondary)
                             Text("\(email.attachments.count) attachment(s): \(email.attachments.map(\.filename).joined(separator: ", "))")
-                                .font(.system(size: 10)).foregroundColor(.secondary)
+                                .scaledFont(size: 10).foregroundColor(.secondary)
                         }
                         Divider()
                     }
 
                     Text(email.plainBody.isEmpty ? email.htmlBody : email.plainBody)
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .textSelection(.enabled)
                 }
                 .padding(12)
@@ -1484,7 +1493,7 @@ struct ForensicReviewView: View {
                         .frame(width: 80)
                         .tint(dashboard.progress >= 1.0 ? .green : .blue)
                     Text("\(dashboard.codedCount) of \(dashboard.totalEmails) reviewed (\(progressPct)%)")
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.secondary)
                 }
                 .help("Your review progress — tag emails using the Coding Panel or keyboard shortcuts to mark them as reviewed")
@@ -1503,8 +1512,8 @@ struct ForensicReviewView: View {
                 if dashboard.privilegeFlagCount > 0 {
                     Divider().frame(height: 12)
                     HStack(spacing: 2) {
-                        Image(systemName: "lock.shield").font(.system(size: 8)).foregroundColor(.orange)
-                        Text("\(dashboard.privilegeFlagCount) privileged").font(.system(size: 9)).foregroundColor(.orange)
+                        Image(systemName: "lock.shield").scaledFont(size: 8).foregroundColor(.readableOrange)
+                        Text("\(dashboard.privilegeFlagCount) privileged").scaledFont(size: 9).foregroundColor(.readableOrange)
                     }
                     .help("Emails detected as potentially attorney-client privileged or legally protected")
                 }
@@ -1512,12 +1521,12 @@ struct ForensicReviewView: View {
                 if dashboard.codingVelocity > 0 {
                     Divider().frame(height: 12)
                     Text(String(format: "Speed: %.1f emails/min", dashboard.codingVelocity))
-                        .font(.system(size: 9, design: .monospaced))
+                        .scaledFont(size: 9, design: .monospaced)
                         .foregroundColor(.blue)
                         .help("How fast you're reviewing — your average tagging rate this session")
                     if dashboard.estimatedCompletionMinutes > 0 && dashboard.estimatedCompletionMinutes < 10000 {
                         Text(String(format: "~%.0f min left", dashboard.estimatedCompletionMinutes))
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(.secondary)
                             .help("Estimated time to finish reviewing all remaining emails at your current pace")
                     }
@@ -1527,27 +1536,27 @@ struct ForensicReviewView: View {
 
                 if filtered != workingSet.count {   // WIN-01
                     Text("Showing \(filtered) of \(workingSet.count)")
-                        .font(.system(size: 9)).foregroundColor(.blue)
+                        .scaledFont(size: 9).foregroundColor(.blue)
                         .help("Filters are active — not all emails are shown. Clear filters to see everything.")
                 }
 
                 if reviewManager.reviewQueueMode {
                     HStack(spacing: 3) {
-                        Image(systemName: "play.circle.fill").font(.system(size: 9)).foregroundColor(.green)
-                        Text("Queue Mode").font(.system(size: 9, weight: .medium)).foregroundColor(.green)
+                        Image(systemName: "play.circle.fill").scaledFont(size: 9).foregroundColor(.readableGreen)
+                        Text("Queue Mode").scaledFont(size: 9, weight: .medium).foregroundColor(.readableGreen)
                     }
                     .help("Queue mode auto-advances to the next unreviewed email after you tag one")
                 }
 
                 if !qcSampleIDs.isEmpty {
                     HStack(spacing: 2) {
-                        Image(systemName: "dice").font(.system(size: 8))
-                        Text("\(qcSampleIDs.count) QC samples").font(.system(size: 9))
+                        Image(systemName: "dice").scaledFont(size: 8)
+                        Text("\(qcSampleIDs.count) QC samples").scaledFont(size: 9)
                     }
                     .help("Quality control sample — a random set of emails selected for review accuracy checking")
                     .foregroundColor(.blue)
                     Button("Clear") { qcSampleIDs = [] }
-                        .font(.system(size: 8)).buttonStyle(.plain).foregroundColor(.red)
+                        .scaledFont(size: 8).buttonStyle(.plain).foregroundColor(.red)
                 }
             }
             .padding(.horizontal, Spacing.small).padding(.vertical, 4)
@@ -1558,10 +1567,10 @@ struct ForensicReviewView: View {
     private func tagDot(_ color: Color, count: Int, label: String) -> some View {
         HStack(spacing: 2) {
             Circle().fill(color).frame(width: 6, height: 6)
-            Text("\(count)").font(.system(size: 8, weight: .bold, design: .monospaced))
-            Text(label).font(.system(size: 7))
+            Text("\(count)").scaledFont(size: 8, weight: .bold, design: .monospaced)
+            Text(label).scaledFont(size: 7)
         }
-        .foregroundColor(count > 0 ? color : .secondary.opacity(0.5))
+        .foregroundColor(count > 0 ? color : .secondary)
     }
 
     // MARK: - Dashboard Sheet
@@ -1592,10 +1601,10 @@ struct ForensicReviewView: View {
                     let pct = dashboard.totalEmails > 0 ? Double(count) / Double(dashboard.totalEmails) : 0
                     HStack {
                         Image(systemName: tag.icon).foregroundColor(tag.color).frame(width: 20)
-                        Text(LocalizedStringKey(tag.rawValue)).font(.system(size: 12)).frame(width: 80, alignment: .leading)
+                        Text(LocalizedStringKey(tag.rawValue)).scaledFont(size: 12).frame(width: 80, alignment: .leading)
                         ProgressView(value: pct).frame(width: 120).tint(tag.color)
-                        Text("\(count)").font(.system(size: 12, weight: .medium, design: .monospaced)).frame(width: 40, alignment: .trailing)
-                        Text(String(format: "%.1f%%", pct * 100)).font(.system(size: 10)).foregroundColor(.secondary).frame(width: 50, alignment: .trailing)
+                        Text("\(count)").scaledFont(size: 12, weight: .medium, design: .monospaced).frame(width: 40, alignment: .trailing)
+                        Text(String(format: "%.1f%%", pct * 100)).scaledFont(size: 10).foregroundColor(.secondary).frame(width: 50, alignment: .trailing)
                     }
                 }
             }
@@ -1633,8 +1642,8 @@ struct ForensicReviewView: View {
 
     private func dashboardStat(_ title: String, value: String, color: Color) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(color)
-            Text(title).font(.system(size: 10)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 18, weight: .bold, design: .rounded).foregroundColor(color)
+            Text(title).scaledFont(size: 10).foregroundColor(.secondary)
         }
     }
 
@@ -1650,7 +1659,7 @@ struct ForensicReviewView: View {
 
             if reviewManager.productionSets.isEmpty {
                 VStack(spacing: 8) {
-                    Image(systemName: "shippingbox").font(.largeTitle).foregroundColor(.secondary.opacity(0.3))
+                    Image(systemName: "shippingbox").font(.largeTitle).foregroundColor(.secondary)
                     Text("No production sets").foregroundColor(.secondary)
                 }
                 .frame(maxHeight: .infinity)
@@ -1669,11 +1678,11 @@ struct ForensicReviewView: View {
                                         }
                                     }
                                 }
-                                .font(.system(size: 11))
+                                .scaledFont(size: 11)
                             }
                             HStack {
-                                Text("\(prod.emailCount) documents").font(.system(size: 11)).foregroundColor(.secondary)
-                                Text(prod.batesRange()).font(.system(size: 10, design: .monospaced)).foregroundColor(.purple)
+                                Text("\(prod.emailCount) documents").scaledFont(size: 11).foregroundColor(.secondary)
+                                Text(prod.batesRange()).scaledFont(size: 10, design: .monospaced).foregroundColor(.purple)
                             }
                         }
                         .padding(.vertical, 4)
@@ -1824,44 +1833,44 @@ struct ForensicReviewView: View {
     private var suspiciousPatternsSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 10)).foregroundColor(.orange)
-                Text("Suspicious Patterns").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Image(systemName: "exclamationmark.triangle.fill").scaledFont(size: 10).foregroundColor(.readableOrange)
+                Text("Suspicious Patterns").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 Spacer()
                 if !suspiciousPatterns.isEmpty {
                     Text("\(suspiciousPatterns.count)")
-                        .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(.white)
+                        .scaledFont(size: 8, weight: .bold)
+                        .readableText(on: Color.orange)
                         .padding(.horizontal, 4)
                         .background(Capsule().fill(.orange))
                 }
             }
 
             if suspiciousPatterns.isEmpty {
-                Text("No suspicious patterns detected").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("No suspicious patterns detected").scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 ForEach(suspiciousPatterns.prefix(5)) { pattern in
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 4) {
                             Text(LocalizedStringKey(pattern.patternType.rawValue))
-                                .font(.system(size: 9, weight: .semibold))
+                                .scaledFont(size: 9, weight: .semibold)
                                 .foregroundColor(patternSeverityColor(pattern.severity))
                             Spacer()
                             ProgressView(value: pattern.severity)
                                 .frame(width: 40)
                                 .tint(patternSeverityColor(pattern.severity))
                             Text(String(format: "%.0f%%", pattern.severity * 100))
-                                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                .scaledFont(size: 8, weight: .bold, design: .monospaced)
                                 .foregroundColor(patternSeverityColor(pattern.severity))
                                 .help("Evidence relevance to case keywords and custodians, scored by NLP analysis")
                         }
                         Text(pattern.description)
-                            .font(.system(size: 9))
-                            .foregroundColor(.primary.opacity(0.8))
+                            .scaledFont(size: 9)
+                            .foregroundColor(.secondary)
                             .lineLimit(2)
                         ForEach(pattern.indicators.prefix(3), id: \.self) { indicator in
                             HStack(spacing: 3) {
-                                Image(systemName: "arrow.right.circle").font(.system(size: 7)).foregroundColor(.secondary)
-                                Text(indicator).font(.system(size: 8)).foregroundColor(.secondary)
+                                Image(systemName: "arrow.right.circle").scaledFont(size: 7).foregroundColor(.secondary)
+                                Text(indicator).scaledFont(size: 8).foregroundColor(.secondary)
                             }
                         }
                     }
@@ -1884,12 +1893,12 @@ struct ForensicReviewView: View {
         let emailAnomalies = metadataAnomalies.filter { $0.email.id == email.id }
         return VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Image(systemName: "doc.badge.gearshape").font(.system(size: 10)).foregroundColor(.purple)
-                Text("Metadata Anomalies").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Image(systemName: "doc.badge.gearshape").scaledFont(size: 10).foregroundColor(.purple)
+                Text("Metadata Anomalies").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 Spacer()
                 if !emailAnomalies.isEmpty {
                     Text("\(emailAnomalies.count)")
-                        .font(.system(size: 8, weight: .bold))
+                        .scaledFont(size: 8, weight: .bold)
                         .foregroundColor(.white)
                         .padding(.horizontal, 4)
                         .background(Capsule().fill(.purple))
@@ -1897,31 +1906,31 @@ struct ForensicReviewView: View {
             }
 
             if emailAnomalies.isEmpty {
-                Text("No metadata anomalies for this email").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("No metadata anomalies for this email").scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 ForEach(emailAnomalies) { anomaly in
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 4) {
                             Image(systemName: anomalyTypeIcon(anomaly.anomalyType))
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 .foregroundColor(patternSeverityColor(anomaly.severity))
                             Text(LocalizedStringKey(anomaly.anomalyType.rawValue))
-                                .font(.system(size: 9, weight: .semibold))
+                                .scaledFont(size: 9, weight: .semibold)
                                 .foregroundColor(patternSeverityColor(anomaly.severity))
                             Spacer()
                             Text(String(format: "%.0f%%", anomaly.severity * 100))
-                                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                .scaledFont(size: 8, weight: .bold, design: .monospaced)
                                 .foregroundColor(patternSeverityColor(anomaly.severity))
                                 .help("Evidence relevance to case keywords and custodians, scored by NLP analysis")
                         }
                         Text(anomaly.detail)
-                            .font(.system(size: 9))
-                            .foregroundColor(.primary.opacity(0.8))
+                            .scaledFont(size: 9)
+                            .foregroundColor(.secondary)
                             .lineLimit(2)
                         HStack(spacing: 3) {
-                            Image(systemName: "magnifyingglass").font(.system(size: 7)).foregroundColor(.purple)
+                            Image(systemName: "magnifyingglass").scaledFont(size: 7).foregroundColor(.purple)
                             Text(anomaly.forensicSignificance)
-                                .font(.system(size: 8, weight: .medium))
+                                .scaledFont(size: 8, weight: .medium)
                                 .foregroundColor(.purple.opacity(0.8))
                                 .lineLimit(2)
                         }
@@ -1952,28 +1961,28 @@ struct ForensicReviewView: View {
             Text("Evidence Clusters").font(.headline)
 
             if evidenceClusters.isEmpty {
-                Text("No clusters identified").font(.system(size: 11)).foregroundColor(.secondary)
+                Text("No clusters identified").scaledFont(size: 11).foregroundColor(.secondary)
             } else {
                 ForEach(Array(evidenceClusters.prefix(8))) { cluster in
                     HStack(spacing: 8) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(cluster.topic)
-                                .font(.system(size: 12, weight: .semibold))
+                                .scaledFont(size: 12, weight: .semibold)
                             HStack(spacing: 6) {
                                 HStack(spacing: 2) {
-                                    Image(systemName: "envelope").font(.system(size: 9))
-                                    Text("\(cluster.emails.count) emails").font(.system(size: 10))
+                                    Image(systemName: "envelope").scaledFont(size: 9)
+                                    Text("\(cluster.emails.count) emails").scaledFont(size: 10)
                                 }
                                 .foregroundColor(.blue)
                                 HStack(spacing: 2) {
-                                    Image(systemName: "person.2").font(.system(size: 9))
-                                    Text("\(cluster.participants.count)").font(.system(size: 10))
+                                    Image(systemName: "person.2").scaledFont(size: 9)
+                                    Text("\(cluster.participants.count)").scaledFont(size: 10)
                                 }
                                 .foregroundColor(.secondary)
                             }
                             if !cluster.keyTerms.isEmpty {
                                 Text(cluster.keyTerms.joined(separator: ", "))
-                                    .font(.system(size: 9))
+                                    .scaledFont(size: 9)
                                     .foregroundColor(.secondary)
                                     .lineLimit(1)
                             }
@@ -1981,10 +1990,10 @@ struct ForensicReviewView: View {
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
                             Text(String(format: "%.0f%%", cluster.cohesionScore * 100))
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
-                                .foregroundColor(cluster.cohesionScore >= 0.7 ? .green : (cluster.cohesionScore >= 0.4 ? .orange : .red))
+                                .scaledFont(size: 14, weight: .bold, design: .rounded)
+                                .foregroundColor(cluster.cohesionScore >= 0.7 ? .readableGreen : (cluster.cohesionScore >= 0.4 ? .readableOrange : .red))
                             Text("Cohesion")
-                                .font(.system(size: 8))
+                                .scaledFont(size: 8)
                                 .foregroundColor(.secondary)
                         }
                     }
@@ -2002,7 +2011,7 @@ struct ForensicReviewView: View {
             Text("Forensic Timeline").font(.headline)
 
             if forensicTimeline.isEmpty {
-                Text("No timeline events").font(.system(size: 11)).foregroundColor(.secondary)
+                Text("No timeline events").scaledFont(size: 11).foregroundColor(.secondary)
             } else {
                 let dateFormatter: DateFormatter = {
                     let f = DateFormatter()
@@ -2013,34 +2022,34 @@ struct ForensicReviewView: View {
                 ForEach(forensicTimeline.prefix(12)) { event in
                     HStack(spacing: 8) {
                         Image(systemName: timelineEventIcon(event.eventType))
-                            .font(.system(size: 12))
+                            .scaledFont(size: 12)
                             .foregroundColor(timelineEventColor(event.eventType))
                             .frame(width: 20)
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 4) {
                                 Text(LocalizedStringKey(event.eventType.rawValue))
-                                    .font(.system(size: 10, weight: .semibold))
+                                    .scaledFont(size: 10, weight: .semibold)
                                     .foregroundColor(timelineEventColor(event.eventType))
                                 Spacer()
                                 Text(dateFormatter.string(from: event.timestamp))
-                                    .font(.system(size: 9, design: .monospaced))
+                                    .scaledFont(size: 9, design: .monospaced)
                                     .foregroundColor(.secondary)
                             }
                             Text(event.summary)
-                                .font(.system(size: 10))
-                                .foregroundColor(.primary.opacity(0.85))
+                                .scaledFont(size: 10)
+                                .foregroundColor(.secondary)
                                 .lineLimit(2)
                             HStack(spacing: 6) {
                                 ProgressView(value: event.evidenceStrength)
                                     .frame(width: 50)
                                     .tint(timelineEventColor(event.eventType))
                                 Text(String(format: "Strength: %.0f%%", event.evidenceStrength * 100))
-                                    .font(.system(size: 8, design: .monospaced))
+                                    .scaledFont(size: 8, design: .monospaced)
                                     .foregroundColor(.secondary)
                                     .help("Evidence relevance to case keywords and custodians, scored by NLP analysis")
                                 if !event.participants.isEmpty {
                                     Text("\(event.participants.count) participants")
-                                        .font(.system(size: 8))
+                                        .scaledFont(size: 8)
                                         .foregroundColor(.secondary)
                                 }
                             }

@@ -719,7 +719,7 @@ struct CommunicationPatternsView: View {
                     )
                     .foregroundStyle(
                         .linearGradient(
-                            colors: [.green, .teal],
+                            colors: [.readableGreen, .readableTeal],
                             startPoint: .top,
                             endPoint: .bottom
                         )
@@ -905,7 +905,7 @@ struct CommunicationPatternsView: View {
                         )
                         .foregroundStyle(
                             .linearGradient(
-                                colors: [.orange, .orange.opacity(0.5)],
+                                colors: [.readableOrange, .readableOrange.opacity(0.5)],
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )

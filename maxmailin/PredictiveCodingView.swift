@@ -137,7 +137,7 @@ struct PredictiveCodingView: View {
 
             if engine.relevantIDs.contains(email.id) {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
                     .accessibilityLabel("Tagged as relevant")
             } else if engine.irrelevantIDs.contains(email.id) {
                 Image(systemName: "xmark.circle.fill")
@@ -149,7 +149,7 @@ struct PredictiveCodingView: View {
                 engine.tagRelevant(email.id)
             } label: {
                 Image(systemName: "hand.thumbsup")
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
             }
             .buttonStyle(.plain)
             .help("Tag as Relevant")

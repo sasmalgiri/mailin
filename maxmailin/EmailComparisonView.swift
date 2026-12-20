@@ -48,7 +48,7 @@ struct EmailComparisonView: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
             .background(diffs > 0 ? AppColors.error.opacity(0.15) : Color.green.opacity(0.15))
-            .foregroundColor(diffs > 0 ? AppColors.error : .green)
+            .foregroundColor(diffs > 0 ? AppColors.error : .readableGreen)
             .cornerRadius(CornerRadius.medium)
             .accessibilityLabel("\(diffs) difference\(diffs == 1 ? "" : "s") found between emails")
     }
@@ -110,8 +110,8 @@ struct EmailComparisonView: View {
             }
             if differs {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.system(size: 10))
-                    .foregroundColor(.orange)
+                    .scaledFont(size: 10)
+                    .foregroundColor(.readableOrange)
                     .accessibilityHidden(true)
             }
         }
@@ -170,11 +170,11 @@ struct EmailComparisonView: View {
                 let isUnique = !otherNames.contains(att.filename)
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: isUnique ? "plus.circle.fill" : "doc.fill")
-                        .foregroundColor(isUnique ? .green : AppColors.secondary)
-                        .font(.system(size: 12))
+                        .foregroundColor(isUnique ? .readableGreen : AppColors.secondary)
+                        .scaledFont(size: 12)
                     Text(att.filename)
                         .font(Typography.caption1)
-                        .foregroundColor(isUnique ? .green : .primary)
+                        .foregroundColor(isUnique ? .readableGreen : .primary)
                     Spacer()
                     Text(formatSize(att.size))
                         .font(Typography.caption2)
@@ -187,7 +187,7 @@ struct EmailComparisonView: View {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "minus.circle.fill")
                         .foregroundColor(AppColors.error)
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                     Text(name)
                         .font(Typography.caption1)
                         .foregroundColor(AppColors.error)

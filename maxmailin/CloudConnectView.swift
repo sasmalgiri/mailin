@@ -24,9 +24,10 @@ struct GmailConnectView: View {
                 #if os(iOS)
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 22))
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .scaledFont(size: 22)
+                        .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }
@@ -42,7 +43,7 @@ struct GmailConnectView: View {
                     if !connector.isAuthenticated {
                         VStack(spacing: Spacing.small) {
                             Image(systemName: "person.badge.key")
-                                .font(.system(size: 40))
+                                .scaledFont(size: 40)
                                 .foregroundColor(.secondary)
                                 .accessibilityHidden(true)
 
@@ -76,7 +77,7 @@ struct GmailConnectView: View {
                     } else {
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                                 .accessibilityHidden(true)
                             Text("Signed in as \(connector.userEmail)")
                                 .font(Typography.subheadline)
@@ -153,7 +154,7 @@ struct GmailConnectView: View {
                             VStack(spacing: Spacing.small) {
                                 HStack {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(.green)
+                                        .foregroundColor(.readableGreen)
                                     Text("Fetched \(fetchedEmails.count) emails")
                                         .font(Typography.subheadline)
                                         .fontWeight(.semibold)
@@ -179,7 +180,7 @@ struct GmailConnectView: View {
                     if !errorMessage.isEmpty {
                         HStack(spacing: 4) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 12))
+                                .scaledFont(size: 12)
                             Text(errorMessage)
                                 .font(Typography.caption1)
                         }
@@ -230,9 +231,10 @@ struct OutlookConnectView: View {
                 #if os(iOS)
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 22))
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .scaledFont(size: 22)
+                        .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }
@@ -248,7 +250,7 @@ struct OutlookConnectView: View {
                     if !connector.isAuthenticated {
                         VStack(spacing: Spacing.small) {
                             Image(systemName: "person.badge.key")
-                                .font(.system(size: 40))
+                                .scaledFont(size: 40)
                                 .foregroundColor(.secondary)
                                 .accessibilityHidden(true)
 
@@ -282,7 +284,7 @@ struct OutlookConnectView: View {
                     } else {
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                                 .accessibilityHidden(true)
                             Text("Signed in as \(connector.userDisplayName)")
                                 .font(Typography.subheadline)
@@ -396,7 +398,7 @@ struct OutlookConnectView: View {
                             VStack(spacing: Spacing.small) {
                                 HStack {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(.green)
+                                        .foregroundColor(.readableGreen)
                                     Text("Fetched \(fetchedEmails.count) emails")
                                         .font(Typography.subheadline)
                                         .fontWeight(.semibold)
@@ -422,7 +424,7 @@ struct OutlookConnectView: View {
                     if !errorMessage.isEmpty {
                         HStack(spacing: 4) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 12))
+                                .scaledFont(size: 12)
                             Text(errorMessage)
                                 .font(Typography.caption1)
                         }
@@ -469,9 +471,10 @@ struct CloudConnectView: View {
                 #if os(iOS)
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 22))
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .scaledFont(size: 22)
+                        .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }

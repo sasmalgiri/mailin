@@ -8,9 +8,20 @@ Import, search, analyze, and export email archives from Gmail, Outlook, Thunderb
 ![iOS](https://img.shields.io/badge/iOS-17.6+-blue)
 ![Swift](https://img.shields.io/badge/Swift-5.9+-orange)
 ![License](https://img.shields.io/badge/license-Proprietary-green)
-![Version](https://img.shields.io/badge/version-3.0-blue)
+![Version](https://img.shields.io/badge/version-4.0.1-blue)
 
 ---
+
+## What's New in 4.0.1
+
+- Stays responsive during analysis: with AI Insights on, the background check of your newest mail no longer holds up the window
+
+## What's New in 4.0
+
+- Live Mail: connect Outlook and Microsoft 365, Gmail, iCloud Mail, Fastmail or any IMAP account; off until you add an account, and nothing goes through a mailin server
+- Preserve mail into your archive (read-only by default): original bytes saved next to your imported files, so search, duplicates, exports and verification work on it
+- A real composer with signatures, attachments from the archive and Undo Send
+- Per-account switches: Preserve mail, Send mail, Change server mail; passwords and tokens stay in your Keychain
 
 ## What's New in 3.0
 

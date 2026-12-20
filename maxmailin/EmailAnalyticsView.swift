@@ -660,7 +660,7 @@ struct EmailAnalyticsView: View {
                         ForEach(hours, id: \.self) { h in
                             Text("\(h)")
                                 #if os(iOS)
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 #else
                                 .font(Typography.caption2)
                                 #endif
@@ -671,7 +671,7 @@ struct EmailAnalyticsView: View {
                         HStack(spacing: 2) {
                             Text(days[day])
                                 #if os(iOS)
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 #else
                                 .font(Typography.caption2)
                                 #endif
@@ -716,7 +716,7 @@ struct EmailAnalyticsView: View {
                         y: .value("Domain", domain.domain)
                     )
                     .foregroundStyle(
-                        .linearGradient(colors: [.teal, .blue], startPoint: .leading, endPoint: .trailing)
+                        .linearGradient(colors: [.readableTeal, .blue], startPoint: .leading, endPoint: .trailing)
                     )
                     .cornerRadius(CornerRadius.small)
                     .annotation(position: .trailing) {
@@ -800,7 +800,7 @@ struct EmailAnalyticsView: View {
                     y: .value("Count", bucket.count)
                 )
                 .foregroundStyle(
-                    .linearGradient(colors: [.orange, .red], startPoint: .bottom, endPoint: .top)
+                    .linearGradient(colors: [.readableOrange, .red], startPoint: .bottom, endPoint: .top)
                 )
                 .cornerRadius(CornerRadius.small)
             }
@@ -820,7 +820,7 @@ struct EmailAnalyticsView: View {
             if data.piiCounts.isEmpty {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "checkmark.shield.fill")
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                     Text("No PII detected in scanned emails")
                         .font(Typography.callout)
                         .foregroundColor(AppColors.secondary)
@@ -838,7 +838,7 @@ struct EmailAnalyticsView: View {
                                 HStack {
                                     Image(systemName: piiIcon(for: type))
                                         .font(Typography.caption1)
-                                        .foregroundColor(.orange)
+                                        .foregroundColor(.readableOrange)
                                         .frame(width: 16)
                                     Text(LocalizedStringKey(type.rawValue))
                                         .font(Typography.caption1)
@@ -846,7 +846,7 @@ struct EmailAnalyticsView: View {
                                     Text("\(count)")
                                         .font(Typography.caption1)
                                         .fontWeight(.bold)
-                                        .foregroundColor(.orange)
+                                        .foregroundColor(.readableOrange)
                                 }
                                 .padding(.vertical, Spacing.xxxSmall)
                             }
@@ -862,7 +862,7 @@ struct EmailAnalyticsView: View {
                             .font(Typography.caption1)
                     } icon: {
                         Image(systemName: "exclamationmark.shield.fill")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                     .padding(Spacing.xSmall)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -913,7 +913,7 @@ struct EmailAnalyticsView: View {
                     .tint(.purple)
                 } else {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                         .font(Typography.caption1)
                 }
             }
@@ -1163,19 +1163,19 @@ struct ComputeStageIndicator: View {
             ZStack {
                 if isDone {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 } else if isActive {
                     ProgressView()
                         .scaleEffect(0.5)
                 } else {
                     Image(systemName: "circle")
-                        .foregroundColor(AppColors.secondary.opacity(0.4))
+                        .foregroundColor(AppColors.secondary)
                 }
             }
             .frame(width: 16, height: 16)
             Text(label)
                 .font(Typography.caption2)
-                .foregroundColor(isDone ? .green : isActive ? .primary : AppColors.secondary.opacity(0.6))
+                .foregroundColor(isDone ? .readableGreen : isActive ? .primary : AppColors.secondary)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label): \(isDone ? "complete" : isActive ? "in progress" : "pending")")

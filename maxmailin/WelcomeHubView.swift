@@ -95,7 +95,7 @@ struct WelcomeHubView: View {
             Spacer().frame(height: Spacing.large)
 
             Image(systemName: "envelope.badge.shield.half.filled")
-                .font(.system(size: 56, weight: .light))
+                .scaledFont(size: 56, weight: .light)
                 .foregroundStyle(persona.accentColor.gradient)
                 .shadow(color: persona.accentColor.opacity(0.3), radius: 12, y: 4)
 
@@ -215,7 +215,7 @@ struct WelcomeHubView: View {
             HStack(spacing: Spacing.xSmall) {
                 Image(systemName: "crown")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.yellow)
+                    .foregroundStyle(.readableYellow)
                 Text("In-App Purchases")
                     .font(Typography.headline)
                 Text("UPGRADE")
@@ -404,7 +404,7 @@ struct WelcomeHubView: View {
     private var privacyFooter: some View {
         HStack(spacing: Spacing.xxSmall) {
             Image(systemName: "lock.shield.fill")
-                .foregroundColor(.green)
+                .foregroundColor(.readableGreen)
             Text("On-device by default. Zero tracking. No account required.")
                 .foregroundColor(.secondary)
         }

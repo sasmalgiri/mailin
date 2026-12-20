@@ -194,13 +194,13 @@ struct MainNavigationHubView: View {
                     sectionHeader(title: String(localized: "Start a job"), icon: "flowchart", color: persona.accentColor)
                     Spacer()
                     Text("GUIDED")
-                        .font(.system(size: 9, weight: .bold))
+                        .scaledFont(size: 9, weight: .bold)
                         .foregroundColor(.white)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(persona.accentColor))
                 }
                 Text("Pick what you came to do — mailin runs each step and keeps the numbered record for you.")
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
 
                 LazyVGrid(columns: workflowColumns, spacing: Spacing.small) {
@@ -225,30 +225,30 @@ struct MainNavigationHubView: View {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: workflowIcon(def.defID))
-                        .font(.system(size: 20))
+                        .scaledFont(size: 20)
                         .foregroundColor(persona.accentColor)
                         .frame(width: 26, height: 26)
                     Text(def.name)
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold)
                         .foregroundColor(.primary)
                         .lineLimit(2)
                     Spacer()
                 }
                 Text(WorkflowCatalog.purpose(for: def.defID))
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(def.operations.map(\.title).joined(separator: " → "))
-                    .font(.system(size: 9))
-                    .foregroundColor(.secondary.opacity(0.7))
+                    .scaledFont(size: 9)
+                    .foregroundColor(.secondary)
                     .lineLimit(1)
                 HStack(spacing: 3) {
                     Text("Start")
-                        .font(.system(size: 11, weight: .semibold))
+                        .scaledFont(size: 11, weight: .semibold)
                     Image(systemName: "arrow.right.circle.fill")
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                 }
                 .foregroundColor(persona.accentColor)
             }
@@ -469,7 +469,7 @@ struct MainNavigationHubView: View {
                 if section.title == coreTitle {
                     Spacer()
                     Text("CORE")
-                        .font(.system(size: 9, weight: .bold))
+                        .scaledFont(size: 9, weight: .bold)
                         .foregroundColor(.white)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(persona.accentColor))
@@ -648,7 +648,7 @@ struct MainNavigationHubView: View {
     private var headerSection: some View {
         HStack(spacing: Spacing.small) {
             Image(systemName: "envelope.badge.shield.half.filled")
-                .font(.system(size: 28))
+                .scaledFont(size: 28)
                 .foregroundStyle(
                     .linearGradient(colors: [persona.accentColor, persona.accentColor.opacity(0.5)],
                                     startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -682,9 +682,9 @@ struct MainNavigationHubView: View {
         Button(action: action) {
             VStack(spacing: 2) {
                 Image(systemName: icon)
-                    .font(.system(size: 14))
+                    .scaledFont(size: 14)
                 Text(label)
-                    .font(.system(size: 9, weight: .medium))
+                    .scaledFont(size: 9, weight: .medium)
             }
             .foregroundColor(AppColors.secondary)
             .frame(minWidth: 56, minHeight: 44)
@@ -708,7 +708,7 @@ struct MainNavigationHubView: View {
                         )
                         .frame(width: 52, height: 52)
                     Image(systemName: "envelope.open.fill")
-                        .font(.system(size: 24))
+                        .scaledFont(size: 24)
                         .foregroundColor(.white)
                 }
 
@@ -725,7 +725,7 @@ struct MainNavigationHubView: View {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
+                    .scaledFont(size: 14, weight: .semibold)
                     .foregroundColor(.secondary)
             }
             .padding(Spacing.medium)
@@ -754,7 +754,7 @@ struct MainNavigationHubView: View {
                         )
                         .frame(width: 48, height: 48)
                     Image(systemName: icon)
-                        .font(.system(size: 22))
+                        .scaledFont(size: 22)
                         .foregroundColor(.white)
                 }
 
@@ -764,14 +764,14 @@ struct MainNavigationHubView: View {
                         .fontWeight(.bold)
                         .foregroundColor(.primary)
                     Text(subtitle)
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .foregroundColor(.secondary)
                 }
 
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
+                    .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(.secondary)
             }
             .padding(Spacing.small)
@@ -796,7 +796,7 @@ struct MainNavigationHubView: View {
             Divider()
             HStack(spacing: Spacing.medium) {
                 Text("Supported Formats")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(size: 10, weight: .semibold)
                     .foregroundColor(.secondary)
 
                 HStack(spacing: Spacing.xSmall) {
@@ -815,7 +815,7 @@ struct MainNavigationHubView: View {
 
     private func formatBadge(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 9, weight: .medium, design: .monospaced))
+            .scaledFont(size: 9, weight: .medium, design: .monospaced)
             .foregroundColor(.secondary)
             .padding(.horizontal, 5)
             .padding(.vertical, 2)
@@ -826,11 +826,11 @@ struct MainNavigationHubView: View {
     private var privacyTagline: some View {
         HStack(spacing: Spacing.xxSmall) {
             Image(systemName: "lock.shield.fill")
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
             Text("On-device by default · No account · No tracking")
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
         }
-        .foregroundColor(.secondary.opacity(0.7))
+        .foregroundColor(.secondary)
         .padding(.bottom, Spacing.small)
     }
 
@@ -839,7 +839,7 @@ struct MainNavigationHubView: View {
     private func sectionHeader(title: String, icon: String, color: Color) -> some View {
         HStack(spacing: Spacing.xxSmall) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(size: 13, weight: .semibold)
                 .foregroundColor(color)
             Text(title)
                 .font(.system(.headline, design: .rounded))
@@ -851,17 +851,17 @@ struct MainNavigationHubView: View {
         Button { onNavigate(tile.dest) } label: {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
                 Image(systemName: tile.icon)
-                    .font(.system(size: 22))
+                    .scaledFont(size: 22)
                     .foregroundColor(tile.color)
                     .frame(height: 26)
 
                 Text(tile.title)
-                    .font(.system(size: 12, weight: .semibold))
+                    .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(.primary)
                     .lineLimit(1)
 
                 Text(tile.subtitle)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }

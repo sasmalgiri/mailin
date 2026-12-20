@@ -925,7 +925,7 @@ private struct MailRowView: View {
                     Text(row.subject.isEmpty ? String(localized: "(no subject)") : row.subject)
                         .font(.callout).lineLimit(1)
                     Spacer(minLength: 0)
-                    if row.isFlagged == true { Image(systemName: "flag.fill").font(.caption).foregroundStyle(.orange) }
+                    if row.isFlagged == true { Image(systemName: "flag.fill").font(.caption).foregroundStyle(.readableOrange) }
                     if row.hasAttachments { Image(systemName: "paperclip").font(.caption).foregroundStyle(.secondary) }
                 }
                 if !row.preview.isEmpty {
@@ -992,14 +992,17 @@ private struct MailRowView: View {
     private var hoverActions: some View {
         HStack(spacing: 6) {
             Button(action: onReply) { Image(systemName: "arrowshape.turn.up.left") }
+                .accessibilityLabel(String(localized: "Reply"))
                 .disabled(!canReply)
                 .help(String(localized: "Reply"))
             if canChange {
                 Button { onServer(row.isFlagged == true ? .unflag : .flag) } label: {
                     Image(systemName: row.isFlagged == true ? "flag.slash" : "flag")
                 }
+                .accessibilityLabel(row.isFlagged == true ? Text("Remove flag on the server") : Text("Flag on the server"))
                 .help(row.isFlagged == true ? String(localized: "Remove flag on the server") : String(localized: "Flag on the server"))
                 Button(action: onTrash) { Image(systemName: "trash") }
+                    .accessibilityLabel(String(localized: "Move to the server's Trash…"))
                     .help(String(localized: "Move to the server's Trash…"))
             }
             Menu { tagMenu() } label: { Image(systemName: "tag") }
@@ -1156,7 +1159,7 @@ private struct MailSelectionSummary: View {
 
     var body: some View {
         VStack(spacing: Spacing.medium) {
-            Image(systemName: "square.stack.3d.up").font(.system(size: 44)).foregroundStyle(.secondary)
+            Image(systemName: "square.stack.3d.up").scaledFont(size: 44).foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text("\(rows.count) messages selected").font(.title3.weight(.semibold))
             HStack(spacing: Spacing.small) {

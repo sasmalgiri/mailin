@@ -709,6 +709,24 @@ class ParsedEmailListViewModel: ObservableObject {
     func undeleteEmail(_ emailID: UUID) { review.restoreFromTrash([emailID]); applyFilters(); announceTrashChange() }
     func isDeleted(_ emailID: UUID) -> Bool { review.isTrashed(emailID) }
 
+    /// Move to Trash that Edit ▸ Undo (⌘Z) puts back, and Redo trashes again —
+    /// as in Mail. Each step registers its opposite on the window's undo manager.
+    func deleteEmail(_ emailID: UUID, undoManager: UndoManager?) {
+        deleteEmail(emailID)
+        undoManager?.registerUndo(withTarget: self) { model in
+            MainActor.assumeIsolated { model.undeleteEmail(emailID, undoManager: undoManager) }
+        }
+        undoManager?.setActionName(String(localized: "Move to Trash"))
+    }
+
+    func undeleteEmail(_ emailID: UUID, undoManager: UndoManager?) {
+        undeleteEmail(emailID)
+        undoManager?.registerUndo(withTarget: self) { model in
+            MainActor.assumeIsolated { model.deleteEmail(emailID, undoManager: undoManager) }
+        }
+        undoManager?.setActionName(String(localized: "Move to Trash"))
+    }
+
     func archiveEmail(_ emailID: UUID) { review.setFlag(.archived, ids: [emailID], value: true); applyFilters() }
     func unarchiveEmail(_ emailID: UUID) { review.setFlag(.archived, ids: [emailID], value: false); applyFilters() }
     func isArchived(_ emailID: UUID) -> Bool { review.isArchived(emailID) }

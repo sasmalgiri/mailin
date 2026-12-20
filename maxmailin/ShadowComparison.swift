@@ -231,7 +231,7 @@ struct ShadowComparisonPanel: View {
                                 Text(report.tool).font(.callout.weight(.medium))
                             } icon: {
                                 Image(systemName: report.matches ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                                    .foregroundStyle(report.matches ? .green : .orange)
+                                    .foregroundStyle(report.matches ? .readableGreen : .readableOrange)
                             }
                             .accessibilityElement(children: .combine)
                             .accessibilityValue(report.matches ? String(localized: "Matches") : String(localized: "Differs"))

@@ -22,7 +22,7 @@ struct ReconstructedSourceNotice: View {
         if label.isReconstructed || label.rendered != nil {
             HStack(alignment: .top, spacing: Spacing.xSmall) {
                 Image(systemName: "doc.badge.gearshape")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
                     .accessibilityHidden(true)
                 Text(Self.text(label))
                     .font(.caption)

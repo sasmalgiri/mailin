@@ -85,6 +85,11 @@ struct ContentView: View {
     @State private var showWorkCenter = false
     @State private var iosToolDestination: HubDestination?
     @State private var iPadSelectedEmailID: UUID?
+    @Environment(\.undoManager) private var undoManager
+    /// iPad split view: which columns show (the system sidebar button changes it).
+    @State private var iPadColumnVisibility: NavigationSplitViewVisibility = .all
+    /// Rollback to the hand-built iPad panes (no UI; set by MDM/defaults only).
+    @AppStorage("ipad.legacyPanes") private var useLegacyIPadPanes = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
     #if os(macOS)
@@ -406,7 +411,7 @@ struct ContentView: View {
             VStack(alignment: .trailing, spacing: Spacing.xSmall) {
                 if collabManager.isEnabled && collabManager.newImportCount > 0 {
                     collaborationBanner
-                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                        .motionSafeTransition(.move(edge: .trailing).combined(with: .opacity))
                         .animation(.easeInOut, value: collabManager.newImportCount)
                 }
             }
@@ -828,7 +833,7 @@ struct ContentView: View {
                     if isLocked {
                         Spacer()
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(.secondary)
                             .accessibilityLabel("Requires \(dest.requiredTier.displayName)")
                     }
@@ -1168,9 +1173,9 @@ struct ContentView: View {
                         } label: {
                             HStack(spacing: 5) {
                                 Image(systemName: "house.fill")
-                                    .font(.system(size: 13))
+                                    .scaledFont(size: 13)
                                 Text("Home")
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .scaledFont(size: 12, weight: .semibold)
                             }
                             .foregroundColor(personaManager.selectedPersona.accentColor)
                         }
@@ -1481,7 +1486,7 @@ struct ContentView: View {
 
                     VStack(spacing: 12) {
                         Image(systemName: "envelope.badge.shield.half.filled")
-                            .font(.system(size: 64, weight: .light))
+                            .scaledFont(size: 64, weight: .light)
                             .foregroundStyle(
                                 personaManager.selectedPersona.accentColor.gradient
                             )
@@ -1556,7 +1561,7 @@ struct ContentView: View {
                     if parseFailed {
                         HStack(spacing: 8) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                             Text("Could not parse file. Try .mbox, .eml, or .zip.")
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
@@ -1645,7 +1650,7 @@ struct ContentView: View {
             .tint(.blue)
         } else {
             Button(role: .destructive) {
-                modelVM.deleteEmail(id)
+                modelVM.deleteEmail(id, undoManager: undoManager)
             } label: {
                 Label("Move to Trash", systemImage: "trash")
             }
@@ -1655,201 +1660,14 @@ struct ContentView: View {
     // MARK: - iPad Layout (Regular)
     private var iPadLayout: some View {
         @Bindable var appState = appState
-        return GeometryReader { geo in
-            let totalWidth = geo.size.width
-            let hasSelection = iPadSelectedEmailID != nil &&
-                modelVM.visibleEmails.contains(where: { $0.id == iPadSelectedEmailID })
-            let showFiltersPane = modelVM.showParsedList
-            let filtersW = showFiltersPane ? totalWidth * 0.30 : 0
-            let remainingW = totalWidth - filtersW
-            let contentW = hasSelection ? remainingW * 0.55 : remainingW
-            let detailW = remainingW * 0.45
-            HStack(spacing: 0) {
-                if showFiltersPane {
-                    scrollingSidebar(horizontalPadding: 6, topPadding: 8)
-                    .frame(width: filtersW)
-                    .background(Color(.systemGroupedBackground))
-
-                    Divider()
-                }
-
-                VStack(spacing: 0) {
-                    HStack {
-                        if !showFiltersPane {
-                            Button { showFiltersSheet = true } label: {
-                                Image(systemName: "slider.horizontal.3")
-                            }
-                            .accessibilityLabel("Filters & Tools")
-                        }
-                        if viewModel.isParsed {
-                            Button { appState.showAIAssistant = true } label: {
-                                Image(systemName: "sparkles")
-                            }
-                            .accessibilityLabel("AI Assistant")
-                            if modules.isEnabled(.aiInsights) {
-                                Button { appState.showAnalytics = true } label: {
-                                    Image(systemName: "chart.bar")
-                                }
-                                .accessibilityLabel("Analytics")
-                            }
-                            Button {
-                                forensicManager.setForensicMode(!forensicManager.isEnabled, store: storeManager)
-                            } label: {
-                                Image(systemName: forensicManager.isEnabled ? "shield.checkered" : "shield")
-                            }
-                            .accessibilityLabel(forensicManager.isEnabled ? String(localized: "Disable Forensic Mode") : String(localized: "Enable Forensic Mode"))
-                            Button { askToClearArchive() } label: {
-                                Image(systemName: "house")
-                            }
-                            .accessibilityLabel("New Import")
-                            Menu {
-                                Button {
-                                    showFileImporter = true
-                                } label: {
-                                    Label("Add Files", systemImage: "plus")
-                                }
-                                Button {
-                                    if storeManager.requirePremium() {
-                                        appState.showDuplicateManager = true
-                                    }
-                                } label: {
-                                    Label("Find Duplicates Now", systemImage: "doc.on.doc.fill")
-                                }
-                                Divider()
-                                Toggle(isOn: $removeDuplicates) {
-                                    Label("Auto-Remove on Import", systemImage: "doc.on.doc")
-                                }
-                            } label: {
-                                Image(systemName: "ellipsis.circle")
-                            }
-                            .accessibilityLabel("More Actions")
-                        }
-                        Spacer()
-                        Button { showIOSSettings = true } label: {
-                            Image(systemName: "gearshape")
-                        }
-                        .accessibilityLabel("Settings")
-                    }
-                    .padding(.horizontal, Spacing.small)
-                    .padding(.vertical, Spacing.xxSmall)
-
-                    if modelVM.showParsedList {
-                        HStack(spacing: Spacing.xSmall) {
-                            Image(systemName: "magnifyingglass")
-                                .foregroundColor(AppColors.secondary)
-                            TextField("Search emails...", text: $modelVM.searchText)
-                                .textFieldStyle(.plain)
-                                // As the iPhone list's field does: re-query the archive as you type.
-                                // Without it the iPad list never filtered (only Apply did), while
-                                // every row was labelled "Body" for the typed word.
-                                .onChange(of: modelVM.searchText) { _, _ in modelVM.searchTextDidChange() }
-                        }
-                        .padding(.horizontal, Spacing.small)
-                        .padding(.vertical, Spacing.xSmall)
-                        .background(AppColors.backgroundSecondary)
-
-                        // IPAD-03: what the search said (a no-match notice says what was
-                        // searched), and never a blank pane for a search with no hits.
-                        if let notice = modelVM.searchNotice {
-                            Label(notice, systemImage: "exclamationmark.triangle.fill")
-                                .font(.caption)
-                                .foregroundColor(.orange)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, Spacing.small)
-                                .padding(.vertical, Spacing.xxSmall)
-                                .accessibilityLabel("Search notice: \(notice)")
-                                .accessibilityIdentifier("ipad.list.searchNotice")
-                        }
-                        if modelVM.visibleEmails.isEmpty && !modelVM.isLoadingPage {
-                            // Gate 1 walk 2026-11-18: an empty folder or Trash says so
-                            // too — it used to be a blank pane (only a search spoke).
-                            let empty = ListEmptyState.of(searchText: modelVM.searchText,
-                                                          inTrash: modelVM.reviewStateFilter == .trashed,
-                                                          folderName: modelVM.selectedSourceFolder?.name)
-                            ContentUnavailableView(empty.title,
-                                                   systemImage: empty == .trash ? "trash" : (empty == .search ? "magnifyingglass" : "folder"))
-                                .frame(maxHeight: .infinity)
-                                .accessibilityIdentifier("ipad.list.noResults")
-                        } else {
-                        let evidenceProvider = modelVM.searchEvidenceProvider
-                        List(modelVM.visibleEmails, id: \.id, selection: $iPadSelectedEmailID) { email in
-                            // The open email stays blue. iPadOS greys the system
-                            // selection as soon as the reading pane takes focus (or
-                            // a scroll hands focus away), and tapping the same row
-                            // again does not bring it back — the open email looked
-                            // deselected (2026-10-18 simulator run). The row draws
-                            // the emphasized look itself; the List keeps the real
-                            // selection, so hardware-keyboard arrows still work.
-                            let isOpen = email.id == iPadSelectedEmailID
-                            EmailRowView(email: email, searchText: modelVM.isNaturalLanguageMode ? "" : modelVM.windowSearchText, showRiskIndicator: forensicManager.isEnabled,
-                                         evidenceProvider: evidenceProvider,
-                                         onOpenAttachment: evidenceProvider == nil ? nil : { id, ordinal, child in modelVM.openEvidenceAttachment(id, ordinal, child) })
-                                .padding(.vertical, Spacing.xxxSmall)
-                                .environment(\.backgroundProminence, isOpen ? .increased : .standard)
-                                .listRowBackground(isOpen ? EmailRowView.openRowFill : nil)
-                                .tag(email.id)
-                                .onAppear { modelVM.loadMoreIfNeeded(currentID: email.id) }
-                                // IPAD-05: Restore from the Trash on iPad (the
-                                // Trash row in the sidebar, or `in:trash`).
-                                .contextMenu { iPadTrashMenu(for: email.id) }
-                                .swipeActions(edge: .trailing) { iPadTrashMenu(for: email.id) }
-                        }
-                        .listStyle(.plain)
-                        .alert(String(localized: "Could not open the attachment"),
-                               isPresented: Binding(get: { modelVM.evidenceOpenFailure != nil }, set: { if !$0 { modelVM.evidenceOpenFailure = nil } })) {
-                            Button("OK", role: .cancel) { modelVM.evidenceOpenFailure = nil }
-                        } message: {
-                            Text(modelVM.evidenceOpenFailure ?? "")
-                        }
-                        .safeAreaInset(edge: .top) {
-                            if modelVM.reviewStateFilter == .trashed {
-                                Label("Trash: touch and hold an email, or swipe it, to restore it.", systemImage: "trash")
-                                    .font(Typography.caption1)
-                                    .foregroundColor(AppColors.secondary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.horizontal, Spacing.small)
-                                    .padding(.vertical, Spacing.xxSmall)
-                                    .background(.bar)
-                                    .accessibilityIdentifier("ipad.trash.banner")
-                            }
-                        }
-                        }
-                    } else {
-                        WelcomeHubView(onOpenArchive: { openPanelFallback() }, onBrowseFiles: { showFileImporter = true })
-                    }
-                }
-                .frame(width: contentW)
-                .background(Color(.systemBackground))
-
-                if hasSelection,
-                   let selectedID = iPadSelectedEmailID,
-                   let email = modelVM.visibleEmails.first(where: { $0.id == selectedID }) {
-                    Divider()
-
-                    VStack(spacing: 0) {
-                        EmailDetailView(
-                            email: email,
-                            orderedIDs: modelVM.visibleOrderedIDs,
-                            onNavigate: { newID in iPadSelectedEmailID = newID },
-                            onClose: { withAnimation { iPadSelectedEmailID = nil } },
-                            searchText: modelVM.searchText,
-                            positionOffset: modelVM.listPositionOffset,
-                            listTotal: modelVM.displayedEmailCount,
-                            canPageForward: modelVM.canPageAfterWindow,
-                            canPageBackward: modelVM.canPageBeforeWindow,
-                            loadAdjacentPage: { forward in await modelVM.loadAdjacentPage(forward: forward) }
-                        )
-                        .id(selectedID)
-
-                        if appState.dockedBottomPanel != nil && modelVM.isParsed {
-                            dockedBottomPanelView
-                        }
-                    }
-                    .frame(width: detailW)
-                    .background(Color(.systemBackground))
-                }
+        return Group {
+            // Apple's split view (sidebar · list · email) once an archive is
+            // open, like Mail; the welcome screen keeps the full width.
+            if modelVM.showParsedList && !useLegacyIPadPanes {
+                iPadSplitPanes
+            } else {
+                iPadLegacyPanes
             }
-            .background(Color(.systemBackground))
         }
         .onChange(of: iPadSelectedEmailID) { _, newValue in
             if let id = newValue {
@@ -1899,6 +1717,247 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showFileImporter = true }
         }
     }
+
+    /// The hand-built three panes (fixed 30/55/45% widths) iPad used until
+    /// 2026-12-19, and still uses before an archive is open. Kept as the
+    /// rollback for the split view (`ipad.legacyPanes`).
+    private var iPadLegacyPanes: some View {
+        GeometryReader { geo in
+            let totalWidth = geo.size.width
+            let hasSelection = iPadSelectedEmailID != nil &&
+                modelVM.visibleEmails.contains(where: { $0.id == iPadSelectedEmailID })
+            let showFiltersPane = modelVM.showParsedList
+            let filtersW = showFiltersPane ? totalWidth * 0.30 : 0
+            let remainingW = totalWidth - filtersW
+            let contentW = hasSelection ? remainingW * 0.55 : remainingW
+            let detailW = remainingW * 0.45
+            HStack(spacing: 0) {
+                if showFiltersPane {
+                    scrollingSidebar(horizontalPadding: 6, topPadding: 8)
+                    .frame(width: filtersW)
+                    .background(Color(.systemGroupedBackground))
+
+                    Divider()
+                }
+
+                iPadListColumn
+                .frame(width: contentW)
+                .background(Color(.systemBackground))
+
+                if hasSelection,
+                   let selectedID = iPadSelectedEmailID,
+                   let email = modelVM.visibleEmails.first(where: { $0.id == selectedID }) {
+                    Divider()
+
+                    iPadDetailColumn(for: email)
+                    .frame(width: detailW)
+                    .background(Color(.systemBackground))
+                }
+            }
+            .background(Color(.systemBackground))
+        }
+    }
+
+    /// iPad with an archive open: the system three-column split view — the
+    /// sidebar (filters and tools) collapses and shows like Mail's, the columns
+    /// resize with Split View and Stage Manager windows, and nothing selected
+    /// shows a placeholder instead of a missing pane.
+    private var iPadSplitPanes: some View {
+        NavigationSplitView(columnVisibility: $iPadColumnVisibility) {
+            scrollingSidebar(horizontalPadding: 6, topPadding: 8)
+                .navigationTitle("Filters & Tools")
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 380)
+        } content: {
+            iPadListColumn
+                .navigationTitle("Email Inbox")
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 560)
+        } detail: {
+            if let selectedID = iPadSelectedEmailID,
+               let email = modelVM.visibleEmails.first(where: { $0.id == selectedID }) {
+                iPadDetailColumn(for: email)
+                    .navigationBarTitleDisplayMode(.inline)
+            } else {
+                ContentUnavailableView("No Email Selected", systemImage: "envelope")
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    /// The email list with its action row and search field (both iPad layouts).
+    private var iPadListColumn: some View {
+        @Bindable var appState = appState
+        return VStack(spacing: 0) {
+            HStack {
+                if !modelVM.showParsedList {
+                    Button { showFiltersSheet = true } label: {
+                        Image(systemName: "slider.horizontal.3")
+                    }
+                    .accessibilityLabel("Filters & Tools")
+                }
+                if viewModel.isParsed {
+                    Button { appState.showAIAssistant = true } label: {
+                        Image(systemName: "sparkles")
+                    }
+                    .accessibilityLabel("AI Assistant")
+                    if modules.isEnabled(.aiInsights) {
+                        Button { appState.showAnalytics = true } label: {
+                            Image(systemName: "chart.bar")
+                        }
+                        .accessibilityLabel("Analytics")
+                    }
+                    Button {
+                        forensicManager.setForensicMode(!forensicManager.isEnabled, store: storeManager)
+                    } label: {
+                        Image(systemName: forensicManager.isEnabled ? "shield.checkered" : "shield")
+                    }
+                    .accessibilityLabel(forensicManager.isEnabled ? String(localized: "Disable Forensic Mode") : String(localized: "Enable Forensic Mode"))
+                    Button { askToClearArchive() } label: {
+                        Image(systemName: "house")
+                    }
+                    .accessibilityLabel("New Import")
+                    Menu {
+                        Button {
+                            showFileImporter = true
+                        } label: {
+                            Label("Add Files", systemImage: "plus")
+                        }
+                        Button {
+                            if storeManager.requirePremium() {
+                                appState.showDuplicateManager = true
+                            }
+                        } label: {
+                            Label("Find Duplicates Now", systemImage: "doc.on.doc.fill")
+                        }
+                        Divider()
+                        Toggle(isOn: $removeDuplicates) {
+                            Label("Auto-Remove on Import", systemImage: "doc.on.doc")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                    }
+                    .accessibilityLabel("More Actions")
+                }
+                Spacer()
+                Button { showIOSSettings = true } label: {
+                    Image(systemName: "gearshape")
+                }
+                .accessibilityLabel("Settings")
+            }
+            .padding(.horizontal, Spacing.small)
+            .padding(.vertical, Spacing.xxSmall)
+
+            if modelVM.showParsedList {
+                HStack(spacing: Spacing.xSmall) {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(AppColors.secondary)
+                    TextField("Search emails...", text: $modelVM.searchText)
+                        .textFieldStyle(.plain)
+                        // As the iPhone list's field does: re-query the archive as you type.
+                        // Without it the iPad list never filtered (only Apply did), while
+                        // every row was labelled "Body" for the typed word.
+                        .onChange(of: modelVM.searchText) { _, _ in modelVM.searchTextDidChange() }
+                }
+                .padding(.horizontal, Spacing.small)
+                .padding(.vertical, Spacing.xSmall)
+                .background(AppColors.backgroundSecondary)
+
+                // IPAD-03: what the search said (a no-match notice says what was
+                // searched), and never a blank pane for a search with no hits.
+                if let notice = modelVM.searchNotice {
+                    Label(notice, systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundColor(.readableOrange)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, Spacing.small)
+                        .padding(.vertical, Spacing.xxSmall)
+                        .accessibilityLabel("Search notice: \(notice)")
+                        .accessibilityIdentifier("ipad.list.searchNotice")
+                }
+                if modelVM.visibleEmails.isEmpty && !modelVM.isLoadingPage {
+                    // Gate 1 walk 2026-11-18: an empty folder or Trash says so
+                    // too — it used to be a blank pane (only a search spoke).
+                    let empty = ListEmptyState.of(searchText: modelVM.searchText,
+                                                  inTrash: modelVM.reviewStateFilter == .trashed,
+                                                  folderName: modelVM.selectedSourceFolder?.name)
+                    ContentUnavailableView(empty.title,
+                                           systemImage: empty == .trash ? "trash" : (empty == .search ? "magnifyingglass" : "folder"))
+                        .frame(maxHeight: .infinity)
+                        .accessibilityIdentifier("ipad.list.noResults")
+                } else {
+                let evidenceProvider = modelVM.searchEvidenceProvider
+                List(modelVM.visibleEmails, id: \.id, selection: $iPadSelectedEmailID) { email in
+                    // The open email stays blue. iPadOS greys the system
+                    // selection as soon as the reading pane takes focus (or
+                    // a scroll hands focus away), and tapping the same row
+                    // again does not bring it back — the open email looked
+                    // deselected (2026-10-18 simulator run). The row draws
+                    // the emphasized look itself; the List keeps the real
+                    // selection, so hardware-keyboard arrows still work.
+                    let isOpen = email.id == iPadSelectedEmailID
+                    EmailRowView(email: email, searchText: modelVM.isNaturalLanguageMode ? "" : modelVM.windowSearchText, showRiskIndicator: forensicManager.isEnabled,
+                                 evidenceProvider: evidenceProvider,
+                                 onOpenAttachment: evidenceProvider == nil ? nil : { id, ordinal, child in modelVM.openEvidenceAttachment(id, ordinal, child) })
+                        .padding(.vertical, Spacing.xxxSmall)
+                        .environment(\.backgroundProminence, isOpen ? .increased : .standard)
+                        .listRowBackground(isOpen ? EmailRowView.openRowFill : nil)
+                        .tag(email.id)
+                        .onAppear { modelVM.loadMoreIfNeeded(currentID: email.id) }
+                        // IPAD-05: Restore from the Trash on iPad (the
+                        // Trash row in the sidebar, or `in:trash`).
+                        .contextMenu { iPadTrashMenu(for: email.id) }
+                        .swipeActions(edge: .trailing) { iPadTrashMenu(for: email.id) }
+                }
+                .listStyle(.plain)
+                .alert(String(localized: "Could not open the attachment"),
+                       isPresented: Binding(get: { modelVM.evidenceOpenFailure != nil }, set: { if !$0 { modelVM.evidenceOpenFailure = nil } })) {
+                    Button("OK", role: .cancel) { modelVM.evidenceOpenFailure = nil }
+                } message: {
+                    Text(modelVM.evidenceOpenFailure ?? "")
+                }
+                .safeAreaInset(edge: .top) {
+                    if modelVM.reviewStateFilter == .trashed {
+                        Label("Trash: touch and hold an email, or swipe it, to restore it.", systemImage: "trash")
+                            .font(Typography.caption1)
+                            .foregroundColor(AppColors.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, Spacing.small)
+                            .padding(.vertical, Spacing.xxSmall)
+                            .background(.bar)
+                            .accessibilityIdentifier("ipad.trash.banner")
+                    }
+                }
+                }
+            } else {
+                WelcomeHubView(onOpenArchive: { openPanelFallback() }, onBrowseFiles: { showFileImporter = true })
+            }
+        }
+    }
+
+    /// The open email and the docked panel under it (both iPad layouts).
+    private func iPadDetailColumn(for email: MBOXParser.RawEmail) -> some View {
+        VStack(spacing: 0) {
+            EmailDetailView(
+                email: email,
+                orderedIDs: modelVM.visibleOrderedIDs,
+                onNavigate: { newID in iPadSelectedEmailID = newID },
+                onClose: { withAnimation { iPadSelectedEmailID = nil } },
+                searchText: modelVM.searchText,
+                positionOffset: modelVM.listPositionOffset,
+                listTotal: modelVM.displayedEmailCount,
+                canPageForward: modelVM.canPageAfterWindow,
+                canPageBackward: modelVM.canPageBeforeWindow,
+                loadAdjacentPage: { forward in await modelVM.loadAdjacentPage(forward: forward) }
+            )
+            .id(email.id)
+
+            if appState.dockedBottomPanel != nil && modelVM.isParsed {
+                dockedBottomPanelView
+            }
+        }
+    }
+
     #endif
 
     // MARK: - Forensic Mode Banner
@@ -1928,7 +1987,7 @@ struct ContentView: View {
             if !forensicManager.examinerName.isEmpty {
                 HStack(spacing: 3) {
                     Image(systemName: "person.fill")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text(forensicManager.examinerName)
                         .font(.caption)
                         .fontWeight(.medium)
@@ -1947,7 +2006,7 @@ struct ContentView: View {
                 let total = reviewBatchManager.batches.reduce(0) { $0 + $1.emailIDs.count }
                 HStack(spacing: 3) {
                     Image(systemName: "checkmark.circle")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                     Text("\(reviewed)/\(total) emails reviewed")
                         .font(.caption)
                         .fontWeight(.medium)
@@ -1960,7 +2019,7 @@ struct ContentView: View {
             if taggedCount > 0 {
                 HStack(spacing: 3) {
                     Image(systemName: "tag.fill")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text("\(taggedCount) evidence-tagged")
                         .font(.caption)
                         .fontWeight(.medium)
@@ -1983,7 +2042,7 @@ struct ContentView: View {
 
             HStack(spacing: 3) {
                 Image(systemName: "list.clipboard")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                 Text("\(forensicManager.auditLog.count) audit trail \(forensicManager.auditLog.count == 1 ? "action" : "actions")")
                     .font(.caption)
                     .fontWeight(.medium)
@@ -2485,7 +2544,7 @@ struct ContentView: View {
                             let remaining = archiveTotal - StoreManager.freeEmailLimit
                             HStack(spacing: Spacing.xSmall) {
                                 Image(systemName: "lock.fill")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Free limit: \(StoreManager.freeEmailLimit) emails")
                                         .font(Typography.caption1)
@@ -2496,7 +2555,7 @@ struct ContentView: View {
                                 }
                                 Spacer()
                                 Image(systemName: "crown.fill")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, Spacing.xSmall)
@@ -2606,9 +2665,9 @@ struct ContentView: View {
                 } label: {
                     HStack(spacing: 3) {
                         Image(systemName: "xmark")
-                            .font(.system(size: 10, weight: .bold))
+                            .scaledFont(size: 10, weight: .bold)
                         Text("Close")
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                     }
                     .foregroundColor(AppColors.secondary)
                     .padding(.horizontal, 8)
@@ -2667,7 +2726,7 @@ struct ContentView: View {
     private func compactToolIcon(_ icon: String, color: Color, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 14))
+                .scaledFont(size: 14)
                 .foregroundColor(color)
                 .frame(width: 32, height: 28)
                 .background(color.opacity(0.1))
@@ -2689,7 +2748,7 @@ struct ContentView: View {
                 Spacer(minLength: Spacing.xxLarge)
 
                 Image(systemName: "envelope.open")
-                    .font(.system(size: 40))
+                    .scaledFont(size: 40)
                     .adaptiveIconGradient(colors: [AppColors.primary.opacity(0.4), AppColors.primary.opacity(0.15)])
 
                 VStack(spacing: Spacing.xxSmall) {
@@ -2773,7 +2832,7 @@ struct ContentView: View {
                         VStack(spacing: Spacing.medium) {
                             HStack(spacing: Spacing.xxSmall) {
                                 Image(systemName: "shield.checkered")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                                 Text("Forensic & Investigation")
                                     .font(Typography.headline)
                                     .foregroundColor(AppColors.secondary)
@@ -2936,10 +2995,10 @@ struct ContentView: View {
     private func detailToolLabel(title: String, icon: String, color: Color) -> some View {
             HStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(color)
                 Text(title)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                     .foregroundColor(AppColors.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -2963,10 +3022,10 @@ struct ContentView: View {
         } label: {
             VStack(spacing: Spacing.xxSmall) {
                 Image(systemName: persona.icon)
-                    .font(.system(size: 22))
+                    .scaledFont(size: 22)
                     .foregroundColor(isSelected ? .white : persona.accentColor)
                 Text(persona.shortLabel)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                     .foregroundColor(isSelected ? .white : AppColors.secondary)
                     .lineLimit(1)
             }
@@ -3016,7 +3075,7 @@ struct ContentView: View {
                         // clustering under the Archive page.
                         VStack(spacing: Spacing.small) {
                             Image(systemName: "circle.grid.3x3")
-                                .font(.system(size: 22))
+                                .scaledFont(size: 22)
                                 .foregroundColor(AppColors.secondary)
                             Text("AI Insights is off")
                                 .font(Typography.callout).fontWeight(.medium)
@@ -3042,7 +3101,7 @@ struct ContentView: View {
             .frame(height: max(bottomPanelHeight - 40, 100))
         }
         .background(AppColors.backgroundPrimary)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .motionSafeTransition(.move(edge: .bottom).combined(with: .opacity))
         // Switching AI Insights off while the Topics panel is open closes it
         // (and clears any cluster filter it applied), like every other
         // AI-owned surface.
@@ -3123,7 +3182,7 @@ struct ContentView: View {
                     }
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.system(size: 10, weight: .semibold))
+                        .scaledFont(size: 10, weight: .semibold)
                         .foregroundColor(AppColors.secondary)
                         .padding(6)
                         .background(AppColors.secondary.opacity(0.1))
@@ -3142,7 +3201,7 @@ struct ContentView: View {
         Button(action: action) {
             HStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                 Text(title)
                     .font(Typography.caption1)
                     .fontWeight(isActive ? .semibold : .regular)
@@ -3178,13 +3237,13 @@ struct ContentView: View {
                     modelVM.applyFilters()
                 } label: {
                     Label("AI Filter", systemImage: "sparkles")
-                        .font(.system(size: 11, weight: .medium))
+                        .scaledFont(size: 11, weight: .medium)
                         .foregroundColor(.white)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
                         .background(Capsule().fill(LinearGradient(colors: [.purple, .blue], startPoint: .leading, endPoint: .trailing)))
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                         .foregroundColor(.white.opacity(0.8))
                 }
                 .buttonStyle(.plain)
@@ -3219,7 +3278,7 @@ struct ContentView: View {
                         Text("\(viewModel.duplicatesRemoved) duplicates removed")
                             .font(Typography.caption2)
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 8, weight: .bold))
+                            .scaledFont(size: 8, weight: .bold)
                     }
                     .foregroundColor(AppColors.info)
                 }
@@ -3354,7 +3413,7 @@ struct ContentView: View {
                             if modelVM.selectedEvidenceTag == nil {
                                 Image(systemName: "checkmark")
                                     .font(.caption2)
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                         }
                     }
@@ -3384,7 +3443,7 @@ struct ContentView: View {
                                     if modelVM.selectedEvidenceTag == tag {
                                         Image(systemName: "checkmark")
                                             .font(.caption2)
-                                            .foregroundColor(.orange)
+                                            .foregroundColor(.readableOrange)
                                     }
                                 }
                             }
@@ -3708,7 +3767,7 @@ struct ContentView: View {
 
             Text("Sample data is fictional and clearly tagged. Remove anytime.")
                 .font(Typography.caption2)
-                .foregroundColor(AppColors.secondary.opacity(0.7))
+                .foregroundColor(AppColors.secondary)
 
             Spacer()
         }

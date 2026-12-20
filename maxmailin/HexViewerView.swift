@@ -63,7 +63,7 @@ struct HexViewerView: View {
             if layout.shownBytes < layout.totalBytes {
                 Text("Showing first \(layout.shownBytes) of \(layout.totalBytes) bytes")
                     .font(.caption)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
 
             ScrollView([.horizontal, .vertical]) {
@@ -86,7 +86,7 @@ struct HexViewerView: View {
                                     .foregroundColor(.secondary)
                                 Text(row.ascii)
                                     .font(.system(.caption, design: .monospaced))
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                                     .textSelection(.enabled)
                             }
                         }

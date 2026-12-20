@@ -718,7 +718,7 @@ struct ExportProgressOverlayView: View {
                     .progressViewStyle(.linear)
                     .frame(width: 200)
                 Text("\(center.done) / \(center.total)")
-                    .font(.system(size: 11, weight: .medium, design: .monospaced))
+                    .scaledFont(size: 11, weight: .medium, design: .monospaced)
                     .foregroundColor(.secondary)
             } else {
                 ProgressView()
@@ -729,7 +729,7 @@ struct ExportProgressOverlayView: View {
                 center.cancel()
             } label: {
                 Text("Cancel")
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
             }
             .buttonStyle(.plain)
@@ -763,20 +763,20 @@ struct ExportProgressOverlayView: View {
             }
 
             Text(receipt.verdictLine)
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .foregroundColor(color(for: receipt))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("export.receipt.verdict")
             // OUT-04/07: what was selected, written, checked, excluded, failed — and where the inventory is.
             if let reconciliation = receipt.reconciliationLine {
                 Text(reconciliation)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .accessibilityIdentifier("export.receipt.reconciliation")
             }
             if let inventory = receipt.inventoryPath {
                 Text(String(localized: "Inventory: \((inventory as NSString).lastPathComponent) — every file with its SHA-256, beside the files"))
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .lineLimit(2)
                     .help(inventory)
@@ -786,7 +786,7 @@ struct ExportProgressOverlayView: View {
             // R1: where the file stands after the write — waiting, or what the hand-off did.
             if let delivery = Self.deliveryLine(receipt) {
                 Text(delivery)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("export.receipt.delivery")
@@ -794,13 +794,13 @@ struct ExportProgressOverlayView: View {
 
             if let error = receipt.errorMessage {
                 Text(error)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let verification = receipt.verificationLine {
                 Text(verification)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("export.receipt.verification")
@@ -808,7 +808,7 @@ struct ExportProgressOverlayView: View {
             // OUT-04: the content statement, apart from the byte re-hash above.
             if let content = receipt.contentLine {
                 Text(content)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .help(receipt.contentReportPath ?? content)
@@ -817,7 +817,7 @@ struct ExportProgressOverlayView: View {
             // R8: what Recover and resume found.
             if let recovery = receipt.recoveryLine {
                 Text(recovery)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .help(receipt.recoveryDetail ?? recovery)
@@ -825,7 +825,7 @@ struct ExportProgressOverlayView: View {
             }
 
             Text(receipt.destinationURL.lastPathComponent)
-                .font(.system(size: 11, design: .monospaced))
+                .scaledFont(size: 11, design: .monospaced)
                 .foregroundColor(.secondary)
                 .lineLimit(1)
                 .help(receipt.destination)
@@ -833,7 +833,7 @@ struct ExportProgressOverlayView: View {
             if let hash = receipt.sha256Hex {
                 HStack(spacing: 4) {
                     Text("SHA-256 \(hash.prefix(16))…")
-                        .font(.system(size: 10, design: .monospaced))
+                        .scaledFont(size: 10, design: .monospaced)
                         .foregroundColor(.secondary)
                     Button {
                         PlatformClipboard.copyString(hash)
@@ -841,7 +841,7 @@ struct ExportProgressOverlayView: View {
                         Task { try? await Task.sleep(for: .seconds(1.5)); copied = false }
                     } label: {
                         Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                     }
                     .buttonStyle(.plain)
                     .help("Copy the full SHA-256")
@@ -856,7 +856,7 @@ struct ExportProgressOverlayView: View {
                     } label: {
                         Label("Resume", systemImage: "arrow.clockwise")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help("Continue this export from message \((receipt.resumeRequest?.skipFirst ?? 0) + 1); what was written stays")
                     .accessibilityIdentifier("export.receipt.resume")
                 }
@@ -868,7 +868,7 @@ struct ExportProgressOverlayView: View {
                     } label: {
                         Label(String(localized: "Recover and resume"), systemImage: "arrow.uturn.forward")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .disabled(center.recoveringReceiptID != nil)
                     .help(String(localized: "Find the last verified boundary in the partial file, cut away what no checkpoint vouches for, and continue from there"))
                     .accessibilityIdentifier("export.receipt.recover")
@@ -879,7 +879,7 @@ struct ExportProgressOverlayView: View {
                     } label: {
                         Label(String(localized: "Export again"), systemImage: "arrow.counterclockwise")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help(String(localized: "Start this export again from the first message; the partial file is replaced"))
                     .accessibilityIdentifier("export.receipt.exportAgain")
                 }
@@ -890,7 +890,7 @@ struct ExportProgressOverlayView: View {
                     } label: {
                         Label(String(localized: "Finish inventory"), systemImage: "list.bullet.clipboard")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help(String(localized: "Build the inventory from the kept manifest and re-hash every file; nothing is rewritten"))
                     .accessibilityIdentifier("export.receipt.finishInventory")
                 } else if receipt.destination != "—", receipt.isFolder ? receipt.inventoryPath != nil : receipt.written > 0 {
@@ -900,7 +900,7 @@ struct ExportProgressOverlayView: View {
                     } label: {
                         Label(String(localized: "Verify export"), systemImage: "checkmark.shield")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help(String(localized: "Re-read what was written: the bytes against the recorded hashes, then every message parsed back and compared with the archive"))
                     .accessibilityIdentifier("export.receipt.verify")
                 }
@@ -910,7 +910,7 @@ struct ExportProgressOverlayView: View {
                 if center.deliveringReceiptID == receipt.id {
                     ProgressView().controlSize(.small)
                     Button(String(localized: "Cancel")) { center.cancelDelivery() }
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .accessibilityIdentifier("export.receipt.cancelDelivery")
                 } else if receipt.destination != "—", !receipt.isDelivered {
                     Button {
@@ -918,14 +918,14 @@ struct ExportProgressOverlayView: View {
                     } label: {
                         Label(String(localized: "Save or share…"), systemImage: "square.and.arrow.up")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .accessibilityIdentifier("export.receipt.shareAgain")
                     Button {
                         center.deliver(receipt, using: { await PlatformExport.saveToFilesAndWait($0) })
                     } label: {
                         Label(String(localized: "Save to Files…"), systemImage: "folder")
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .accessibilityIdentifier("export.receipt.saveToFiles")
                 }
                 #endif
@@ -934,16 +934,16 @@ struct ExportProgressOverlayView: View {
                     Button("Reveal") {
                         NSWorkspace.shared.activateFileViewerSelecting([receipt.destinationURL])
                     }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help("Show the exported file or folder in Finder")
                 }
                 Button(receiptSaveNote ?? String(localized: "Save receipt…")) { saveReceipt(receipt) }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help(receiptSaveNote ?? String(localized: "Save this receipt as plain text"))
                 #endif
                 Spacer()
                 Text(receipt.completedAt, format: .dateTime.hour().minute())
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
             }
         }

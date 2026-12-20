@@ -300,8 +300,8 @@ struct JournalistInvestigationView: View {
 
     private var toolBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "newspaper").font(.system(size: 12)).foregroundColor(.purple)
-            Text("Investigation Workbench").font(.system(size: 12, weight: .semibold)).foregroundColor(.purple)
+            Image(systemName: "newspaper").scaledFont(size: 12).foregroundColor(.purple)
+            Text("Investigation Workbench").scaledFont(size: 12, weight: .semibold).foregroundColor(.purple)
 
             Divider().frame(height: 14)
 
@@ -310,8 +310,8 @@ struct JournalistInvestigationView: View {
                     activeTab = tab
                 } label: {
                     HStack(spacing: 3) {
-                        Image(systemName: tab.icon).font(.system(size: 9))
-                        Text(LocalizedStringKey(tab.rawValue)).font(.system(size: 9, weight: activeTab == tab ? .bold : .medium))
+                        Image(systemName: tab.icon).scaledFont(size: 9)
+                        Text(LocalizedStringKey(tab.rawValue)).scaledFont(size: 9, weight: activeTab == tab ? .bold : .medium)
                     }
                     .foregroundColor(activeTab == tab ? .purple : .secondary)
                     .padding(.horizontal, 6).padding(.vertical, 3)
@@ -324,23 +324,23 @@ struct JournalistInvestigationView: View {
             Spacer()
 
             TextField("Search...", text: $searchText)
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .textFieldStyle(.roundedBorder)
                 .frame(width: 150)
 
             Button { runSentimentAnalysis() } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "face.smiling").font(.system(size: 9))
-                    Text("Sentiment").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "face.smiling").scaledFont(size: 9)
+                    Text("Sentiment").scaledFont(size: 9, weight: .medium)
                 }
-                .foregroundColor(hasSentimentAnalysis ? .green : .purple)
+                .foregroundColor(hasSentimentAnalysis ? .readableGreen : .purple)
             }
             .buttonStyle(.plain)
 
             Button { showPDFExport = true } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "doc.text").font(.system(size: 9))
-                    Text("PDF").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "doc.text").scaledFont(size: 9)
+                    Text("PDF").scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(.purple)
             }
@@ -348,8 +348,8 @@ struct JournalistInvestigationView: View {
 
             Button { showExportNotes = true } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "square.and.arrow.up").font(.system(size: 9))
-                    Text("Export Notes").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "square.and.arrow.up").scaledFont(size: 9)
+                    Text("Export Notes").scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(.secondary)
             }
@@ -396,7 +396,7 @@ struct JournalistInvestigationView: View {
                 sectionTitle("Source Network (\(contacts.count) contacts)", icon: "person.3", color: .purple)
 
                 Text("Contacts ranked by communication frequency. Click to see email history.")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
 
                 if kgLoaded { kgSourceNetwork; Divider() }
 
@@ -487,41 +487,41 @@ struct JournalistInvestigationView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Image(systemName: "person.circle.fill")
-                        .font(.system(size: 16))
+                        .scaledFont(size: 16)
                         .foregroundColor(.purple)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(contact.name).font(.system(size: 11, weight: .medium)).lineLimit(1)
-                        Text(contact.email).font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary).lineLimit(1)
+                        Text(contact.name).scaledFont(size: 11, weight: .medium).lineLimit(1)
+                        Text(contact.email).scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary).lineLimit(1)
                     }
                     Spacer()
                     Text("\(contact.totalCount)")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .scaledFont(size: 14, weight: .bold, design: .rounded)
                         .foregroundColor(.purple)
                 }
 
                 HStack(spacing: 8) {
                     HStack(spacing: 2) {
-                        Image(systemName: "arrow.up").font(.system(size: 7))
-                        Text("Sent \(contact.sentCount)").font(.system(size: 8))
+                        Image(systemName: "arrow.up").scaledFont(size: 7)
+                        Text("Sent \(contact.sentCount)").scaledFont(size: 8)
                     }
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
                     HStack(spacing: 2) {
-                        Image(systemName: "arrow.down").font(.system(size: 7))
-                        Text("Received \(contact.receivedCount)").font(.system(size: 8))
+                        Image(systemName: "arrow.down").scaledFont(size: 7)
+                        Text("Received \(contact.receivedCount)").scaledFont(size: 8)
                     }
                     .foregroundColor(.blue)
 
                     let credibility = sourceCredibility(contact)
                     HStack(spacing: 2) {
-                        Image(systemName: credibility.icon).font(.system(size: 7))
-                        Text(credibility.label).font(.system(size: 8))
+                        Image(systemName: credibility.icon).scaledFont(size: 7)
+                        Text(credibility.label).scaledFont(size: 8)
                     }
                     .foregroundColor(credibility.color)
 
                     Spacer()
                     if let first = contact.firstSeen, let last = contact.lastSeen {
                         Text("\(formatShortDate(first)) — \(formatShortDate(last))")
-                            .font(.system(size: 8)).foregroundColor(.secondary)
+                            .scaledFont(size: 8).foregroundColor(.secondary)
                     }
                 }
             }
@@ -543,24 +543,24 @@ struct JournalistInvestigationView: View {
     private var kgSourceNetwork: some View {
         let topPeople = graph.topNodes(by: .person, limit: 10)
         return VStack(alignment: .leading, spacing: 8) {
-            Text("Mapped Source Connections").font(.system(size: 11, weight: .semibold)).foregroundColor(.cyan)
+            Text("Mapped Source Connections").scaledFont(size: 11, weight: .semibold).foregroundColor(.readableCyan)
                 .help("People and organizations automatically mapped from your email archive — shows who is connected to whom")
             if topPeople.isEmpty {
                 Text("No connections mapped yet — import emails to build the relationship map.")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
             } else {
                 ForEach(topPeople, id: \.id) { person in
                     HStack(spacing: 8) {
-                        Image(systemName: "person.circle").font(.system(size: 10)).foregroundColor(.blue)
-                        Text(person.label).font(.system(size: 10, weight: .medium)).lineLimit(1)
+                        Image(systemName: "person.circle").scaledFont(size: 10).foregroundColor(.blue)
+                        Text(person.label).scaledFont(size: 10, weight: .medium).lineLimit(1)
                         Spacer()
                         let neighbors = graph.neighbors(of: person.id, type: .communicatesWith)
                         if !neighbors.isEmpty {
                             Text("\(neighbors.count) connections")
-                                .font(.system(size: 8)).foregroundColor(.purple)
+                                .scaledFont(size: 8).foregroundColor(.purple)
                         }
                         Text("Weight: \(String(format: "%.0f", person.weight))")
-                            .font(.system(size: 8, design: .monospaced)).foregroundColor(.secondary)
+                            .scaledFont(size: 8, design: .monospaced).foregroundColor(.secondary)
                             .help("Communication frequency weight — higher values indicate more frequent correspondence")
                     }
                 }
@@ -575,18 +575,18 @@ struct JournalistInvestigationView: View {
 
     private var nlpContactSentimentPanel: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Source Sentiment Analysis").font(.system(size: 11, weight: .semibold)).foregroundColor(.green)
+            Text("Source Sentiment Analysis").scaledFont(size: 11, weight: .semibold).foregroundColor(.readableGreen)
                 .help("Analyzes the emotional tone of each contact's emails — positive, negative, or neutral — to spot mood changes or tension")
             ForEach(contactInsights.prefix(10), id: \.address) { insight in
                 HStack(spacing: 6) {
                     let name = insight.address.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? insight.address
-                    Text(name).font(.system(size: 10)).lineLimit(1)
+                    Text(name).scaledFont(size: 10).lineLimit(1)
                     Spacer()
-                    Text("\(insight.emailCount)").font(.system(size: 9, weight: .bold)).foregroundColor(.blue)
+                    Text("\(insight.emailCount)").scaledFont(size: 9, weight: .bold).foregroundColor(.blue)
                     Circle()
                         .fill(insight.avgSentiment > 0.4 ? Color.green : insight.avgSentiment < -0.4 ? Color.red : Color.gray)
                         .frame(width: 8, height: 8)
-                    Text(insight.sentimentLabel).font(.system(size: 9)).foregroundColor(.secondary)
+                    Text(insight.sentimentLabel).scaledFont(size: 9).foregroundColor(.secondary)
                 }
             }
         }
@@ -599,32 +599,32 @@ struct JournalistInvestigationView: View {
 
     private var sourceCredibilitySection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Source Credibility Analysis").font(.system(size: 11, weight: .semibold)).foregroundColor(.indigo)
+            Text("Source Credibility Analysis").scaledFont(size: 11, weight: .semibold).foregroundColor(.indigo)
             Text("Credibility scored by how consistent, responsive, long-term, and well-connected each source is.")
-                .font(.system(size: 9)).foregroundColor(.secondary)
+                .scaledFont(size: 9).foregroundColor(.secondary)
 
             ForEach(Array(sourceCredibilities.prefix(12))) { cred in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Image(systemName: credibilityIcon(cred.overallScore))
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(credibilityColor(cred.overallScore))
-                        Text(cred.name).font(.system(size: 10, weight: .medium)).lineLimit(1)
+                        Text(cred.name).scaledFont(size: 10, weight: .medium).lineLimit(1)
                         Spacer()
                         Text(String(format: "%.0f%%", cred.overallScore * 100))
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .scaledFont(size: 10, weight: .bold, design: .monospaced)
                             .foregroundColor(credibilityColor(cred.overallScore))
                             .help("Source credibility based on consistency, volume, longevity, reciprocity, topic diversity, and network position")
-                        Text("\(cred.emailCount) emails").font(.system(size: 8)).foregroundColor(.secondary)
-                        Text("\(cred.topicDiversity) topics").font(.system(size: 8)).foregroundColor(.secondary)
+                        Text("\(cred.emailCount) emails").scaledFont(size: 8).foregroundColor(.secondary)
+                        Text("\(cred.topicDiversity) topics").scaledFont(size: 8).foregroundColor(.secondary)
                     }
 
                     HStack(spacing: 4) {
                         ForEach(Array(cred.factors.prefix(4)), id: \.name) { factor in
                             HStack(spacing: 2) {
-                                Text(factor.name).font(.system(size: 7, weight: .medium))
+                                Text(factor.name).scaledFont(size: 7, weight: .medium)
                                 Text(String(format: "%.0f", factor.score * 100))
-                                    .font(.system(size: 7, weight: .bold, design: .monospaced))
+                                    .scaledFont(size: 7, weight: .bold, design: .monospaced)
                             }
                             .foregroundColor(credibilityColor(factor.score))
                             .padding(.horizontal, 4).padding(.vertical, 1)
@@ -634,7 +634,7 @@ struct JournalistInvestigationView: View {
                         Spacer()
                         if let rt = cred.avgResponseTime {
                             Text("Avg resp: \(formatDuration(rt))")
-                                .font(.system(size: 7)).foregroundColor(.secondary)
+                                .scaledFont(size: 7).foregroundColor(.secondary)
                         }
                     }
                 }
@@ -684,11 +684,11 @@ struct JournalistInvestigationView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Text(month)
-                                .font(.system(size: 12, weight: .bold))
+                                .scaledFont(size: 12, weight: .bold)
                                 .foregroundColor(.purple)
                             Spacer()
                             Text("\(monthEmails.count) emails")
-                                .font(.system(size: 10, weight: .medium))
+                                .scaledFont(size: 10, weight: .medium)
                                 .foregroundColor(.secondary)
                         }
                         .padding(.horizontal, 8).padding(.vertical, 4)
@@ -700,7 +700,7 @@ struct JournalistInvestigationView: View {
                         }
                         if monthEmails.count > 20 {
                             Text("... and \(monthEmails.count - 20) more")
-                                .font(.system(size: 9)).foregroundColor(.secondary)
+                                .scaledFont(size: 9).foregroundColor(.secondary)
                                 .padding(.leading, 32)
                         }
                     }
@@ -716,7 +716,7 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle("Key Events Detected", icon: "flag.fill", color: .teal)
             Text("Automatically detected events: announcements, decisions, meetings, deadlines, and incidents.")
-                .font(.system(size: 9)).foregroundColor(.secondary)
+                .scaledFont(size: 9).foregroundColor(.secondary)
 
             ForEach(Array(timelineEvents.prefix(20))) { event in
                 timelineEventCard(event)
@@ -733,7 +733,7 @@ struct JournalistInvestigationView: View {
         return HStack(alignment: .top, spacing: 8) {
             VStack(spacing: 0) {
                 Image(systemName: icon)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(color)
                 Rectangle()
                     .fill(Color.gray.opacity(0.2))
@@ -744,23 +744,23 @@ struct JournalistInvestigationView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text(LocalizedStringKey(event.eventType.rawValue))
-                        .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(.white)
+                        .scaledFont(size: 8, weight: .bold)
+                        .readableText(on: color)
                         .padding(.horizontal, 5).padding(.vertical, 1)
                         .background(Capsule().fill(color))
                     Spacer()
                     Text(event.date, style: .date)
-                        .font(.system(size: 8, design: .monospaced))
+                        .scaledFont(size: 8, design: .monospaced)
                         .foregroundColor(.secondary)
                 }
                 Text(event.summary)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                     .lineLimit(2)
                 if !event.entities.isEmpty {
                     HStack(spacing: 3) {
                         ForEach(Array(event.entities.prefix(4)), id: \.self) { entity in
                             Text(entity)
-                                .font(.system(size: 7))
+                                .scaledFont(size: 7)
                                 .padding(.horizontal, 3).padding(.vertical, 1)
                                 .background(Color.teal.opacity(0.1))
                                 .cornerRadius(2)
@@ -810,29 +810,30 @@ struct JournalistInvestigationView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                        .font(.system(size: 10, weight: .medium))
+                        .scaledFont(size: 10, weight: .medium)
                     Spacer()
                     Text(email.headers["Date"] ?? "")
-                        .font(.system(size: 9, design: .monospaced))
+                        .scaledFont(size: 9, design: .monospaced)
                         .foregroundColor(.secondary)
                     Button {
                         if bookmarkedEmailIDs.contains(email.id) { bookmarkedEmailIDs.remove(email.id) }
                         else { bookmarkedEmailIDs.insert(email.id) }
                     } label: {
                         Image(systemName: bookmarkedEmailIDs.contains(email.id) ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(bookmarkedEmailIDs.contains(email.id) ? .purple : .secondary)
                     }
+                    .accessibilityLabel(bookmarkedEmailIDs.contains(email.id) ? Text("Remove bookmark") : Text("Bookmark"))
                     .buttonStyle(.plain)
                 }
                 HStack(spacing: 4) {
                     Text(email.headers["Subject"] ?? "(No Subject)")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                     if let sentiment = sentimentCache[email.id] {
                         Image(systemName: sentiment.icon)
-                            .font(.system(size: 8))
+                            .scaledFont(size: 8)
                             .foregroundColor(sentiment.color)
                     }
                 }
@@ -870,12 +871,12 @@ struct JournalistInvestigationView: View {
             VStack(alignment: .leading, spacing: 12) {
                 sectionTitle("Topic Discovery", icon: "text.magnifyingglass", color: .purple)
                 Text(hasV3Analysis ? String(localized: "Topics automatically extracted from email content using advanced text analysis.") : String(localized: "Topics extracted from email subject lines."))
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
 
                 if isV3Loading {
                     HStack(spacing: 8) {
                         ProgressView().controlSize(.small)
-                        Text("Analyzing email topics...").font(.system(size: 11)).foregroundColor(.secondary)
+                        Text("Analyzing email topics...").scaledFont(size: 11).foregroundColor(.secondary)
                     }
                 }
 
@@ -883,19 +884,19 @@ struct JournalistInvestigationView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
                             Image(systemName: "tag.fill")
-                                .font(.system(size: 10))
+                                .scaledFont(size: 10)
                                 .foregroundColor(.purple)
                             Text(topic)
-                                .font(.system(size: 12, weight: .semibold))
+                                .scaledFont(size: 12, weight: .semibold)
                             Spacer()
                             Text("\(count) mentions")
-                                .font(.system(size: 10, weight: .bold))
+                                .scaledFont(size: 10, weight: .bold)
                                 .foregroundColor(.purple)
                         }
 
                         ForEach(sampleSubjects.prefix(3), id: \.self) { subject in
                             Text("  \(subject)")
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
                         }
@@ -925,7 +926,7 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle("Contradictions Detected", icon: "arrow.left.arrow.right", color: .red)
             Text("Claims from different senders or dates that appear to contradict each other.")
-                .font(.system(size: 9)).foregroundColor(.secondary)
+                .scaledFont(size: 9).foregroundColor(.secondary)
 
             ForEach(Array(contradictions.prefix(8))) { contradiction in
                 contradictionCard(contradiction)
@@ -940,14 +941,14 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(contradiction.topic.capitalized)
-                    .font(.system(size: 8, weight: .bold))
+                    .scaledFont(size: 8, weight: .bold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 5).padding(.vertical, 1)
                     .background(Capsule().fill(Color.red.opacity(0.7)))
                 Spacer()
                 let simText = String(format: "%.0f%%", contradiction.similarity * 100)
                 Text("Similarity: \(simText)")
-                    .font(.system(size: 8, design: .monospaced))
+                    .scaledFont(size: 8, design: .monospaced)
                     .foregroundColor(.secondary)
                     .help("Semantic similarity between the two claims — higher similarity with opposing meaning suggests a stronger contradiction")
             }
@@ -955,7 +956,7 @@ struct JournalistInvestigationView: View {
             HStack(alignment: .top, spacing: 8) {
                 claimView(label: String(localized: "Claim A"), color: .blue, claim: contradiction.claimA)
                 Image(systemName: "arrow.left.arrow.right")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.red.opacity(0.6))
                 claimView(label: String(localized: "Claim B"), color: .orange, claim: contradiction.claimB)
             }
@@ -972,11 +973,11 @@ struct JournalistInvestigationView: View {
     private func claimView(label: String, color: Color, claim: InvestigationFeatures.Contradiction.ClaimInstance) -> some View {
         let senderName = claim.sender.components(separatedBy: "<").first?.trimmingCharacters(in: CharacterSet.whitespaces) ?? "?"
         return VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.system(size: 7, weight: .bold)).foregroundColor(color)
-            Text(senderName).font(.system(size: 8, weight: .medium))
-            Text("\"\(claim.snippet)\"").font(.system(size: 8)).italic().lineLimit(3)
+            Text(label).scaledFont(size: 7, weight: .bold).foregroundColor(color)
+            Text(senderName).scaledFont(size: 8, weight: .medium)
+            Text("\"\(claim.snippet)\"").scaledFont(size: 8).italic().lineLimit(3)
             if let date = claim.date {
-                Text(date, style: .date).font(.system(size: 7)).foregroundColor(.secondary)
+                Text(date, style: .date).scaledFont(size: 7).foregroundColor(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -992,25 +993,26 @@ struct JournalistInvestigationView: View {
         return VStack(alignment: .leading, spacing: 8) {
             sectionTitle("Anomaly-Suggested Leads", icon: "lightbulb.fill", color: .orange)
             Text("Tone shifts and frequency spikes may indicate newsworthy developments.")
-                .font(.system(size: 10)).foregroundColor(.secondary)
+                .scaledFont(size: 10).foregroundColor(.secondary)
 
             if relevant.isEmpty {
-                Text("No anomaly-based leads found.").font(.system(size: 10)).foregroundColor(.secondary)
+                Text("No anomaly-based leads found.").scaledFont(size: 10).foregroundColor(.secondary)
             } else {
                 ForEach(relevant.prefix(6)) { anomaly in
                     HStack(spacing: 6) {
-                        Image(systemName: anomaly.type.icon).font(.system(size: 10))
-                            .foregroundColor(anomaly.severity > 0.7 ? .red : .orange)
+                        Image(systemName: anomaly.type.icon).scaledFont(size: 10)
+                            .foregroundColor(anomaly.severity > 0.7 ? .red : .readableOrange)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(anomaly.title).font(.system(size: 10, weight: .medium)).lineLimit(1)
-                            Text(anomaly.detail).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
+                            Text(anomaly.title).scaledFont(size: 10, weight: .medium).lineLimit(1)
+                            Text(anomaly.detail).scaledFont(size: 8).foregroundColor(.secondary).lineLimit(1)
                         }
                         Spacer()
                         Button {
                             leads.append(Lead(title: anomaly.title, notes: "Auto-suggested from \(anomaly.type.rawValue): \(anomaly.detail)"))
                         } label: {
-                            Image(systemName: "plus.circle").font(.system(size: 11)).foregroundColor(.purple)
+                            Image(systemName: "plus.circle").scaledFont(size: 11).foregroundColor(.purple)
                         }
+                        .accessibilityLabel("Add as lead")
                         .buttonStyle(.plain)
                     }
                     .padding(6)
@@ -1061,10 +1063,10 @@ struct JournalistInvestigationView: View {
 
                 HStack(spacing: 8) {
                     TextField("Lead title...", text: $newLeadTitle)
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .textFieldStyle(.roundedBorder)
                     TextField("Notes...", text: $newLeadNotes)
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .textFieldStyle(.roundedBorder)
                     Button {
                         if !newLeadTitle.isEmpty {
@@ -1073,8 +1075,9 @@ struct JournalistInvestigationView: View {
                             newLeadNotes = ""
                         }
                     } label: {
-                        Image(systemName: "plus.circle.fill").font(.system(size: 16)).foregroundColor(.purple)
+                        Image(systemName: "plus.circle.fill").scaledFont(size: 16).foregroundColor(.purple)
                     }
+                    .accessibilityLabel("Add lead")
                     .buttonStyle(.plain)
                     .disabled(newLeadTitle.isEmpty)
                 }
@@ -1084,9 +1087,9 @@ struct JournalistInvestigationView: View {
 
                 if leads.isEmpty {
                     VStack(spacing: 8) {
-                        Image(systemName: "lightbulb").font(.system(size: 28)).foregroundColor(.secondary.opacity(0.3))
+                        Image(systemName: "lightbulb").scaledFont(size: 28).foregroundColor(.secondary)
                         Text("No leads yet. Use the field above to type a lead, or check the Auto-Detected Leads section for AI-suggested starting points.")
-                            .font(.system(size: 11)).foregroundColor(.secondary)
+                            .scaledFont(size: 11).foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 40)
@@ -1111,7 +1114,7 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle("Auto-Detected Story Leads", icon: "sparkle.magnifyingglass", color: .cyan)
             Text("Auto-detected leads based on pattern breaks, emerging topics, conflicts, and unusual connections.")
-                .font(.system(size: 9)).foregroundColor(.secondary)
+                .scaledFont(size: 9).foregroundColor(.secondary)
 
             ForEach(Array(storyLeads.prefix(10))) { lead in
                 storyLeadCard(lead)
@@ -1128,12 +1131,12 @@ struct JournalistInvestigationView: View {
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Text(LocalizedStringKey(storyLead.leadType.rawValue))
-                    .font(.system(size: 7, weight: .bold))
-                    .foregroundColor(.white)
+                    .scaledFont(size: 7, weight: .bold)
+                    .readableText(on: color)
                     .padding(.horizontal, 5).padding(.vertical, 2)
                     .background(Capsule().fill(color))
                 Text(scoreText)
-                    .font(.system(size: 9, weight: .bold, design: .monospaced))
+                    .scaledFont(size: 9, weight: .bold, design: .monospaced)
                     .foregroundColor(color)
                     .help("Investigation relevance based on emerging topics, pattern breaks, and anomaly correlations")
                 Spacer()
@@ -1141,8 +1144,8 @@ struct JournalistInvestigationView: View {
                     leads.append(Lead(title: storyLead.headline, notes: storyLead.suggestedAngle))
                 } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "plus.circle").font(.system(size: 9))
-                        Text("Add Lead").font(.system(size: 8))
+                        Image(systemName: "plus.circle").scaledFont(size: 9)
+                        Text("Add Lead").scaledFont(size: 8)
                     }
                     .foregroundColor(.purple)
                 }
@@ -1150,20 +1153,20 @@ struct JournalistInvestigationView: View {
             }
 
             Text(storyLead.headline)
-                .font(.system(size: 10, weight: .medium))
+                .scaledFont(size: 10, weight: .medium)
                 .lineLimit(2)
 
             Text("Angle: \(storyLead.suggestedAngle)")
-                .font(.system(size: 9)).italic()
+                .scaledFont(size: 9).italic()
                 .foregroundColor(.secondary)
                 .lineLimit(2)
 
             if !storyLead.keyEntities.isEmpty {
                 HStack(spacing: 3) {
-                    Image(systemName: "person.text.rectangle").font(.system(size: 7)).foregroundColor(.secondary)
+                    Image(systemName: "person.text.rectangle").scaledFont(size: 7).foregroundColor(.secondary)
                     ForEach(Array(storyLead.keyEntities.prefix(4)), id: \.self) { entity in
                         Text(entity)
-                            .font(.system(size: 7))
+                            .scaledFont(size: 7)
                             .padding(.horizontal, 3).padding(.vertical, 1)
                             .background(Color.cyan.opacity(0.1))
                             .cornerRadius(2)
@@ -1195,7 +1198,7 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Circle().fill(lead.priority.color).frame(width: 8, height: 8)
-                Text(lead.title).font(.system(size: 12, weight: .semibold))
+                Text(lead.title).scaledFont(size: 12, weight: .semibold)
                 Spacer()
                 Menu(lead.priority.rawValue) {
                     ForEach(Lead.Priority.allCases, id: \.self) { priority in
@@ -1206,25 +1209,26 @@ struct JournalistInvestigationView: View {
                         }
                     }
                 }
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
 
                 Button {
                     leads.removeAll { $0.id == lead.id }
                 } label: {
-                    Image(systemName: "trash").font(.system(size: 9)).foregroundColor(.red)
+                    Image(systemName: "trash").scaledFont(size: 9).foregroundColor(.red)
                 }
+                .accessibilityLabel("Delete lead")
                 .buttonStyle(.plain)
             }
 
             if !lead.notes.isEmpty {
-                Text(lead.notes).font(.system(size: 10)).foregroundColor(.secondary)
+                Text(lead.notes).scaledFont(size: 10).foregroundColor(.secondary)
             }
 
             HStack(spacing: 4) {
-                Image(systemName: "clock").font(.system(size: 8))
-                Text(lead.created, style: .relative).font(.system(size: 8))
+                Image(systemName: "clock").scaledFont(size: 8)
+                Text(lead.created, style: .relative).scaledFont(size: 8)
                 if !lead.linkedEmailIDs.isEmpty {
-                    Text("\(lead.linkedEmailIDs.count) linked emails").font(.system(size: 8))
+                    Text("\(lead.linkedEmailIDs.count) linked emails").scaledFont(size: 8)
                 }
             }
             .foregroundColor(.secondary)
@@ -1244,13 +1248,13 @@ struct JournalistInvestigationView: View {
             VStack(alignment: .leading, spacing: 12) {
                 sectionTitle("Key Quotes", icon: "quote.opening", color: .purple)
                 Text("Extract and save important quotes from emails for your investigation.")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
 
                 if keyQuotes.isEmpty {
                     VStack(spacing: 8) {
-                        Image(systemName: "quote.opening").font(.system(size: 28)).foregroundColor(.secondary.opacity(0.3))
+                        Image(systemName: "quote.opening").scaledFont(size: 28).foregroundColor(.secondary)
                         Text("No quotes saved yet. Browse source emails and bookmark key quotes, or check Auto-Extracted Quotes for suggestions.")
-                            .font(.system(size: 11)).foregroundColor(.secondary)
+                            .scaledFont(size: 11).foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 40)
@@ -1268,12 +1272,12 @@ struct JournalistInvestigationView: View {
                     }
                 } else {
                     Button("Extract Quotes with AI") { extractAIQuotes() }
-                        .font(.system(size: 10, weight: .medium))
+                        .scaledFont(size: 10, weight: .medium)
                         .foregroundColor(.purple)
                         .buttonStyle(.plain)
                         .padding(.top, 4)
                     if isExtractingQuotes {
-                        HStack { ProgressView().controlSize(.small); Text("Extracting...").font(.system(size: 9)) }
+                        HStack { ProgressView().controlSize(.small); Text("Extracting...").scaledFont(size: 9) }
                     }
                 }
 
@@ -1285,25 +1289,26 @@ struct JournalistInvestigationView: View {
                 Divider()
                 sectionTitle("Suggested Quotes", icon: "text.quote", color: .purple)
                 Text("Sentences containing actionable language or key findings.")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
 
                 let suggestions = findSuggestedQuotes()
                 ForEach(suggestions, id: \.text) { suggestion in
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\"\(suggestion.text)\"")
-                                .font(.system(size: 10))
+                                .scaledFont(size: 10)
                                 .italic()
                             Text("— \(suggestion.from), \(suggestion.date)")
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 .foregroundColor(.secondary)
                         }
                         Spacer()
                         Button {
                             keyQuotes.append(suggestion)
                         } label: {
-                            Image(systemName: "plus.circle").font(.system(size: 12)).foregroundColor(.purple)
+                            Image(systemName: "plus.circle").scaledFont(size: 12).foregroundColor(.purple)
                         }
+                        .accessibilityLabel("Add quote")
                         .buttonStyle(.plain)
                     }
                     .padding(6)
@@ -1318,15 +1323,15 @@ struct JournalistInvestigationView: View {
     private func quoteCard(_ quote: KeyQuote) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("\"\(quote.text)\"")
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .italic()
             HStack {
-                Text("— \(quote.from)").font(.system(size: 9, weight: .medium))
-                Text(quote.date).font(.system(size: 9)).foregroundColor(.secondary)
+                Text("— \(quote.from)").scaledFont(size: 9, weight: .medium)
+                Text(quote.date).scaledFont(size: 9).foregroundColor(.secondary)
                 Spacer()
                 if !quote.tag.isEmpty {
                     Text(quote.tag)
-                        .font(.system(size: 8, weight: .bold))
+                        .scaledFont(size: 8, weight: .bold)
                         .foregroundColor(.white)
                         .padding(.horizontal, 4).padding(.vertical, 1)
                         .background(Capsule().fill(.purple))
@@ -1334,8 +1339,9 @@ struct JournalistInvestigationView: View {
                 Button {
                     keyQuotes.removeAll { $0.id == quote.id }
                 } label: {
-                    Image(systemName: "xmark").font(.system(size: 8)).foregroundColor(.red)
+                    Image(systemName: "xmark").scaledFont(size: 8).foregroundColor(.red)
                 }
+                .accessibilityLabel("Remove quote")
                 .buttonStyle(.plain)
             }
         }
@@ -1353,7 +1359,7 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle("Auto-Extracted Quotes", icon: "text.magnifyingglass", color: .mint, tip: "Quotes automatically found in emails — ranked by how newsworthy they are based on impact, specificity, and actionable language")
             Text("Notable quotes detected in emails, ranked by potential newsworthiness.")
-                .font(.system(size: 9)).foregroundColor(.secondary)
+                .scaledFont(size: 9).foregroundColor(.secondary)
 
             ForEach(Array(extractedQuotesNLP.prefix(12))) { quote in
                 nlpQuoteCard(quote)
@@ -1369,22 +1375,22 @@ struct JournalistInvestigationView: View {
         let scoreColor: Color = quote.newsworthiness > 0.6 ? .red : quote.newsworthiness > 0.4 ? .orange : .secondary
         return VStack(alignment: .leading, spacing: 4) {
             Text("\"\(quote.text)\"")
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .italic()
                 .lineLimit(3)
             HStack(spacing: 6) {
                 Text("-- \(quote.speaker)")
-                    .font(.system(size: 9, weight: .medium))
+                    .scaledFont(size: 9, weight: .medium)
                 if !quote.context.isEmpty {
                     Text("re: \(quote.context)")
-                        .font(.system(size: 8))
+                        .scaledFont(size: 8)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
                 Spacer()
                 HStack(spacing: 2) {
-                    Image(systemName: "newspaper").font(.system(size: 7))
-                    Text(scoreText).font(.system(size: 8, weight: .bold, design: .monospaced))
+                    Image(systemName: "newspaper").scaledFont(size: 7)
+                    Text(scoreText).scaledFont(size: 8, weight: .bold, design: .monospaced)
                 }
                 .foregroundColor(scoreColor)
                 .help("Newsworthiness score based on impact words, specific claims, and actionable language")
@@ -1397,8 +1403,9 @@ struct JournalistInvestigationView: View {
                         tag: "NLP"
                     ))
                 } label: {
-                    Image(systemName: "plus.circle").font(.system(size: 10)).foregroundColor(.purple)
+                    Image(systemName: "plus.circle").scaledFont(size: 10).foregroundColor(.purple)
                 }
+                .accessibilityLabel("Add quote")
                 .buttonStyle(.plain)
             }
         }
@@ -1460,11 +1467,11 @@ struct JournalistInvestigationView: View {
                 sectionTitle("Top 10 Sources", icon: "person.3", color: .purple)
                 ForEach(Array(contacts.prefix(10).enumerated()), id: \.element.email) { index, contact in
                     HStack {
-                        Text("\(index + 1).").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.secondary).frame(width: 20)
-                        Text(contact.name).font(.system(size: 11, weight: .medium)).lineLimit(1)
+                        Text("\(index + 1).").scaledFont(size: 10, weight: .bold, design: .monospaced).foregroundColor(.secondary).frame(width: 20)
+                        Text(contact.name).scaledFont(size: 11, weight: .medium).lineLimit(1)
                         Spacer()
                         Text("\(contact.totalCount) emails")
-                            .font(.system(size: 10, design: .monospaced))
+                            .scaledFont(size: 10, design: .monospaced)
                             .foregroundColor(.purple)
                     }
                 }
@@ -1495,9 +1502,9 @@ struct JournalistInvestigationView: View {
 
     private func overviewCard(_ title: String, value: String, icon: String, color: Color) -> some View {
         VStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 14)).foregroundColor(color)
-            Text(value).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundColor(color)
-            Text(title).font(.system(size: 9)).foregroundColor(.secondary)
+            Image(systemName: icon).scaledFont(size: 14).foregroundColor(color)
+            Text(value).scaledFont(size: 16, weight: .bold, design: .rounded).foregroundColor(color)
+            Text(title).scaledFont(size: 9).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(10)
@@ -1510,27 +1517,27 @@ struct JournalistInvestigationView: View {
     private var aiInvestigationBriefSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles").font(.system(size: 12)).foregroundColor(.purple)
-                Text("AI Investigation Brief").font(.system(size: 12, weight: .semibold))
+                Image(systemName: "sparkles").scaledFont(size: 12).foregroundColor(.purple)
+                Text("AI Investigation Brief").scaledFont(size: 12, weight: .semibold)
                 Spacer()
                 if isGeneratingNarrative {
                     ProgressView().controlSize(.small)
                 } else if aiNarrative.isEmpty {
                     Button("Generate") { generateAINarrative() }
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.purple)
                         .buttonStyle(.plain)
                 }
             }
             if !aiNarrative.isEmpty {
                 Text(aiNarrative)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
                     .lineLimit(12)
                     .textSelection(.enabled)
             } else if !isGeneratingNarrative {
                 Text("Generate an AI-powered analysis of your investigation emails.")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
         .padding(10)
@@ -1545,13 +1552,13 @@ struct JournalistInvestigationView: View {
             sectionTitle("Investigation Digest", icon: "doc.text.magnifyingglass", color: .teal)
             ForEach(digestSections.prefix(3)) { section in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.teal)
+                    Text(section.title).scaledFont(size: 10, weight: .semibold).foregroundColor(.readableTeal)
                     ForEach(section.items.prefix(2)) { item in
                         HStack(spacing: 4) {
                             Circle()
                                 .fill(item.priority == .high ? Color.red : item.priority == .medium ? .orange : .blue)
                                 .frame(width: 5, height: 5)
-                            Text(item.headline).font(.system(size: 9)).lineLimit(1)
+                            Text(item.headline).scaledFont(size: 9).lineLimit(1)
                         }
                     }
                 }
@@ -1596,7 +1603,7 @@ struct JournalistInvestigationView: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 Text("This report will include:")
-                    .font(.system(size: 12, weight: .medium))
+                    .scaledFont(size: 12, weight: .medium)
                 let bookmarked = bookmarkedEmailIDs.count
                 Text(verbatim: "• " + (bookmarked > 0 ? String(localized: "\(bookmarked) bookmarked emails")
                                                       : WorkingSetLabel.reportLine(shown: workingSet.count, total: archiveTotal)))
@@ -1607,7 +1614,7 @@ struct JournalistInvestigationView: View {
                     Text(journalistStatus).foregroundColor(.secondary).padding(.top, 4)
                 }
             }
-            .font(.system(size: 11))
+            .scaledFont(size: 11)
             .frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
         }
@@ -1633,10 +1640,10 @@ struct JournalistInvestigationView: View {
     private func checklistItem(_ text: String, done: Bool) -> some View {
         HStack(spacing: 6) {
             Image(systemName: done ? "checkmark.square.fill" : "square")
-                .font(.system(size: 12))
-                .foregroundColor(done ? .green : .secondary)
+                .scaledFont(size: 12)
+                .foregroundColor(done ? .readableGreen : .secondary)
             Text(text)
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .foregroundColor(done ? .secondary : .primary)
                 .strikethrough(done)
         }
@@ -1656,7 +1663,7 @@ struct JournalistInvestigationView: View {
 
             ScrollView {
                 Text(generateExportText())
-                    .font(.system(size: 10, design: .monospaced))
+                    .scaledFont(size: 10, design: .monospaced)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -1671,10 +1678,10 @@ struct JournalistInvestigationView: View {
 
     private func sectionTitle(_ title: String, icon: String, color: Color, tip: String? = nil) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundColor(color)
-            Text(title).font(.system(size: 13, weight: .semibold))
+            Image(systemName: icon).scaledFont(size: 12, weight: .semibold).foregroundColor(color)
+            Text(title).scaledFont(size: 13, weight: .semibold)
             if tip != nil {
-                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary.opacity(0.5))
+                Image(systemName: "questionmark.circle").scaledFont(size: 10).foregroundColor(.secondary)
             }
         }
         .help(tip ?? "")
@@ -1684,14 +1691,14 @@ struct JournalistInvestigationView: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack {
                 Text(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                 Spacer()
-                Text(email.headers["Date"] ?? "").font(.system(size: 9)).foregroundColor(.secondary)
+                Text(email.headers["Date"] ?? "").scaledFont(size: 9).foregroundColor(.secondary)
             }
             Text(email.headers["Subject"] ?? "(No Subject)")
-                .font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
+                .scaledFont(size: 10).foregroundColor(.secondary).lineLimit(1)
             Text(String(email.plainBody.prefix(200)))
-                .font(.system(size: 9)).foregroundColor(.secondary.opacity(0.7)).lineLimit(2)
+                .scaledFont(size: 9).foregroundColor(.secondary).lineLimit(2)
         }
         .padding(6)
         .background(AppColors.backgroundSecondary.opacity(0.2))

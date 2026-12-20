@@ -234,15 +234,15 @@ struct GeneralAnalysisView: View {
     private var aiNarrativeSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles").font(.system(size: 12)).foregroundColor(.purple)
-                Text("AI Archive Summary").font(.system(size: 13, weight: .semibold))
+                Image(systemName: "sparkles").scaledFont(size: 12).foregroundColor(.purple)
+                Text("AI Archive Summary").scaledFont(size: 13, weight: .semibold)
                 Spacer()
                 if isGeneratingAI {
                     ProgressView().controlSize(.small)
                 }
             }
             Text(aiNarrative)
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .foregroundColor(.secondary)
                 .lineLimit(8)
                 .textSelection(.enabled)
@@ -264,12 +264,12 @@ struct GeneralAnalysisView: View {
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "bell.badge").font(.system(size: 12)).foregroundColor(.orange)
-                Text("What's New").font(.system(size: 13, weight: .semibold))
+                Image(systemName: "bell.badge").scaledFont(size: 12).foregroundColor(.readableOrange)
+                Text("What's New").scaledFont(size: 13, weight: .semibold)
                 Spacer()
                 if let date = backgroundManager.lastRunDate {
                     Text(date, style: .relative)
-                        .font(.system(size: 9)).foregroundColor(.secondary)
+                        .scaledFont(size: 9).foregroundColor(.secondary)
                 }
             }
 
@@ -278,9 +278,9 @@ struct GeneralAnalysisView: View {
                     Circle()
                         .fill(finding.severity >= 0.7 ? Color.red : finding.severity >= 0.4 ? .orange : .green)
                         .frame(width: 6, height: 6)
-                    Text(finding.title).font(.system(size: 10, weight: .medium)).lineLimit(1)
+                    Text(finding.title).scaledFont(size: 10, weight: .medium).lineLimit(1)
                     Spacer()
-                    Text(finding.category).font(.system(size: 8)).foregroundColor(.secondary)
+                    Text(finding.category).scaledFont(size: 8).foregroundColor(.secondary)
                 }
             }
         }
@@ -294,8 +294,8 @@ struct GeneralAnalysisView: View {
     private var digestPreviewCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "doc.text.magnifyingglass").font(.system(size: 12)).foregroundColor(.teal)
-                Text("Today's Digest").font(.system(size: 13, weight: .semibold))
+                Image(systemName: "doc.text.magnifyingglass").scaledFont(size: 12).foregroundColor(.readableTeal)
+                Text("Today's Digest").scaledFont(size: 13, weight: .semibold)
                 Spacer()
                 if isGeneratingDigest {
                     ProgressView().controlSize(.small)
@@ -303,17 +303,17 @@ struct GeneralAnalysisView: View {
             }
 
             if digestSections.isEmpty && !isGeneratingDigest {
-                Text("No digest items for today — check back after importing new emails.").font(.system(size: 10)).foregroundColor(.secondary)
+                Text("No digest items for today — check back after importing new emails.").scaledFont(size: 10).foregroundColor(.secondary)
             } else {
                 ForEach(digestSections.prefix(3)) { section in
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(section.title).font(.system(size: 10, weight: .semibold)).foregroundColor(.teal)
+                        Text(section.title).scaledFont(size: 10, weight: .semibold).foregroundColor(.readableTeal)
                         ForEach(section.items.prefix(2)) { item in
                             HStack(spacing: 4) {
                                 Circle()
                                     .fill(item.priority == .high ? Color.red : item.priority == .medium ? .orange : .blue)
                                     .frame(width: 5, height: 5)
-                                Text(item.headline).font(.system(size: 9)).lineLimit(1)
+                                Text(item.headline).scaledFont(size: 9).lineLimit(1)
                             }
                         }
                     }
@@ -343,7 +343,7 @@ struct GeneralAnalysisView: View {
             let topTopics = graph.topNodes(by: .topic, limit: 5)
 
             if !topPeople.isEmpty {
-                Text("Top Contacts").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("Top Contacts").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 FlowLayout(spacing: 6) {
                     ForEach(topPeople, id: \.id) { node in
                         kgChip(node.label, color: .blue)
@@ -352,7 +352,7 @@ struct GeneralAnalysisView: View {
             }
 
             if !topTopics.isEmpty {
-                Text("Key Topics").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("Key Topics").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 FlowLayout(spacing: 6) {
                     ForEach(topTopics, id: \.id) { node in
                         kgChip(node.label, color: .teal)
@@ -367,7 +367,7 @@ struct GeneralAnalysisView: View {
 
     private func kgChip(_ label: String, color: Color) -> some View {
         Text(label)
-            .font(.system(size: 10, weight: .medium))
+            .scaledFont(size: 10, weight: .medium)
             .foregroundColor(color)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
@@ -384,11 +384,11 @@ struct GeneralAnalysisView: View {
             if isAnalyzing {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
-                    Text("Analyzing archive...").font(.system(size: 11)).foregroundColor(.secondary)
+                    Text("Analyzing archive...").scaledFont(size: 11).foregroundColor(.secondary)
                 }
             } else if !hasAnalyzed {
                 Text("Tap 'Run Analysis' to scan your emails for health metrics, sentiment, and anomalies.")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
             } else {
                 let avgSentiment = v3Sentiment?.avg ?? (sentimentResults.isEmpty ? 0.0 : sentimentResults.reduce(0.0) { $0 + $1.score } / Double(sentimentResults.count))
                 let positive = v3Sentiment?.positive ?? sentimentResults.filter { $0.score > 0.4 }.count
@@ -414,7 +414,7 @@ struct GeneralAnalysisView: View {
                             healthMetric("Low", value: "\(lowAnomalies)", color: .yellow)
                         }
                         Text("Avg sentiment: \(String(format: "%.2f", avgSentiment)) (-1 to +1)")
-                            .font(.system(size: 9)).foregroundColor(.secondary)
+                            .scaledFont(size: 9).foregroundColor(.secondary)
                             .help("Average emotional tone across all emails. Negative = concerning/frustrated, Neutral = factual/business, Positive = upbeat/collaborative")
                     }
                 }
@@ -438,10 +438,10 @@ struct GeneralAnalysisView: View {
                     .frame(width: 56, height: 56)
                     .rotationEffect(.degrees(-90))
                 Text("\(score)")
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .scaledFont(size: 16, weight: .bold, design: .rounded)
                     .foregroundColor(color)
             }
-            Text("Health").font(.system(size: 8)).foregroundColor(.secondary)
+            Text("Health").scaledFont(size: 8).foregroundColor(.secondary)
         }
         .help("Archive health: 80+ = Excellent (clean, well-threaded), 50-79 = Fair, below 50 = Needs attention (high anomalies or negative tone)")
     }
@@ -449,8 +449,8 @@ struct GeneralAnalysisView: View {
     private func healthMetric(_ label: String, value: String, color: Color) -> some View {
         HStack(spacing: 3) {
             Circle().fill(color).frame(width: 6, height: 6)
-            Text(value).font(.system(size: 11, weight: .semibold)).foregroundColor(.primary)
-            Text(label).font(.system(size: 9)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 11, weight: .semibold).foregroundColor(.primary)
+            Text(label).scaledFont(size: 9).foregroundColor(.secondary)
         }
     }
 
@@ -471,19 +471,19 @@ struct GeneralAnalysisView: View {
             ForEach(trends) { trend in
                 HStack(spacing: 10) {
                     Image(systemName: trendDirectionIcon(trend.direction))
-                        .font(.system(size: 16))
+                        .scaledFont(size: 16)
                         .foregroundColor(trendDirectionColor(trend.direction))
                         .frame(width: 28)
 
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 6) {
                             Text(trend.title)
-                                .font(.system(size: 11, weight: .semibold))
+                                .scaledFont(size: 11, weight: .semibold)
                                 .lineLimit(1)
                             Spacer()
                             Text(String(format: "%.0f%%", trend.magnitude * 100))
-                                .font(.system(size: 9, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
+                                .scaledFont(size: 9, weight: .bold, design: .rounded)
+                                .readableText(on: trendDirectionColor(trend.direction).opacity(0.8))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(trendDirectionColor(trend.direction).opacity(0.8))
@@ -491,7 +491,7 @@ struct GeneralAnalysisView: View {
                                 .help("Rate of change compared to historical baseline")
                         }
                         Text(trend.detail)
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(.secondary)
                             .lineLimit(2)
                     }
@@ -555,7 +555,7 @@ struct GeneralAnalysisView: View {
 
                 // Quality factors
                 if !comp.qualityFactors.isEmpty {
-                    Text("Quality Factors").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                    Text("Quality Factors").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     ForEach(comp.qualityFactors, id: \.name) { factor in
                         HStack(spacing: 6) {
                             GeometryReader { geo in
@@ -571,13 +571,13 @@ struct GeneralAnalysisView: View {
                             .frame(width: 50, height: 4)
 
                             Text(factor.name)
-                                .font(.system(size: 9, weight: .medium))
+                                .scaledFont(size: 9, weight: .medium)
                                 .lineLimit(1)
 
                             Spacer()
 
                             Text(factor.detail)
-                                .font(.system(size: 8))
+                                .scaledFont(size: 8)
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
                         }
@@ -586,12 +586,12 @@ struct GeneralAnalysisView: View {
 
                 // Category breakdown
                 if !comp.categories.isEmpty {
-                    Text("Categories").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                    Text("Categories").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     FlowLayout(spacing: 6) {
                         ForEach(comp.categories.prefix(8), id: \.category) { cat in
                             Text("\(cat.category) (\(cat.count))")
-                                .font(.system(size: 9, weight: .medium))
-                                .foregroundColor(.teal)
+                                .scaledFont(size: 9, weight: .medium)
+                                .foregroundColor(.readableTeal)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
                                 .background(Color.teal.opacity(0.1))
@@ -602,11 +602,11 @@ struct GeneralAnalysisView: View {
 
                 // Language breakdown
                 if !comp.languageBreakdown.isEmpty {
-                    Text("Languages").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                    Text("Languages").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     FlowLayout(spacing: 6) {
                         ForEach(comp.languageBreakdown.prefix(6), id: \.language) { lang in
                             Text("\(lang.language) \(Int(lang.percentage))%")
-                                .font(.system(size: 9, weight: .medium))
+                                .scaledFont(size: 9, weight: .medium)
                                 .foregroundColor(.indigo)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
@@ -636,10 +636,10 @@ struct GeneralAnalysisView: View {
                     .frame(width: 56, height: 56)
                     .rotationEffect(.degrees(-90))
                 Text("\(pct)")
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .scaledFont(size: 16, weight: .bold, design: .rounded)
                     .foregroundColor(color)
             }
-            Text("Quality").font(.system(size: 8)).foregroundColor(.secondary)
+            Text("Quality").scaledFont(size: 8).foregroundColor(.secondary)
         }
         .help("Archive quality score: considers diversity of senders, threading rate, attachment presence, and content length balance")
     }
@@ -653,17 +653,17 @@ struct GeneralAnalysisView: View {
             ForEach(communicationPatterns.prefix(8)) { pattern in
                 HStack(spacing: 10) {
                     Image(systemName: patternTypeIcon(pattern.patternType))
-                        .font(.system(size: 14))
+                        .scaledFont(size: 14)
                         .foregroundColor(.pink)
                         .frame(width: 24)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(pattern.title)
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(size: 11, weight: .semibold)
                             .lineLimit(1)
 
                         Text(pattern.detail)
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(.secondary)
                             .lineLimit(2)
 
@@ -682,14 +682,14 @@ struct GeneralAnalysisView: View {
                             .frame(width: 60, height: 4)
 
                             Text(String(format: "%.0f%%", pattern.significance * 100))
-                                .font(.system(size: 8, weight: .medium))
+                                .scaledFont(size: 8, weight: .medium)
                                 .foregroundColor(.pink)
                                 .help("Pattern significance: how strongly this communication pattern stands out relative to overall email activity")
 
                             if !pattern.participants.isEmpty {
                                 Spacer()
                                 Text(pattern.participants.prefix(2).joined(separator: ", "))
-                                    .font(.system(size: 8))
+                                    .scaledFont(size: 8)
                                     .foregroundColor(.secondary)
                                     .lineLimit(1)
                             }
@@ -729,15 +729,15 @@ struct GeneralAnalysisView: View {
                     )
                     .frame(width: 56, height: 56)
                 Image(systemName: "sparkles")
-                    .font(.system(size: 26))
+                    .scaledFont(size: 26)
                     .foregroundColor(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Welcome to mailin")
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .scaledFont(size: 18, weight: .bold, design: .rounded)
                 Text("Your \(archiveTotal) emails are ready to explore. Everything runs on-device.")
-                    .font(.system(size: 12))
+                    .scaledFont(size: 12)
                     .foregroundColor(.secondary)
             }
 
@@ -762,7 +762,7 @@ struct GeneralAnalysisView: View {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundColor(.secondary)
                 TextField("Search your emails...", text: $searchText)
-                    .font(.system(size: 12))
+                    .scaledFont(size: 12)
                     .textFieldStyle(.plain)
                     .onSubmit { showSearchResults = !searchText.isEmpty }
                 if !searchText.isEmpty {
@@ -770,8 +770,8 @@ struct GeneralAnalysisView: View {
                         onNavigate(.emailInbox)
                     } label: {
                         HStack(spacing: 3) {
-                            Image(systemName: "arrow.right.circle.fill").font(.system(size: 10))
-                            Text("Search in Inbox").font(.system(size: 10, weight: .medium))
+                            Image(systemName: "arrow.right.circle.fill").scaledFont(size: 10)
+                            Text("Search in Inbox").scaledFont(size: 10, weight: .medium)
                         }
                         .foregroundColor(.blue)
                     }
@@ -780,6 +780,7 @@ struct GeneralAnalysisView: View {
                     Button { searchText = ""; showSearchResults = false } label: {
                         Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
                     }
+                    .accessibilityLabel("Clear search")
                     .buttonStyle(.plain)
                 }
             }
@@ -799,10 +800,10 @@ struct GeneralAnalysisView: View {
         return VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text("\(results.count) results for \"\(searchText)\"")
-                    .font(.system(size: 10, weight: .semibold)).foregroundColor(.blue)
+                    .scaledFont(size: 10, weight: .semibold).foregroundColor(.blue)
                 Spacer()
                 Button { onNavigate(.emailInbox) } label: {
-                    Text("View All →").font(.system(size: 9, weight: .medium)).foregroundColor(.blue)
+                    Text("View All →").scaledFont(size: 9, weight: .medium).foregroundColor(.blue)
                 }
                 .buttonStyle(.plain)
             }
@@ -810,13 +811,13 @@ struct GeneralAnalysisView: View {
 
             ForEach(Array(results.prefix(5).enumerated()), id: \.element.email.id) { _, result in
                 HStack(spacing: 6) {
-                    Image(systemName: "envelope").font(.system(size: 9)).foregroundColor(.secondary)
+                    Image(systemName: "envelope").scaledFont(size: 9).foregroundColor(.secondary)
                     Text(result.email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                        .font(.system(size: 10, weight: .medium)).lineLimit(1)
-                    Text(result.email.headers["Subject"] ?? "").font(.system(size: 9)).foregroundColor(.secondary).lineLimit(1)
+                        .scaledFont(size: 10, weight: .medium).lineLimit(1)
+                    Text(result.email.headers["Subject"] ?? "").scaledFont(size: 9).foregroundColor(.secondary).lineLimit(1)
                     Spacer()
                     Text(String(format: "%.0f%%", result.score * 100))
-                        .font(.system(size: 8, weight: .medium))
+                        .scaledFont(size: 8, weight: .medium)
                         .foregroundColor(.blue.opacity(0.7))
                         .help("Search relevance: keyword matches, synonym expansion, and subject line proximity combined")
                 }
@@ -845,8 +846,8 @@ struct GeneralAnalysisView: View {
 
     private func statPill(_ title: String, value: String, color: Color) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundColor(color)
-            Text(title).font(.system(size: 9)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 16, weight: .bold, design: .rounded).foregroundColor(color)
+            Text(title).scaledFont(size: 9).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(8)
@@ -860,7 +861,7 @@ struct GeneralAnalysisView: View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle("Start Here", icon: "star.fill", color: .orange)
             Text("The most popular features to begin your analysis.")
-                .font(.system(size: 10)).foregroundColor(.secondary)
+                .scaledFont(size: 10).foregroundColor(.secondary)
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                 featuredCard("AI Assistant", subtitle: String(localized: "Ask questions about your emails"),
@@ -887,15 +888,15 @@ struct GeneralAnalysisView: View {
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: icon)
-                    .font(.system(size: 20))
+                    .scaledFont(size: 20)
                     .foregroundColor(color)
 
                 Text(title)
-                    .font(.system(size: 12, weight: .semibold))
+                    .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(.primary)
 
                 Text(subtitle)
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(.secondary)
                     .lineLimit(2)
             }
@@ -973,8 +974,8 @@ struct GeneralAnalysisView: View {
                               features: [(HubDestination, String, String)]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
-                Image(systemName: icon).font(.system(size: 10)).foregroundColor(color)
-                Text(title).font(.system(size: 11, weight: .semibold)).foregroundColor(color)
+                Image(systemName: icon).scaledFont(size: 10).foregroundColor(color)
+                Text(title).scaledFont(size: 11, weight: .semibold).foregroundColor(color)
             }
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
@@ -982,11 +983,11 @@ struct GeneralAnalysisView: View {
                     Button { trackFeature(dest); onNavigate(dest) } label: {
                         HStack(spacing: 6) {
                             VStack(alignment: .leading, spacing: 1) {
-                                Text(name).font(.system(size: 10, weight: .medium)).foregroundColor(.primary).lineLimit(1)
-                                Text(desc).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
+                                Text(name).scaledFont(size: 10, weight: .medium).foregroundColor(.primary).lineLimit(1)
+                                Text(desc).scaledFont(size: 8).foregroundColor(.secondary).lineLimit(1)
                             }
                             Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 8)).foregroundColor(.secondary)
+                            Image(systemName: "chevron.right").scaledFont(size: 8).foregroundColor(.secondary)
                         }
                         .padding(6)
                         .background(AppColors.backgroundSecondary.opacity(0.3))
@@ -1007,7 +1008,7 @@ struct GeneralAnalysisView: View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle("Getting Started", icon: "arrow.right.circle", color: .mint)
             Text("Three steps to get the most out of your archive.")
-                .font(.system(size: 10)).foregroundColor(.secondary)
+                .scaledFont(size: 10).foregroundColor(.secondary)
 
             HStack(spacing: 10) {
                 stepCard(step: 1, title: String(localized: "Explore"), description: String(localized: "Browse your emails and see top contacts"), icon: "magnifyingglass", color: .blue) {
@@ -1029,13 +1030,13 @@ struct GeneralAnalysisView: View {
                 HStack {
                     ZStack {
                         Circle().fill(color).frame(width: 22, height: 22)
-                        Text("\(step)").font(.system(size: 11, weight: .bold)).foregroundColor(.white)
+                        Text("\(step)").scaledFont(size: 11, weight: .bold).readableText(on: color)
                     }
                     Spacer()
-                    Image(systemName: icon).font(.system(size: 14)).foregroundColor(color)
+                    Image(systemName: icon).scaledFont(size: 14).foregroundColor(color)
                 }
-                Text(title).font(.system(size: 12, weight: .semibold))
-                Text(description).font(.system(size: 9)).foregroundColor(.secondary).lineLimit(2)
+                Text(title).scaledFont(size: 12, weight: .semibold)
+                Text(description).scaledFont(size: 9).foregroundColor(.secondary).lineLimit(2)
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1057,9 +1058,9 @@ struct GeneralAnalysisView: View {
                         onNavigate(dest)
                     } label: {
                         HStack(spacing: 4) {
-                            Image(systemName: "arrow.uturn.backward").font(.system(size: 8))
+                            Image(systemName: "arrow.uturn.backward").scaledFont(size: 8)
                             Text(formatDestinationName(dest))
-                                .font(.system(size: 10, weight: .medium))
+                                .scaledFont(size: 10, weight: .medium)
                                 .lineLimit(1)
                         }
                         .foregroundColor(.primary)
@@ -1087,8 +1088,9 @@ struct GeneralAnalysisView: View {
                 sectionTitle("Tips & Tricks", icon: "lightbulb", color: .yellow)
                 Spacer()
                 Button { showTips = false } label: {
-                    Image(systemName: "xmark").font(.system(size: 9)).foregroundColor(.secondary)
+                    Image(systemName: "xmark").scaledFont(size: 9).foregroundColor(.secondary)
                 }
+                .accessibilityLabel("Hide tips")
                 .buttonStyle(.plain)
             }
 
@@ -1106,11 +1108,11 @@ struct GeneralAnalysisView: View {
     private func tipRow(_ text: String) -> some View {
         HStack(alignment: .top, spacing: 6) {
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 9))
-                .foregroundColor(.green)
+                .scaledFont(size: 9)
+                .foregroundColor(.readableGreen)
                 .padding(.top, 2)
             Text(text)
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .foregroundColor(.secondary)
         }
     }
@@ -1119,11 +1121,11 @@ struct GeneralAnalysisView: View {
 
     private var privacyNote: some View {
         HStack(spacing: 4) {
-            Image(systemName: "lock.shield.fill").font(.system(size: 9))
+            Image(systemName: "lock.shield.fill").scaledFont(size: 9)
             Text("All analysis runs 100% on-device. Your emails never leave your Mac.")
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
         }
-        .foregroundColor(.secondary.opacity(0.6))
+        .foregroundColor(.secondary)
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
     }
@@ -1132,10 +1134,10 @@ struct GeneralAnalysisView: View {
 
     private func sectionTitle(_ title: String, icon: String, color: Color, tip: String? = nil) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundColor(color)
-            Text(title).font(.system(size: 13, weight: .semibold))
+            Image(systemName: icon).scaledFont(size: 12, weight: .semibold).foregroundColor(color)
+            Text(title).scaledFont(size: 13, weight: .semibold)
             if tip != nil {
-                Image(systemName: "questionmark.circle").font(.system(size: 10)).foregroundColor(.secondary.opacity(0.5))
+                Image(systemName: "questionmark.circle").scaledFont(size: 10).foregroundColor(.secondary)
             }
         }
         .help(tip ?? "")

@@ -613,7 +613,7 @@ struct EDiscoveryWorkflowView: View {
                                           : status == .skipped
                                             ? "arrow.right"
                                             : phase.icon)
-                                        .font(.system(size: 14, weight: .semibold))
+                                        .scaledFont(size: 14, weight: .semibold)
                                         .foregroundColor(isCurrent ? .white : status.color)
                                 }
 
@@ -679,7 +679,7 @@ struct EDiscoveryWorkflowView: View {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "arrow.down.circle.fill")
                         .foregroundColor(AppColors.primary)
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                     Text(phaseGuidanceHint(for: phase))
                         .font(Typography.caption1)
                         .foregroundColor(AppColors.primary)
@@ -949,7 +949,7 @@ struct EDiscoveryWorkflowView: View {
                 ForEach(Array(sourceFiles.sorted().enumerated()), id: \.offset) { _, file in
                     HStack(spacing: 4) {
                         Image(systemName: "doc.zipper")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(AppColors.secondary)
                         Text(file).font(Typography.caption1).lineLimit(1)
                     }
@@ -1141,9 +1141,9 @@ struct EDiscoveryWorkflowView: View {
                     Divider()
                     HStack(spacing: 4) {
                         Image(systemName: "exclamationmark.shield.fill")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("\(privilegeScanCount) email(s) flagged as potentially privileged — review before production")
-                            .font(Typography.caption1).foregroundColor(.orange)
+                            .font(Typography.caption1).foregroundColor(.readableOrange)
                     }
                 }
 
@@ -1173,7 +1173,7 @@ struct EDiscoveryWorkflowView: View {
                         VStack {
                             Text("\(stats.privilegeFlagged)")
                                 .font(Typography.title3).fontWeight(.bold)
-                                .foregroundColor(stats.privilegeFlagged > 0 ? .orange : AppColors.secondary)
+                                .foregroundColor(stats.privilegeFlagged > 0 ? .readableOrange : AppColors.secondary)
                             Text("Privileged").font(Typography.caption2)
                         }
                         if stats.avgSecondsPerTag > 0 {
@@ -1669,7 +1669,7 @@ struct EDiscoveryWorkflowView: View {
             // Header
             HStack {
                 Image(systemName: "graduationcap.fill")
-                    .font(.system(size: 20))
+                    .scaledFont(size: 20)
                     .foregroundColor(AppColors.primary)
                 Text("How to Use E-Discovery")
                     .font(Typography.title2)
@@ -1707,7 +1707,7 @@ struct EDiscoveryWorkflowView: View {
                     VStack(alignment: .leading, spacing: Spacing.xSmall) {
                         Label("Quick Start", systemImage: "bolt.fill")
                             .font(Typography.headline)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Work through the 6 phases in order from left to right. Click each phase circle in the stepper bar to navigate. Complete the checklist, run the action, then click \"Mark Complete\" to advance.")
                             .font(Typography.body)
                             .foregroundColor(AppColors.secondary)
@@ -1788,7 +1788,7 @@ struct EDiscoveryWorkflowView: View {
                     VStack(alignment: .leading, spacing: Spacing.xSmall) {
                         Label("Tips", systemImage: "lightbulb.fill")
                             .font(Typography.headline)
-                            .foregroundColor(.yellow)
+                            .foregroundColor(.readableYellow)
 
                         tutorialTipRow(icon: "checkmark.square", text: "Checklists are for your own tracking — tick items as you complete them manually.")
                         tutorialTipRow(icon: "note.text", text: "Use the Notes section in each phase to document decisions and rationale.")
@@ -1833,7 +1833,7 @@ struct EDiscoveryWorkflowView: View {
                         .fill(color.opacity(0.15))
                         .frame(width: 28, height: 28)
                     Image(systemName: icon)
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(size: 12, weight: .semibold)
                         .foregroundColor(color)
                 }
                 Text("Phase \(number): \(title)")
@@ -1850,8 +1850,8 @@ struct EDiscoveryWorkflowView: View {
                     .foregroundColor(AppColors.secondary)
                 HStack(alignment: .top, spacing: 4) {
                     Image(systemName: "lightbulb.min")
-                        .font(.system(size: 9))
-                        .foregroundColor(.yellow)
+                        .scaledFont(size: 9)
+                        .foregroundColor(.readableYellow)
                     Text(tip)
                         .font(Typography.caption2)
                         .foregroundColor(AppColors.secondary)
@@ -1866,7 +1866,7 @@ struct EDiscoveryWorkflowView: View {
     private func tutorialTipRow(icon: String, text: String) -> some View {
         HStack(alignment: .top, spacing: Spacing.xSmall) {
             Image(systemName: icon)
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .foregroundColor(AppColors.primary)
                 .frame(width: 16)
             Text(text)

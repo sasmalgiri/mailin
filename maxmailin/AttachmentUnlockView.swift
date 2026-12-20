@@ -103,7 +103,7 @@ struct AttachmentUnlockSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
             if let message {
                 Text(message).font(Typography.caption1)
-                    .foregroundStyle(preview == nil ? Color.orange : Color.primary)
+                    .foregroundStyle(preview == nil ? Color.readableOrange : Color.primary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("attachment.unlock.outcome")
             }

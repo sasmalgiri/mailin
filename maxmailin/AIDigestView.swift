@@ -188,7 +188,7 @@ struct AIDigestView: View {
         Text(priority.label.uppercased())
             .font(Typography.caption2)
             .fontWeight(.bold)
-            .foregroundColor(.white)
+            .readableText(on: priorityColor(priority))
             .padding(.horizontal, Spacing.xSmall)
             .padding(.vertical, 2)
             .background(priorityColor(priority))

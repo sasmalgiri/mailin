@@ -44,7 +44,7 @@ struct RawSourceRecoveryView: View {
                     ForEach(plan.affectedGroups) { group in
                         HStack(spacing: Spacing.small) {
                             Image(systemName: (group.fileURL ?? chosenFiles[group.id]) != nil ? "doc.fill" : "doc.badge.ellipsis")
-                                .foregroundStyle((group.fileURL ?? chosenFiles[group.id]) != nil ? Color.accentColor : Color.orange)
+                                .foregroundStyle((group.fileURL ?? chosenFiles[group.id]) != nil ? Color.accentColor : Color.readableOrange)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(group.filename).font(Typography.caption1)
                                 Text(group.fileURL != nil
@@ -78,7 +78,7 @@ struct RawSourceRecoveryView: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(String(localized: "Archive: \(item.storedSubject) · \(item.storedDate.formatted(date: .abbreviated, time: .shortened)) · \(item.storedFrom)"))
                                     Text(String(localized: "File: \(item.fileSubject) · \(item.fileDate?.formatted(date: .abbreviated, time: .shortened) ?? "—") · \(item.fileFrom)"))
-                                    Text(item.reason).foregroundStyle(.orange)
+                                    Text(item.reason).foregroundStyle(.readableOrange)
                                 }
                                 .font(Typography.caption2)
                             }

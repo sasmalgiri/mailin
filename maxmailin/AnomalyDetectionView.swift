@@ -156,7 +156,7 @@ struct AnomalyDetectionView: View {
                         .font(Typography.caption1)
                 } icon: {
                     Image(systemName: "exclamationmark.triangle")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
                 .padding(Spacing.xSmall)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -171,7 +171,7 @@ struct AnomalyDetectionView: View {
             HStack(spacing: 4) {
                 if let icon {
                     Image(systemName: icon)
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                 }
                 Text(label)
             }
@@ -241,7 +241,7 @@ struct AnomalyDetectionView: View {
         Text(severityLabel(severity).uppercased())
             .font(Typography.caption2)
             .fontWeight(.bold)
-            .foregroundColor(.white)
+            .readableText(on: severityColor(severity))
             .padding(.horizontal, Spacing.xSmall)
             .padding(.vertical, 2)
             .background(severityColor(severity))

@@ -76,7 +76,7 @@ struct TriageQueueView: View {
                 if let note = triage.lastIntakeNote {
                     Text(note)
                         .font(Typography.caption2)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             }
             Spacer()
@@ -96,7 +96,7 @@ struct TriageQueueView: View {
     private var watchFolderBar: some View {
         HStack(spacing: Spacing.small) {
             Image(systemName: watchManager.isWatching ? "eye.fill" : "eye.slash")
-                .foregroundColor(watchManager.isWatching ? .green : AppColors.secondary)
+                .foregroundColor(watchManager.isWatching ? .readableGreen : AppColors.secondary)
             if watchManager.isWatching, let path = watchManager.watchPath?.path {
                 Text("Watching \(path)")
                     .font(Typography.caption1)
@@ -131,7 +131,7 @@ struct TriageQueueView: View {
         VStack(spacing: Spacing.small) {
             Spacer()
             Image(systemName: "checkmark.shield")
-                .font(.largeTitle).foregroundColor(.green)
+                .font(.largeTitle).foregroundColor(.readableGreen)
             Text("Queue clear — nothing awaiting a verdict.")
                 .font(Typography.callout)
                 .foregroundColor(AppColors.secondary)
@@ -171,7 +171,7 @@ struct TriageQueueView: View {
                         .font(Typography.caption2)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background((risk == "High" ? Color.red : risk == "Medium" ? .orange : .green).opacity(0.15))
-                        .foregroundColor(risk == "High" ? .red : risk == "Medium" ? .orange : .green)
+                        .foregroundColor(risk == "High" ? .red : risk == "Medium" ? .readableOrange : .readableGreen)
                         .clipShape(Capsule())
                 }
                 if score.iocCount > 0 {

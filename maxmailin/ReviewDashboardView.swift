@@ -192,7 +192,7 @@ struct ReviewDashboardView: View {
                         } else if summary.privilegeLogComplete {
                             Label("Privilege log complete — all \(summary.privilegedTotal) privileged emails are annotated.",
                                   systemImage: "checkmark.seal.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         } else {
                             Label("\(summary.privilegedMissingAnnotation.count) of \(summary.privilegedTotal) privileged emails have NO annotation — complete these before production.",
                                   systemImage: "exclamationmark.triangle.fill")

@@ -99,7 +99,7 @@ struct GettingStartedView: View {
                     .fill(page.tint.opacity(0.12))
                     .frame(width: 110, height: 110)
                 Image(systemName: page.icon)
-                    .font(.system(size: 48, weight: .semibold))
+                    .scaledFont(size: 48, weight: .semibold)
                     .foregroundStyle(page.tint)
             }
             .accessibilityHidden(true)

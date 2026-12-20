@@ -44,7 +44,7 @@ struct PredictiveInsightsView: View {
         HStack(spacing: Spacing.small) {
             Image(systemName: "chart.line.uptrend.xyaxis")
                 .font(.title2)
-                .foregroundStyle(.linearGradient(colors: [.orange, .red], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .foregroundStyle(.linearGradient(colors: [.readableOrange, .red], startPoint: .topLeading, endPoint: .bottomTrailing))
             VStack(alignment: .leading, spacing: 2) {
                 Text("Predictive Insights")
                     .font(.system(.title3, design: .rounded)).fontWeight(.bold)
@@ -82,8 +82,8 @@ struct PredictiveInsightsView: View {
         VStack(spacing: Spacing.large) {
             Spacer()
             Image(systemName: "chart.line.uptrend.xyaxis")
-                .font(.system(size: 48))
-                .foregroundStyle(.linearGradient(colors: [.orange.opacity(0.5), .red.opacity(0.5)], startPoint: .top, endPoint: .bottom))
+                .scaledFont(size: 48)
+                .foregroundStyle(.linearGradient(colors: [.readableOrange.opacity(0.5), .red.opacity(0.5)], startPoint: .top, endPoint: .bottom))
             Text("Predictive Analysis")
                 .font(.system(.title2, design: .rounded)).fontWeight(.bold)
             Text("Predict response urgency, thread outcomes, and security risks across your \(totalCount) emails.")
@@ -116,12 +116,12 @@ struct PredictiveInsightsView: View {
                             Text(LocalizedStringKey(tab.rawValue))
                             if count > 0 {
                                 Text("\(count)")
-                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                    .scaledFont(size: 10, weight: .bold, design: .monospaced)
                                     .padding(.horizontal, 5).padding(.vertical, 1)
                                     .background(Capsule().fill(.white.opacity(0.3)))
                             }
                         }
-                        .font(.system(size: 12, weight: selectedTab == tab ? .semibold : .medium))
+                        .scaledFont(size: 12, weight: selectedTab == tab ? .semibold : .medium)
                         .foregroundColor(selectedTab == tab ? .white : .primary)
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(selectedTab == tab ? Capsule().fill(.orange) : Capsule().fill(.orange.opacity(0.08)))
@@ -173,7 +173,7 @@ struct PredictiveInsightsView: View {
                     HStack(spacing: 4) {
                         Circle().fill(urgencyColor(level)).frame(width: 8, height: 8)
                         Text("\(count) \(level.rawValue)")
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                     }
                 }
                 Spacer()
@@ -197,23 +197,23 @@ struct PredictiveInsightsView: View {
                     .fill(urgencyColor(pred.urgency).opacity(0.12))
                     .frame(width: 36, height: 36)
                 Image(systemName: urgencyIcon(pred.urgency))
-                    .font(.system(size: 16))
+                    .scaledFont(size: 16)
                     .foregroundColor(urgencyColor(pred.urgency))
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(pred.email.headers["Subject"] ?? "No Subject")
-                    .font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                    .scaledFont(size: 13, weight: .semibold).lineLimit(1)
                 Text(pred.reason)
-                    .font(.system(size: 11)).foregroundColor(.secondary).lineLimit(2)
+                    .scaledFont(size: 11).foregroundColor(.secondary).lineLimit(2)
                 HStack(spacing: Spacing.xSmall) {
                     Text(LocalizedStringKey(pred.urgency.rawValue))
-                        .font(.system(size: 9, weight: .bold)).foregroundColor(.white)
+                        .scaledFont(size: 9, weight: .bold).readableText(on: urgencyColor(pred.urgency))
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(urgencyColor(pred.urgency)))
                     Text("Score: \(String(format: "%.0f%%", pred.score * 100))")
-                        .font(.system(size: 9)).foregroundColor(.secondary)
+                        .scaledFont(size: 9).foregroundColor(.secondary)
                     Spacer()
-                    Text(pred.email.headers["From"] ?? "").font(.system(size: 9)).foregroundColor(.secondary).lineLimit(1)
+                    Text(pred.email.headers["From"] ?? "").scaledFont(size: 9).foregroundColor(.secondary).lineLimit(1)
                 }
             }
         }
@@ -239,27 +239,27 @@ struct PredictiveInsightsView: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             HStack {
                 Image(systemName: outcomeIcon(pred.outcome))
-                    .font(.system(size: 14))
+                    .scaledFont(size: 14)
                     .foregroundColor(outcomeColor(pred.outcome))
                 Text(pred.subject)
-                    .font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                    .scaledFont(size: 13, weight: .semibold).lineLimit(1)
                 Spacer()
                 Text(LocalizedStringKey(pred.outcome.rawValue))
-                    .font(.system(size: 10, weight: .bold)).foregroundColor(.white)
+                    .scaledFont(size: 10, weight: .bold).readableText(on: outcomeColor(pred.outcome))
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(outcomeColor(pred.outcome)))
             }
             Text(pred.detail)
-                .font(.system(size: 11)).foregroundColor(.secondary).lineLimit(2)
+                .scaledFont(size: 11).foregroundColor(.secondary).lineLimit(2)
             HStack(spacing: Spacing.xSmall) {
                 Text("Confidence: \(String(format: "%.0f%%", pred.confidence * 100))")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
                 Text("·").foregroundColor(.secondary)
                 Text(pred.sentimentTrajectory)
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
                 Spacer()
                 Text("\(pred.participants.count) participants")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
         .padding(Spacing.small)
@@ -276,7 +276,7 @@ struct PredictiveInsightsView: View {
                         .fill(riskColor(forecast.riskLevel).opacity(0.12))
                         .frame(width: 48, height: 48)
                     Image(systemName: "shield.checkered")
-                        .font(.system(size: 22))
+                        .scaledFont(size: 22)
                         .foregroundColor(riskColor(forecast.riskLevel))
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -303,9 +303,9 @@ struct PredictiveInsightsView: View {
                     ForEach(forecast.recommendations, id: \.self) { rec in
                         HStack(alignment: .top, spacing: Spacing.xSmall) {
                             Image(systemName: "lightbulb.fill")
-                                .font(.system(size: 11)).foregroundColor(.yellow)
+                                .scaledFont(size: 11).foregroundColor(.readableYellow)
                             Text(rec)
-                                .font(.system(size: 12))
+                                .scaledFont(size: 12)
                         }
                     }
                 }
@@ -318,10 +318,10 @@ struct PredictiveInsightsView: View {
 
     private func forecastRow(_ label: String, value: String, icon: String) -> some View {
         HStack {
-            Image(systemName: icon).font(.system(size: 13)).foregroundColor(.secondary)
-            Text(label).font(.system(size: 12, weight: .medium))
+            Image(systemName: icon).scaledFont(size: 13).foregroundColor(.secondary)
+            Text(label).scaledFont(size: 12, weight: .medium)
             Spacer()
-            Text(value).font(.system(size: 12)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 12).foregroundColor(.secondary)
         }
     }
 
@@ -329,7 +329,7 @@ struct PredictiveInsightsView: View {
 
     private func emptyCard(_ message: String, icon: String) -> some View {
         VStack(spacing: Spacing.small) {
-            Image(systemName: icon).font(.system(size: 32)).foregroundColor(.green.opacity(0.5))
+            Image(systemName: icon).scaledFont(size: 32).foregroundColor(.readableGreen.opacity(0.5))
             Text(message).font(.subheadline).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 150)

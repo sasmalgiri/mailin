@@ -258,7 +258,7 @@ struct ParsedEmailListView: View {
             iOSSearchBar
             if showIOSFilters {
                 quickFilterBar
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .motionSafeTransition(.move(edge: .top).combined(with: .opacity))
             }
             contentView
         }
@@ -337,6 +337,7 @@ struct ParsedEmailListView: View {
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
+                    .accessibilityLabel("Clear search")
                 }
             }
             .padding(.horizontal, 10)
@@ -423,7 +424,7 @@ struct ParsedEmailListView: View {
         if let notice = model.searchNotice {
             Label(notice, systemImage: "exclamationmark.triangle.fill")
                 .font(.caption)
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
                 .accessibilityLabel("Search notice: \(notice)")
         }
 
@@ -482,7 +483,8 @@ struct ParsedEmailListView: View {
                                   systemImage: personaManager.config.showAnalyticsProminent ? "sparkle.magnifyingglass" : "chart.bar.xaxis")
                                 .font(personaManager.config.showAnalyticsProminent ? .footnote : .caption)
                                 .fontWeight(.semibold)
-                                .foregroundColor(.white)
+                                // White on purple→blue; black on the light orange→pink fill.
+                                .foregroundStyle(personaManager.config.showAnalyticsProminent ? Color.white : Color.black)
                                 .padding(.horizontal, personaManager.config.showAnalyticsProminent ? 14 : 10)
                                 .padding(.vertical, personaManager.config.showAnalyticsProminent ? 7 : 5)
                                 .background(
@@ -677,7 +679,7 @@ struct ParsedEmailListView: View {
                         Image(systemName: "arrow.up.arrow.down")
                             .font(.footnote)
                         Image(systemName: "chevron.up.chevron.down")
-                            .font(.system(size: 8))
+                            .scaledFont(size: 8)
                             .foregroundColor(.secondary)
                     }
                 }
@@ -792,6 +794,7 @@ struct ParsedEmailListView: View {
                         Image(systemName: "bookmark.fill")
                             .foregroundColor(AppColors.primary)
                     }
+                    .accessibilityLabel("Save search")
                     .buttonStyle(.plain)
                     #if os(macOS)
                     .help("Save this query for one-click reuse — saved searches also feed the weekly digest")
@@ -878,7 +881,7 @@ struct ParsedEmailListView: View {
                     } else {
                         Image(systemName: "questionmark.circle")
                             .font(.caption2)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Couldn't find filters in that — try naming a person, topic, or time period")
                             .font(Typography.caption2)
                             .foregroundColor(AppColors.secondary)
@@ -893,7 +896,7 @@ struct ParsedEmailListView: View {
             if let notice = model.searchNotice {
                 Label(notice, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .padding(.horizontal, Spacing.small)
                     .accessibilityLabel("Search notice: \(notice)")
             }
@@ -997,9 +1000,10 @@ struct ParsedEmailListView: View {
                     showTagsGuide = true
                 } label: {
                     Image(systemName: "questionmark.circle")
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Tags guide")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("What do the AI / labels mean? Opens the plain-language guide to email labels")
@@ -1010,9 +1014,10 @@ struct ParsedEmailListView: View {
                     showAdvancedOptions = true
                 } label: {
                     Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(showBasicTagPills ? AppColors.primary : AppColors.secondary)
                 }
+                .accessibilityLabel("Advanced options")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Advanced options — choose which label pills the list shows")
@@ -1048,9 +1053,9 @@ struct ParsedEmailListView: View {
                 } label: {
                     HStack(spacing: 2) {
                         Image(systemName: aiTagsApplied ? "brain.fill" : "brain")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                         Text(aiTagsApplied ? String(localized: "AI On") : "AI")
-                            .font(.system(size: 9, weight: .medium))
+                            .scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(aiTagsApplied ? .white : AppColors.primary)
                     .padding(.horizontal, 6)
@@ -1083,9 +1088,9 @@ struct ParsedEmailListView: View {
                 } label: {
                     HStack(spacing: 2) {
                         Image(systemName: showAdvancedFeatures ? "gearshape.fill" : "gearshape")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                         Text(showAdvancedFeatures ? String(localized: "Pro") : String(localized: "Pro"))
-                            .font(.system(size: 9, weight: .medium))
+                            .scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(showAdvancedFeatures ? .white : AppColors.secondary)
                     .padding(.horizontal, 6)
@@ -1112,6 +1117,7 @@ struct ParsedEmailListView: View {
                             .font(.caption)
                             .foregroundColor(AppColors.secondary)
                     }
+                    .accessibilityLabel("Clear filters")
                     .buttonStyle(.plain)
                     #if os(macOS)
                     .help("Turn off every active filter chip and show the full list again")
@@ -1802,7 +1808,7 @@ struct ParsedEmailListView: View {
         HStack(spacing: Spacing.xSmall) {
             if selectedEmailIDs.count > 1 {
                 Text("\(selectedEmailIDs.count) selected")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(size: 10, weight: .semibold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -1817,9 +1823,10 @@ struct ParsedEmailListView: View {
                         model.applyFilters()
                     } label: {
                         Image(systemName: tag.icon)
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(tag.color)
                     }
+                    .accessibilityLabel("Tag all as \(tag.rawValue)")
                     .buttonStyle(.plain)
                     .help("Tag all as \(tag.rawValue)")
                 }
@@ -1828,8 +1835,8 @@ struct ParsedEmailListView: View {
             }
 
             HStack(spacing: 5) {
-                Image(systemName: "keyboard").font(.system(size: 9)).foregroundColor(.secondary)
-                Text("Quick Tag:").font(.system(size: 8)).foregroundColor(.secondary)
+                Image(systemName: "keyboard").scaledFont(size: 9).foregroundColor(.secondary)
+                Text("Quick Tag:").scaledFont(size: 8).foregroundColor(.secondary)
                 inboxKeyBadge("1", label: String(localized: "Relevant"), color: .green)
                 inboxKeyBadge("2", label: String(localized: "Privileged"), color: .orange)
                 inboxKeyBadge("3", label: String(localized: "Irrelevant"), color: .gray)
@@ -1846,9 +1853,9 @@ struct ParsedEmailListView: View {
             } label: {
                 HStack(spacing: 2) {
                     Image(systemName: "person.2")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text("Party Filter")
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(showCrossPartyFilter ? .blue : .secondary)
             }
@@ -1861,9 +1868,9 @@ struct ParsedEmailListView: View {
             } label: {
                 HStack(spacing: 2) {
                     Image(systemName: "dice")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text("QC 10%")
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(.secondary)
             }
@@ -1880,11 +1887,11 @@ struct ParsedEmailListView: View {
             } label: {
                 HStack(spacing: 2) {
                     Image(systemName: "lock.shield")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text("Priv Scan")
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                 }
-                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .orange)
+                .foregroundColor(forensicManager.privilegeFlags.isEmpty ? .secondary : .readableOrange)
             }
             .buttonStyle(.plain)
             .help("Scan the list for attorney-client and legal-privilege signals — flagged emails then show under the Privileged chip")
@@ -1893,9 +1900,10 @@ struct ParsedEmailListView: View {
                 showReviewerStats.toggle()
             } label: {
                 Image(systemName: "chart.bar")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
             }
+            .accessibilityLabel("Reviewer progress")
             .buttonStyle(.plain)
             .help("How many emails each reviewer has tagged, by category — useful for tracking review progress")
             .popover(isPresented: $showReviewerStats) {
@@ -1910,19 +1918,19 @@ struct ParsedEmailListView: View {
         if showCrossPartyFilter {
             HStack(spacing: Spacing.xSmall) {
                 Image(systemName: "person.2")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.blue)
                 TextField("From contains...", text: $crossPartyFrom)
                     .help("Narrow the review table to senders whose address or name contains this text")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 140)
                 Image(systemName: "arrow.right")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(.secondary)
                 TextField("To contains...", text: $crossPartyTo)
                     .help("Narrow the review table to recipients whose address or name contains this text")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 140)
                 if !crossPartyFrom.isEmpty || !crossPartyTo.isEmpty {
@@ -1930,7 +1938,7 @@ struct ParsedEmailListView: View {
                         crossPartyFrom = ""
                         crossPartyTo = ""
                     }
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .buttonStyle(.plain)
                     .foregroundColor(.red)
                 }
@@ -1957,7 +1965,7 @@ struct ParsedEmailListView: View {
                 Text(title)
                 if forensicSortKey == key {
                     Image(systemName: forensicSortAscending ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 7, weight: .bold))
+                        .scaledFont(size: 7, weight: .bold)
                 }
             }
             .frame(width: width, alignment: alignment)
@@ -1986,7 +1994,7 @@ struct ParsedEmailListView: View {
                 .frame(width: 72, alignment: .center)
                 .help("Review status — whether this email has been reviewed or is pending")
         }
-        .font(.system(size: 9, weight: .semibold, design: .default))
+        .scaledFont(size: 9, weight: .semibold, design: .default)
         .foregroundColor(.secondary)
         .textCase(.uppercase)
         .padding(.horizontal, Spacing.xSmall)
@@ -2011,7 +2019,7 @@ struct ParsedEmailListView: View {
         return HStack(spacing: 0) {
             if tag != .none {
                 Text(LocalizedStringKey(tag.rawValue))
-                    .font(.system(size: 9, weight: .semibold))
+                    .scaledFont(size: 9, weight: .semibold)
                     .foregroundColor(tag.color)
                     .padding(.horizontal, 3)
                     .padding(.vertical, 1)
@@ -2021,69 +2029,69 @@ struct ParsedEmailListView: View {
             } else if isPrivFlagged {
                 HStack(spacing: 1) {
                     Image(systemName: "lock.shield")
-                        .font(.system(size: 7))
+                        .scaledFont(size: 7)
                     Text("Priv?")
-                        .font(.system(size: 8, weight: .medium))
+                        .scaledFont(size: 8, weight: .medium)
                 }
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
                 .frame(width: 68, alignment: .leading)
             } else {
                 Text("—")
-                    .font(.system(size: 9))
-                    .foregroundColor(.secondary.opacity(0.3))
+                    .scaledFont(size: 9)
+                    .foregroundColor(.secondary)
                     .frame(width: 68, alignment: .leading)
             }
 
             if let bates {
                 Text(bates)
-                    .font(.system(size: 9, weight: .medium, design: .monospaced))
+                    .scaledFont(size: 9, weight: .medium, design: .monospaced)
                     .foregroundColor(.purple)
                     .frame(width: 90, alignment: .leading)
                     .lineLimit(1)
             } else {
                 Text("—")
-                    .font(.system(size: 9, design: .monospaced))
-                    .foregroundColor(.secondary.opacity(0.3))
+                    .scaledFont(size: 9, design: .monospaced)
+                    .foregroundColor(.secondary)
                     .frame(width: 90, alignment: .leading)
             }
 
             if risk.score > 0 {
                 Text("\(risk.score)")
-                    .font(.system(size: 9, weight: .bold, design: .monospaced))
-                    .foregroundColor(risk.score >= 75 ? .red : risk.score >= 55 ? .orange : risk.score >= 20 ? .yellow : .green)
+                    .scaledFont(size: 9, weight: .bold, design: .monospaced)
+                    .foregroundColor(risk.score >= 75 ? .red : risk.score >= 55 ? .readableOrange : risk.score >= 20 ? .readableYellow : .readableGreen)
                     .frame(width: 42, alignment: .center)
             } else {
                 Text("0")
-                    .font(.system(size: 9, design: .monospaced))
-                    .foregroundColor(.green.opacity(0.6))
+                    .scaledFont(size: 9, design: .monospaced)
+                    .foregroundColor(.readableGreen.opacity(0.6))
                     .frame(width: 42, alignment: .center)
             }
 
             Text(from)
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .lineLimit(1)
                 .frame(width: 130, alignment: .leading)
                 .padding(.leading, 4)
 
             Text(to)
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .foregroundColor(.secondary)
                 .lineLimit(1)
                 .frame(width: 110, alignment: .leading)
 
             Text(subject)
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Text(Self.forensicFormatDate(email.headers["Date"]))
-                .font(.system(size: 9, design: .monospaced))
+                .scaledFont(size: 9, design: .monospaced)
                 .foregroundColor(.secondary)
                 .frame(width: 80, alignment: .trailing)
 
             if !email.attachments.isEmpty {
                 Text("\(email.attachments.count)")
-                    .font(.system(size: 9, weight: .medium))
+                    .scaledFont(size: 9, weight: .medium)
                     .foregroundColor(.blue)
                     .frame(width: 24, alignment: .center)
             } else {
@@ -2094,22 +2102,22 @@ struct ParsedEmailListView: View {
             HStack(spacing: 2) {
                 if isHeld {
                     Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 8))
-                        .foregroundColor(.orange)
+                        .scaledFont(size: 8)
+                        .foregroundColor(.readableOrange)
                 }
                 if isQCSample {
                     Image(systemName: "dice.fill")
-                        .font(.system(size: 8))
+                        .scaledFont(size: 8)
                         .foregroundColor(.blue)
                 }
                 if isReviewed {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 8))
-                        .foregroundColor(.green)
+                        .scaledFont(size: 8)
+                        .foregroundColor(.readableGreen)
                 } else {
                     Image(systemName: "circle")
-                        .font(.system(size: 8))
-                        .foregroundColor(.secondary.opacity(0.3))
+                        .scaledFont(size: 8)
+                        .foregroundColor(.secondary)
                 }
             }
             .frame(width: 72, alignment: .center)
@@ -2218,7 +2226,7 @@ struct ParsedEmailListView: View {
                         .frame(width: 80)
                         .tint(progress >= 1.0 ? .green : .blue)
                     Text("\(tagged) of \(total) tagged (\(progressPct)%)")
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.secondary)
                 }
                 .help("Your tagging progress — tag emails using keyboard shortcuts or the evidence tag buttons")
@@ -2236,11 +2244,11 @@ struct ParsedEmailListView: View {
                     Divider().frame(height: 12)
                     HStack(spacing: 2) {
                         Image(systemName: "lock.shield")
-                            .font(.system(size: 8))
+                            .scaledFont(size: 8)
                         Text("\(forensicManager.privilegeFlags.count) privilege flags")
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                     }
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .help("Emails auto-detected as potentially privileged (attorney-client, work product, etc.)")
                 }
 
@@ -2249,9 +2257,9 @@ struct ParsedEmailListView: View {
                 if !qcSampleIDs.isEmpty {
                     HStack(spacing: 2) {
                         Image(systemName: "dice.fill")
-                            .font(.system(size: 8))
+                            .scaledFont(size: 8)
                         Text("\(qcSampleIDs.count) QC samples")
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                     }
                     .foregroundColor(.blue)
                     .help("Quality control sample — random emails selected for review accuracy checking")
@@ -2259,7 +2267,7 @@ struct ParsedEmailListView: View {
                     Button("Clear QC") {
                         qcSampleIDs = []
                     }
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .buttonStyle(.plain)
                     .foregroundColor(.red)
                 }
@@ -2273,20 +2281,20 @@ struct ParsedEmailListView: View {
     private func inboxStatusDot(_ color: Color, count: Int, label: String) -> some View {
         HStack(spacing: 2) {
             Circle().fill(color).frame(width: 6, height: 6)
-            Text("\(count)").font(.system(size: 8, weight: .bold, design: .monospaced))
-            Text(label).font(.system(size: 7))
+            Text("\(count)").scaledFont(size: 8, weight: .bold, design: .monospaced)
+            Text(label).scaledFont(size: 7)
         }
-        .foregroundColor(count > 0 ? color : .secondary.opacity(0.5))
+        .foregroundColor(count > 0 ? color : .secondary)
     }
 
     private func inboxKeyBadge(_ key: String, label: String, color: Color) -> some View {
         HStack(spacing: 2) {
             Text(key)
-                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                .scaledFont(size: 8, weight: .bold, design: .monospaced)
                 .frame(width: 12, height: 12)
                 .background(color.opacity(0.15))
                 .cornerRadius(2)
-            Text(label).font(.system(size: 8))
+            Text(label).scaledFont(size: 8)
         }
         .foregroundColor(color)
     }
@@ -2297,7 +2305,7 @@ struct ParsedEmailListView: View {
         let stats = forensicManager.computeReviewerStats()
         return VStack(alignment: .leading, spacing: Spacing.small) {
             Text("Reviewer Statistics")
-                .font(.system(size: 12, weight: .bold))
+                .scaledFont(size: 12, weight: .bold)
 
             Divider()
 
@@ -2308,7 +2316,7 @@ struct ParsedEmailListView: View {
                 Text("\(stats.totalTagged)")
                     .fontWeight(.semibold)
             }
-            .font(.system(size: 11))
+            .scaledFont(size: 11)
 
             ForEach(Array(stats.tagDistribution.sorted(by: { $0.value > $1.value })), id: \.key) { tag, count in
                 HStack {
@@ -2321,7 +2329,7 @@ struct ParsedEmailListView: View {
                     Text("\(count)")
                         .fontWeight(.medium)
                 }
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
             }
 
             Divider()
@@ -2334,7 +2342,7 @@ struct ParsedEmailListView: View {
                     Text(String(format: "%.0fs", stats.avgSecondsPerTag))
                         .fontWeight(.semibold)
                 }
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
 
                 HStack {
                     Text("Est. Rate:")
@@ -2343,7 +2351,7 @@ struct ParsedEmailListView: View {
                     Text(String(format: "%.0f/hr", 3600.0 / stats.avgSecondsPerTag))
                         .fontWeight(.semibold)
                 }
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
             }
 
             if stats.privilegeFlagged > 0 {
@@ -2353,9 +2361,9 @@ struct ParsedEmailListView: View {
                     Spacer()
                     Text("\(stats.privilegeFlagged)")
                         .fontWeight(.semibold)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
             }
         }
         .padding(Spacing.medium)
@@ -2616,7 +2624,7 @@ struct ParsedEmailListView: View {
                 let tag = forensicManager.tagForEmail(email.id)
                 if tag != .none {
                     Text(LocalizedStringKey(tag.rawValue))
-                        .font(.system(size: 9, weight: .semibold))
+                        .scaledFont(size: 9, weight: .semibold)
                         .foregroundColor(tag.color)
                         .padding(.horizontal, 4)
                         .padding(.vertical, 1)
@@ -2624,14 +2632,14 @@ struct ParsedEmailListView: View {
                         .cornerRadius(3)
                 } else {
                     Image(systemName: "tag")
-                        .font(.system(size: 9))
-                        .foregroundColor(.secondary.opacity(0.4))
+                        .scaledFont(size: 9)
+                        .foregroundColor(.secondary)
                         .help("No evidence tag")
                 }
 
                 if let bates = batesManager.getBatesNumber(for: email.id) {
                     Text(bates)
-                        .font(.system(size: 9, weight: .medium, design: .monospaced))
+                        .scaledFont(size: 9, weight: .medium, design: .monospaced)
                         .foregroundColor(.purple)
                         .padding(.horizontal, 3)
                         .padding(.vertical, 1)
@@ -2644,7 +2652,7 @@ struct ParsedEmailListView: View {
             if model.isPinned(email.id) {
                 Image(systemName: "star.fill")
                     .font(.caption2)
-                    .foregroundColor(.yellow)
+                    .foregroundColor(.readableYellow)
                     .help("Pinned")
             }
 
@@ -2657,7 +2665,7 @@ struct ParsedEmailListView: View {
             } else if priority == .medium {
                 Image(systemName: "exclamationmark.circle.fill")
                     .font(Typography.caption2)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .help("Medium priority")
             }
 
@@ -2674,14 +2682,14 @@ struct ParsedEmailListView: View {
                     .padding(.horizontal, 4)
                     .padding(.vertical, 1)
                     .background(score > 0.7 ? Color.green.opacity(0.15) : score < 0.3 ? Color.red.opacity(0.15) : Color.orange.opacity(0.15))
-                    .foregroundColor(score > 0.7 ? .green : score < 0.3 ? .red : .orange)
+                    .foregroundColor(score > 0.7 ? .readableGreen : score < 0.3 ? .red : .readableOrange)
                     .cornerRadius(3)
             }
 
             if custodianManager.isUnderLegalHold(email.id) {
                 Image(systemName: "lock.shield.fill")
                     .font(.caption2)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .help("Under legal hold")
             }
 
@@ -3050,8 +3058,8 @@ struct ParsedEmailListView: View {
 
     private func tagBadge(_ code: String, color: Color) -> some View {
         Text(code)
-            .font(.system(size: 7, weight: .bold))
-            .foregroundColor(.white)
+            .scaledFont(size: 7, weight: .bold)
+            .readableText(on: color)
             .padding(.horizontal, 3)
             .padding(.vertical, 1)
             .background(color)
@@ -3064,14 +3072,14 @@ struct ParsedEmailListView: View {
         return HStack(spacing: 2) {
             tagBadge(badge, color: badgeColor)
             Image(systemName: primary.icon)
-                .font(.system(size: 9))
+                .scaledFont(size: 9)
             Text(LocalizedStringKey(primary.rawValue))
-                .font(.system(size: 9, weight: .medium))
+                .scaledFont(size: 9, weight: .medium)
                 .lineLimit(1)
             if extra > 0 {
                 Text("+\(extra)")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundColor(.white)
+                    .scaledFont(size: 8, weight: .bold)
+                    .readableText(on: AppColors.secondary.opacity(0.6))
                     .padding(.horizontal, 4)
                     .padding(.vertical, 1)
                     .background(AppColors.secondary.opacity(0.6))
@@ -3237,8 +3245,8 @@ struct ParsedEmailListView: View {
             }
         } label: {
             Image(systemName: "tag.fill")
-                .font(.system(size: 10))
-                .foregroundColor(currentManual.isEmpty ? AppColors.secondary.opacity(0.5) : .purple)
+                .scaledFont(size: 10)
+                .foregroundColor(currentManual.isEmpty ? AppColors.secondary : .purple)
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
@@ -3575,7 +3583,7 @@ struct EmailRowView: View {
                 if email.messageType == "sent" {
                     HStack(spacing: 2) {
                         Image(systemName: "paperplane.fill")
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                         Text("Sent")
                             .font(.caption2)
                     }
@@ -3606,9 +3614,9 @@ struct EmailRowView: View {
                     if riskScore > 20 {
                         HStack(spacing: 2) {
                             Image(systemName: riskScore >= 55 ? "exclamationmark.triangle.fill" : "exclamationmark.shield.fill")
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                             Text("\(riskScore)")
-                                .font(.system(size: 9, weight: .bold, design: .monospaced))
+                                .scaledFont(size: 9, weight: .bold, design: .monospaced)
                         }
                         // Coloured text (yellow, orange, red) fails contrast on a
                         // light row: the colour lives in the badge's fill and
@@ -3625,7 +3633,7 @@ struct EmailRowView: View {
                         // The audit judges the row as one element by its
                         // faintest text; system secondary grey fell just below
                         // 4.5:1 on some rows. Still lighter than the subject.
-                        .foregroundColor(Color.primary.opacity(0.75))
+                        .foregroundColor(Color.secondary)
                 }
 
                 Text(highlightedText(email.headers["Subject"] ?? "(No Subject)", field: .subject))
@@ -3641,7 +3649,7 @@ struct EmailRowView: View {
                     if !preview.trimmingCharacters(in: .whitespaces).isEmpty {
                         Text(highlightedText(preview, field: .body))
                             .font(.caption)
-                            .foregroundColor(Color.primary.opacity(0.75))
+                            .foregroundColor(Color.secondary)
                             .lineLimit(1)
                     }
                 }
@@ -3735,7 +3743,7 @@ struct DismissableFilterChip: View {
                     }
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.system(size: 8, weight: .bold))
+                        .scaledFont(size: 8, weight: .bold)
                         .padding(3)
                 }
                 .buttonStyle(.plain)
@@ -3849,6 +3857,7 @@ struct AttachmentsPopoverButton: View {
             Image(systemName: "paperclip")
                 .foregroundColor(AppColors.secondary)
         }
+        .accessibilityLabel("Attachments")
         .buttonStyle(.plain)
         .popover(isPresented: $showPopover) {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
@@ -3861,7 +3870,7 @@ struct AttachmentsPopoverButton: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.body)
-                            .foregroundStyle(AppColors.secondary.opacity(0.6))
+                            .foregroundStyle(AppColors.secondary)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Close attachments")
@@ -3891,6 +3900,7 @@ struct AttachmentsPopoverButton: View {
                                     .font(Typography.caption1)
                                     .foregroundColor(AppColors.primary)
                             }
+                            .accessibilityLabel("Save attachment")
                             .buttonStyle(.plain)
                             #if os(macOS)
                             .help(Text(verbatim: "Save \(att.filename)"))
@@ -4023,6 +4033,7 @@ struct RawSourceView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Copy")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Copy raw source to clipboard")
@@ -4034,6 +4045,7 @@ struct RawSourceView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Close")
@@ -4047,7 +4059,7 @@ struct RawSourceView: View {
                 Label("The original raw source wasn't stored when this email was imported by an older version — this is a reconstruction from the saved headers and body. Restore the original via Settings ▸ Restore Full Fidelity from Original Files.",
                       systemImage: "info.circle")
                     .font(Typography.caption1)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .padding(Spacing.small)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color.orange.opacity(0.08))
@@ -4183,6 +4195,7 @@ struct ReplyStatsView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #if os(macOS)
                 .help("Close this stats view")

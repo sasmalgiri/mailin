@@ -89,7 +89,7 @@ struct OnlineRecipeRunView: View {
         Form {
             Section { Text(kind.summary).font(Typography.caption1).foregroundColor(AppColors.secondary) }
             if runtime == nil {
-                Section { Text("Mail is switched off.").foregroundColor(.orange) }
+                Section { Text("Mail is switched off.").foregroundColor(.readableOrange) }
             } else {
                 switch stage {
                 case .choose: chooseStage
@@ -283,7 +283,7 @@ struct OnlineRecipeRunView: View {
         if let review {
             Section(String(localized: "Server cleanup")) {
                 if let refusal = review.refusal {
-                    Label(refusal, systemImage: "hand.raised").foregroundColor(.orange)
+                    Label(refusal, systemImage: "hand.raised").foregroundColor(.readableOrange)
                     Text("Nothing will be sent to the server.").font(Typography.caption1)
                 } else if let plan = review.plan {
                     Text(String(localized: "\(plan.preview.toChange) of \(plan.preview.selected) messages will change on \(review.accountDisplay); \(plan.preview.excluded) will not. The copies saved in mailin are kept."))
@@ -321,7 +321,7 @@ struct OnlineRecipeRunView: View {
     private func factsSections(_ result: OnlineRecipeResult) -> some View {
         Section {
             Label(result.state.label, systemImage: result.isCompleted ? "checkmark.seal.fill" : "exclamationmark.circle")
-                .foregroundColor(result.isCompleted ? .green : .orange)
+                .foregroundColor(result.isCompleted ? .readableGreen : .readableOrange)
                 .accessibilityIdentifier("online.result.state")
             ForEach(result.notes, id: \.self) { Text($0).font(Typography.caption1) }
         }

@@ -725,6 +725,7 @@ struct RecordEventSheet: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             .padding(Spacing.medium)

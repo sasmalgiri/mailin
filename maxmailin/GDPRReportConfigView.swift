@@ -28,6 +28,7 @@ struct GDPRReportConfigView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             .padding(Spacing.medium)
@@ -67,18 +68,18 @@ struct GDPRReportConfigView: View {
                 if savedSuccessfully {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                         Text("Report saved successfully.")
                             .font(Typography.caption1)
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                     }
                 } else if generatedPDFData != nil {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                         Text("Report generated successfully. Click Save PDF to save.")
                             .font(Typography.caption1)
-                            .foregroundColor(.green)
+                            .foregroundColor(.readableGreen)
                     }
                 }
 

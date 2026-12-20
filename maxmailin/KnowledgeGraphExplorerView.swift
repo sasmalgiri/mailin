@@ -80,7 +80,7 @@ struct KnowledgeGraphExplorerView: View {
             Text("Building knowledge graph from \(emails.count) emails...")
                 .font(.subheadline).foregroundColor(.secondary)
             Text("Extracting people, organizations, topics, and relationships")
-                .font(.caption).foregroundColor(.secondary.opacity(0.7))
+                .font(.caption).foregroundColor(.secondary)
             Spacer()
         }
     }
@@ -89,7 +89,7 @@ struct KnowledgeGraphExplorerView: View {
         VStack(spacing: Spacing.large) {
             Spacer()
             Image(systemName: "point.3.connected.trianglepath.dotted")
-                .font(.system(size: 48))
+                .scaledFont(size: 48)
                 .foregroundStyle(.linearGradient(colors: [.purple.opacity(0.5), .blue.opacity(0.5)], startPoint: .top, endPoint: .bottom))
 
             Text("Build Knowledge Graph")
@@ -122,7 +122,7 @@ struct KnowledgeGraphExplorerView: View {
                         withAnimation(.easeInOut(duration: 0.2)) { selectedTab = tab }
                     } label: {
                         Text(LocalizedStringKey(tab.rawValue))
-                            .font(.system(size: 12, weight: selectedTab == tab ? .semibold : .medium))
+                            .scaledFont(size: 12, weight: selectedTab == tab ? .semibold : .medium)
                             .foregroundColor(selectedTab == tab ? .white : .primary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
@@ -179,7 +179,7 @@ struct KnowledgeGraphExplorerView: View {
     private func statCard(_ title: String, _ value: String, _ icon: String, _ color: Color) -> some View {
         VStack(spacing: Spacing.xSmall) {
             Image(systemName: icon)
-                .font(.system(size: 20))
+                .scaledFont(size: 20)
                 .foregroundColor(color)
             Text(value)
                 .font(.system(.title2, design: .rounded)).fontWeight(.bold)
@@ -220,21 +220,21 @@ struct KnowledgeGraphExplorerView: View {
             ForEach(Array(topEdges), id: \.id) { edge in
                 HStack(spacing: Spacing.xSmall) {
                     Text(graph.findNode(id: edge.sourceID)?.label ?? edge.sourceID)
-                        .font(.system(size: 12, weight: .medium))
+                        .scaledFont(size: 12, weight: .medium)
                         .lineLimit(1)
                     Image(systemName: "arrow.right")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(.secondary)
                     Text(graph.findNode(id: edge.targetID)?.label ?? edge.targetID)
-                        .font(.system(size: 12, weight: .medium))
+                        .scaledFont(size: 12, weight: .medium)
                         .lineLimit(1)
                     Spacer()
                     Text(LocalizedStringKey(edge.type.rawValue))
-                        .font(.system(size: 9)).foregroundColor(.secondary)
+                        .scaledFont(size: 9).foregroundColor(.secondary)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(.purple.opacity(0.1)))
                     Text("×\(Int(edge.weight))")
-                        .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                        .scaledFont(size: 11, weight: .semibold, design: .monospaced)
                         .foregroundColor(.pink)
                 }
                 .padding(.vertical, 2)
@@ -305,8 +305,8 @@ struct KnowledgeGraphExplorerView: View {
                 VStack(spacing: Spacing.medium) {
                     Spacer()
                     Image(systemName: "magnifyingglass")
-                        .font(.system(size: 36))
-                        .foregroundColor(.secondary.opacity(0.5))
+                        .scaledFont(size: 36)
+                        .foregroundColor(.secondary)
                     Text("Search for a node or tap one from the list tabs")
                         .font(.subheadline).foregroundColor(.secondary)
                     Spacer()
@@ -392,28 +392,28 @@ struct KnowledgeGraphExplorerView: View {
     private func nodeRow(_ node: KGNode, color: Color) -> some View {
         HStack(spacing: Spacing.xSmall) {
             Image(systemName: iconForType(node.type))
-                .font(.system(size: 14))
+                .scaledFont(size: 14)
                 .foregroundColor(color)
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: 1) {
                 Text(node.label)
-                    .font(.system(size: 12, weight: .medium))
+                    .scaledFont(size: 12, weight: .medium)
                     .lineLimit(1)
                 if let email = node.properties["email"] {
-                    Text(email).font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
+                    Text(email).scaledFont(size: 10).foregroundColor(.secondary).lineLimit(1)
                 }
             }
             Spacer()
             let neighborCount = graph.neighbors(of: node.id).count
             if neighborCount > 0 {
                 Text("\(neighborCount)")
-                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                    .scaledFont(size: 10, weight: .medium, design: .monospaced)
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(color.opacity(0.08)))
             }
             Text("×\(Int(node.weight))")
-                .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                .scaledFont(size: 10, weight: .semibold, design: .monospaced)
                 .foregroundColor(color)
         }
         .padding(.vertical, 4)
@@ -422,7 +422,7 @@ struct KnowledgeGraphExplorerView: View {
     private func sectionHeader(_ title: String, icon: String, color: Color) -> some View {
         HStack(spacing: Spacing.xxSmall) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .semibold))
+                .scaledFont(size: 13, weight: .semibold)
                 .foregroundColor(color)
             Text(title)
                 .font(.system(.headline, design: .rounded))

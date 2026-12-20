@@ -191,7 +191,7 @@ struct AuditTrailView: View {
             if let note = dailyReportNote {
                 Label(note, systemImage: note.contains("WARNING") ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
                     .font(Typography.caption1)
-                    .foregroundColor(note.contains("WARNING") ? .red : .green)
+                    .foregroundColor(note.contains("WARNING") ? .red : .readableGreen)
             }
         }
         .padding(Spacing.medium)
@@ -202,7 +202,7 @@ struct AuditTrailView: View {
             switch chainStatus {
             case .verified:
                 Label("Chain verified", systemImage: "checkmark.shield.fill")
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
             case .tampered:
                 Label("TAMPERED", systemImage: "exclamationmark.shield.fill")
                     .foregroundColor(.red)
@@ -362,7 +362,7 @@ struct AuditTrailView: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture {
+        .accessibleTap {
             withAnimation(AnimationTiming.normal) {
                 expandedEntryID = expandedEntryID == entry.id ? nil : entry.id
             }
@@ -374,8 +374,8 @@ struct AuditTrailView: View {
         VStack(spacing: Spacing.medium) {
             Spacer()
             Image(systemName: "clock.arrow.circlepath")
-                .font(.system(size: 40))
-                .foregroundColor(AppColors.secondary.opacity(0.4))
+                .scaledFont(size: 40)
+                .foregroundColor(AppColors.secondary)
             Text("No audit entries yet")
                 .font(Typography.headline)
                 .foregroundColor(AppColors.secondary)
@@ -408,7 +408,7 @@ struct AuditTrailView: View {
             Spacer()
             Image(systemName: "exclamationmark.triangle")
                 .font(.largeTitle)
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
             Text(String(localized: "The audit log could not be read: \(message)"))
                 .font(Typography.callout)
                 .foregroundColor(AppColors.secondary)

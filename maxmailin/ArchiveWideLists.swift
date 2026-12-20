@@ -181,7 +181,7 @@ struct ArchiveSubjectGroupsView: View {
             .font(.caption).foregroundStyle(.secondary).padding(Spacing.small)
             if let selectError {
                 Label(selectError, systemImage: "exclamationmark.triangle.fill")
-                    .font(.caption).foregroundStyle(.orange)
+                    .font(.caption).foregroundStyle(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, Spacing.small)
             }

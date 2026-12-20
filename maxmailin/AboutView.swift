@@ -309,7 +309,7 @@ struct AboutView: View {
                     Image(systemName: "chevron.right").font(.caption2)
                 }
             }
-            .foregroundColor(.white)
+            .readableText(on: statusColor.opacity(0.85))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(Capsule().fill(statusColor.opacity(0.85)))
@@ -368,7 +368,7 @@ struct AboutView: View {
                     MeshGradient(width: 2, height: 2, points: [
                         .init(0, 0), .init(1, 0),
                         .init(0, 1), .init(1, 1)
-                    ], colors: [.blue, .purple, .indigo, .cyan])
+                    ], colors: [.blue, .purple, .indigo, .readableCyan])
                 )
         } else {
             Image(systemName: name)
@@ -395,15 +395,15 @@ private struct ManagedPolicySection: View {
                 .foregroundColor(AppColors.secondary)
             if !ManagedConfig.allowExport {
                 Text("Exporting and sharing are turned off by your organization.")
-                    .font(Typography.caption2).foregroundColor(.orange)
+                    .font(Typography.caption2).foregroundColor(.readableOrange)
             }
             if !ManagedConfig.allowPrint {
                 Text("Printing is turned off by your organization.")
-                    .font(Typography.caption2).foregroundColor(.orange)
+                    .font(Typography.caption2).foregroundColor(.readableOrange)
             }
             ForEach(ManagedConfig.validationIssues, id: \.self) { issue in
                 Label(issue, systemImage: "exclamationmark.triangle")
-                    .font(Typography.caption2).foregroundColor(.orange)
+                    .font(Typography.caption2).foregroundColor(.readableOrange)
             }
         }
         .frame(maxWidth: 360, alignment: .leading)
@@ -425,7 +425,7 @@ private struct EnterpriseLicenseSection: View {
         VStack(spacing: Spacing.xxSmall) {
             Text(EnterpriseChannel.current.summary(for: store.license))
                 .font(Typography.caption1)
-                .foregroundColor(EnterpriseChannel.current.tier(for: store.license) == .professional ? AppColors.secondary : .orange)
+                .foregroundColor(EnterpriseChannel.current.tier(for: store.license) == .professional ? AppColors.secondary : .readableOrange)
                 .multilineTextAlignment(.center)
                 .accessibilityIdentifier("about.license")
             // ENT4-03: the App Store listing needs no key (the purchase is the

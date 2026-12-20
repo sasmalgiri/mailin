@@ -198,7 +198,7 @@ struct DuplicateManagerView: View {
                             .font(Typography.caption1)
                     } icon: {
                         Image(systemName: "questionmark.circle")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                     .padding(Spacing.xSmall)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -233,7 +233,7 @@ struct DuplicateManagerView: View {
                             .font(Typography.caption1)
                     } icon: {
                         Image(systemName: "doc.on.doc")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                     .padding(Spacing.xSmall)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -590,7 +590,7 @@ struct DuplicateManagerView: View {
                 HStack(spacing: Spacing.small) {
                     Label(archiveDupError, systemImage: "exclamationmark.triangle.fill")
                         .font(Typography.caption1)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
                     Button("Try Again") { Task { await loadArchiveWide() } }
@@ -602,7 +602,7 @@ struct DuplicateManagerView: View {
             if archiveDupChecked && (!archiveRemovable.isEmpty || archiveCandidateGroups > 0) {
                 HStack(spacing: Spacing.small) {
                     Image(systemName: archiveRemovable.isEmpty ? "questionmark.circle" : "checkmark.seal.fill")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                     VStack(alignment: .leading, spacing: 2) {
                         if !archiveRemovable.isEmpty {
                             Text("^[\(archiveRemovable.count) verified identical copy](inflect: true) across the whole archive")

@@ -1110,6 +1110,7 @@ struct InvestigationReportConfigSheet: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             .padding(Spacing.medium)
@@ -1167,7 +1168,7 @@ struct InvestigationReportConfigSheet: View {
                                     Text(showEmailSelector ? String(localized: "Hide Emails") : String(localized: "Choose Emails"))
                                         .font(Typography.caption1)
                                     Image(systemName: showEmailSelector ? "chevron.up" : "chevron.down")
-                                        .font(.system(size: 9))
+                                        .scaledFont(size: 9)
                                 }
                             }
                             .buttonStyle(CompactSecondaryButtonStyle())
@@ -1243,18 +1244,18 @@ struct InvestigationReportConfigSheet: View {
                     if savedSuccessfully {
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                             Text("Report saved. You can save it again, or generate another below.")
                                 .font(Typography.caption1)
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         }
                     } else if generatedPDFData != nil {
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                             Text("Report generated. Save it, or generate another.")
                                 .font(Typography.caption1)
-                                .foregroundColor(.green)
+                                .foregroundColor(.readableGreen)
                         }
                     }
 
@@ -1384,19 +1385,19 @@ struct InvestigationReportConfigSheet: View {
             HStack(spacing: 8) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .foregroundColor(isSelected ? AppColors.primary : AppColors.secondary)
-                    .font(.system(size: 14))
+                    .scaledFont(size: 14)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(from)
-                        .font(.system(size: 11, weight: .medium))
+                        .scaledFont(size: 11, weight: .medium)
                         .lineLimit(1)
                     Text(subject)
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
                 Spacer()
                 Text(email.headers["Date"]?.prefix(16) ?? "")
-                    .font(.system(size: 9, design: .monospaced))
+                    .scaledFont(size: 9, design: .monospaced)
                     .foregroundColor(.secondary)
             }
             .padding(.horizontal, Spacing.small)
@@ -1479,12 +1480,13 @@ struct InvestigationPDFExportFile: FileDocument {
 struct EmailManagementModifier: ViewModifier {
     @ObservedObject var modelVM: ParsedEmailListViewModel
     @Binding var selectedEmailIDs: Set<UUID>
+    @Environment(\.undoManager) private var undoManager
 
     func body(content: Content) -> some View {
         content
             .onReceive(NotificationCenter.default.publisher(for: .deleteCurrentEmail)) { notification in
                 if let emailID = notification.object as? UUID {
-                    modelVM.deleteEmail(emailID)
+                    modelVM.deleteEmail(emailID, undoManager: undoManager)
                     selectedEmailIDs.remove(emailID)
                     modelVM.applyFilters()
                 }
@@ -1528,7 +1530,7 @@ struct InfoBanner: View {
         .cornerRadius(CornerRadius.medium)
         .shadow(color: .black.opacity(0.08), radius: Shadows.medium.radius, y: Shadows.medium.y)
         .padding(.horizontal, Spacing.medium)
-        .transition(.move(edge: .top).combined(with: .opacity))
+        .motionSafeTransition(.move(edge: .top).combined(with: .opacity))
         .animation(AnimationTiming.normal, value: text)
     }
 }
@@ -1578,7 +1580,7 @@ struct SidebarSectionHeader: View {
             if let helpText {
                 Image(systemName: "questionmark.circle")
                     .font(.caption)
-                    .foregroundColor(AppColors.secondary.opacity(0.5))
+                    .foregroundColor(AppColors.secondary)
                     .help(helpText)
                     .accessibilityHidden(true)
             }

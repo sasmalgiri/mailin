@@ -111,7 +111,7 @@ struct ImportReceiptView: View {
                 ForEach(verdict.shortfalls, id: \.rawValue) { shortfall in
                     Label(shortfall.explanation, systemImage: "exclamationmark.triangle")
                         .font(Typography.caption1)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 }
             }
         }
@@ -191,7 +191,7 @@ struct ImportReceiptView: View {
                     if let line = Self.accountingLine(for: source) {
                         Text(line)
                             .font(Typography.caption2)
-                            .foregroundColor(source.error == nil ? AppColors.secondary : .orange)
+                            .foregroundColor(source.error == nil ? AppColors.secondary : .readableOrange)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("receipt.source.accounting")
                     }
@@ -287,25 +287,25 @@ struct ImportReceiptView: View {
             if let partial = indexBudgetNote {
                 Label(partial, systemImage: "text.magnifyingglass")
                     .font(Typography.caption1)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
             if receipt.ftsDegraded {
                 Label("The index fell behind during this run (\(receipt.ftsFailedBatchCount) batch(es)). It needs rebuilding before search is complete.",
                       systemImage: "magnifyingglass.circle")
                     .font(Typography.caption1)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             }
             if let outcome = recheck {
                 Divider()
                 if let drift = outcome.drift(from: receipt) {
                     Label("Changed since import — \(drift).", systemImage: "arrow.triangle.branch")
                         .font(Typography.caption1)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                 } else {
                     Label("Rechecked \(outcome.checkedAt.formatted(date: .omitted, time: .standard)): store and index still match this receipt.",
                           systemImage: "checkmark.circle")
                         .font(Typography.caption1)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             }
         }
@@ -336,12 +336,12 @@ struct ImportReceiptView: View {
                 Label("Verified — this receipt has not been modified since it was written.",
                       systemImage: "lock.shield.fill")
                     .font(Typography.caption1)
-                    .foregroundColor(.green)
+                    .foregroundColor(.readableGreen)
             case .checksumOnly:
                 Label("Checksum only — this receipt predates signing, so storage integrity is confirmed but tampering cannot be ruled out.",
                       systemImage: "shield.lefthalf.filled")
                     .font(Typography.caption1)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
             case .tampered(let reason):
                 Label("Does not verify — \(reason).", systemImage: "exclamationmark.shield.fill")
                     .font(Typography.caption1)

@@ -101,7 +101,7 @@ struct CloudAIConsentSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Image(systemName: "icloud.and.arrow.up").font(.title2).foregroundStyle(.orange)
+                Image(systemName: "icloud.and.arrow.up").font(.title2).foregroundStyle(.readableOrange)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Send to \(request.provider)?").font(.headline)
                     Text("\(request.purpose) — model \(request.model)").font(.caption).foregroundStyle(.secondary)

@@ -282,7 +282,7 @@ struct WorkflowRunnerView: View {
         }
         if let done = completedNumber {
             HStack(spacing: Spacing.xSmall) {
-                Image(systemName: "checkmark.seal.fill").foregroundColor(.green)
+                Image(systemName: "checkmark.seal.fill").foregroundColor(.readableGreen)
                 Text("Executed — document ")
                     .font(Typography.callout) +
                 Text(done).font(Typography.monoBody).fontWeight(.bold)
@@ -292,6 +292,7 @@ struct WorkflowRunnerView: View {
                 Button { PlatformClipboard.copyString(done) } label: {
                     Image(systemName: "doc.on.doc")
                 }
+                .accessibilityLabel("Copy the document number")
                 .buttonStyle(.plain).help("Copy the document number")
             }
             .padding(Spacing.xSmall)
@@ -562,18 +563,18 @@ struct WorkflowRunnerView: View {
                 }
             case .succeeded?:
                 Label(String(localized: "Measured: \(summary)"), systemImage: "checkmark.seal")
-                    .font(Typography.caption1).foregroundColor(.green)
+                    .font(Typography.caption1).foregroundColor(.readableGreen)
                     .fixedSize(horizontal: false, vertical: true)
                 if let facts = step?.facts { RecipeResultFactsView(facts: facts) }
             case .partial?:
                 Label(String(localized: "The job finished partly: \(summary). Run it again from Open tool, or review its receipt."),
                       systemImage: "exclamationmark.circle")
-                    .font(Typography.caption1).foregroundColor(.orange)
+                    .font(Typography.caption1).foregroundColor(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
             case .cancelled?:
                 Label(String(localized: "The job was cancelled — nothing was completed. Run it again from Open tool."),
                       systemImage: "xmark.circle")
-                    .font(Typography.caption1).foregroundColor(.orange)
+                    .font(Typography.caption1).foregroundColor(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
             case .failed?:
                 Label(String(localized: "The job failed: \(summary). Run it again from Open tool."),
@@ -593,7 +594,7 @@ struct WorkflowRunnerView: View {
         VStack(alignment: .leading, spacing: Spacing.xxSmall) {
             if status == "confirmed" {
                 Label("All steps done — this run is complete.", systemImage: "checkmark.seal.fill")
-                    .font(Typography.caption1).foregroundColor(.green)
+                    .font(Typography.caption1).foregroundColor(.readableGreen)
             } else if let cur = currentOp {
                 let idx = (definition.operations.firstIndex { $0.seq == cur.seq } ?? 0) + 1
                 (Text("Step \(idx) of \(definition.operations.count)  ").fontWeight(.semibold)
@@ -615,7 +616,7 @@ struct WorkflowRunnerView: View {
                         roadmapChip(op)
                         if i < definition.operations.count - 1 {
                             Image(systemName: "chevron.right")
-                                .font(.caption2).foregroundColor(AppColors.secondary.opacity(0.5))
+                                .font(.caption2).foregroundColor(AppColors.secondary)
                         }
                     }
                 }
@@ -674,6 +675,7 @@ struct WorkflowRunnerView: View {
                     .font(Typography.callout).fontWeight(.semibold)
                 Spacer()
                 Button { markIntroSeen() } label: { Image(systemName: "xmark").imageScale(.small) }
+                    .accessibilityLabel("Hide")
                     .buttonStyle(.plain).help("Hide — reopen any time with the ? button")
             }
             Text(WorkflowCatalog.purpose(for: definition.defID))
@@ -742,12 +744,12 @@ struct WorkflowRunnerView: View {
                         .frame(width: 4)
                         .frame(maxHeight: .infinity)
                     Image(systemName: conf != nil ? "checkmark.circle.fill" : (locks.isEmpty ? "circle" : "lock.circle"))
-                        .foregroundColor(conf != nil ? .green : (locks.isEmpty ? (st == .current ? AppColors.primary : AppColors.secondary) : .orange))
+                        .foregroundColor(conf != nil ? .readableGreen : (locks.isEmpty ? (st == .current ? AppColors.primary : AppColors.secondary) : .readableOrange))
                         .frame(width: 22)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(op.seq). \(op.title)")
                             .font(Typography.callout).fontWeight(.semibold)
-                            .foregroundColor(conf != nil ? .green : (st == .current ? AppColors.primary : .primary))
+                            .foregroundColor(conf != nil ? .readableGreen : (st == .current ? AppColors.primary : .primary))
                         Text(op.hint)
                             .font(Typography.caption1).foregroundColor(AppColors.secondary)
                             .lineLimit(isOpen ? nil : 1)
@@ -765,7 +767,7 @@ struct WorkflowRunnerView: View {
                             }
                         } else if let lock = locks.first {
                             Label(lock, systemImage: "lock.fill")
-                                .font(Typography.caption2).foregroundColor(.orange)
+                                .font(Typography.caption2).foregroundColor(.readableOrange)
                         }
                     }
                     Spacer()
@@ -774,7 +776,7 @@ struct WorkflowRunnerView: View {
                             .font(Typography.caption2).foregroundColor(.red)
                     } else if edit.savedFlash == op.seq {
                         Label("Saved", systemImage: "checkmark.circle")
-                            .font(Typography.caption2).foregroundColor(.green).transition(.opacity)
+                            .font(Typography.caption2).foregroundColor(.readableGreen).transition(.opacity)
                     }
                     Image(systemName: isOpen ? "chevron.down" : "chevron.right")
                         .font(.caption).foregroundColor(AppColors.secondary)
@@ -812,7 +814,7 @@ struct WorkflowRunnerView: View {
             if let lock = locks.first {
                 Label("Locked — \(lock). You can read and fill this now; it finalizes once the earlier step is done.",
                       systemImage: "lock.fill")
-                    .font(Typography.caption1).foregroundColor(.orange)
+                    .font(Typography.caption1).foregroundColor(.readableOrange)
             }
 
             ForEach(op.fields) { field in
@@ -884,7 +886,7 @@ struct WorkflowRunnerView: View {
                               : "Finalize this step now")
                 } else {
                     Label("Done", systemImage: "checkmark.seal.fill")
-                        .font(Typography.caption2).foregroundColor(.green)
+                        .font(Typography.caption2).foregroundColor(.readableGreen)
                 }
             }
         }
@@ -898,7 +900,7 @@ struct WorkflowRunnerView: View {
             HStack(spacing: 4) {
                 Text(field.label).font(Typography.caption1).fontWeight(.semibold)
                 if field.required {
-                    Text("required").font(Typography.caption2).foregroundColor(.orange)
+                    Text("required").font(Typography.caption2).foregroundColor(.readableOrange)
                 }
             }
             switch field.kind {
@@ -1050,6 +1052,7 @@ struct WorkflowRunnerView: View {
                         Button { removeRef(seq, r) } label: {
                             Image(systemName: "xmark.circle.fill").foregroundColor(AppColors.secondary)
                         }
+                        .accessibilityLabel("Remove this attachment from the step")
                         .buttonStyle(.plain).help("Remove this attachment from the step")
                     }
                     .padding(.vertical, 1)

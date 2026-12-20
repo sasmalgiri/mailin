@@ -47,7 +47,7 @@ struct AttachmentChildrenList: View {
                         .accessibilityElement(children: .combine)
                     }
                     if let failure {
-                        Text(failure).font(Typography.caption2).foregroundStyle(.orange)
+                        Text(failure).font(Typography.caption2).foregroundStyle(.readableOrange)
                     }
                 } label: {
                     Label(String(localized: "Contents (\(children.count))"), systemImage: "list.bullet.indent")
@@ -56,7 +56,7 @@ struct AttachmentChildrenList: View {
                 .accessibilityIdentifier("attachment.children.\(position)")
             }
             if let listFailure {
-                Text(listFailure).font(Typography.caption2).foregroundStyle(.orange)
+                Text(listFailure).font(Typography.caption2).foregroundStyle(.readableOrange)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("attachment.children.failure.\(position)")
             }

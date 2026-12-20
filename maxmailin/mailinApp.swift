@@ -881,10 +881,10 @@ struct mailinApp: App {
                 appState.showWhatsNew = true
             }
 
+            // No ⌘? here: macOS reserves it for the Help menu's search field.
             Button("Keyboard Shortcuts") {
                 appState.showKeyboardShortcuts = true
             }
-            .keyboardShortcut("?", modifiers: [.command])
 
             Button("Search Help...") {
                 appState.showGuidedSearch = true

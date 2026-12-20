@@ -143,6 +143,7 @@ struct AllAttachmentsGalleryView: View {
             }
             .frame(maxWidth: 160)
             Button { dismiss() } label: { Image(systemName: "xmark.circle.fill") }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
         }
         .padding()
@@ -179,7 +180,7 @@ struct AllAttachmentsGalleryView: View {
         VStack(spacing: 12) {
             Spacer()
             Image(systemName: "paperclip.circle")
-                .font(.system(size: 48))
+                .scaledFont(size: 48)
                 .foregroundColor(.secondary)
             Text("No attachments found")
                 .font(.headline)

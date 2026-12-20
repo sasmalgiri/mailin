@@ -227,7 +227,7 @@ struct FeatureHelpButton: View {
     var body: some View {
         Button { isPresented = true } label: {
             Image(systemName: "info.circle")
-                .font(.system(size: 12))
+                .scaledFont(size: 12)
                 .foregroundColor(.secondary)
         }
         .buttonStyle(.plain)

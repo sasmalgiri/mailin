@@ -232,7 +232,7 @@ private struct ModuleCard: View {
                     // caption text failed the contrast audit (2026-10-13).
                     HStack(spacing: 3) {
                         Image(systemName: "circle.fill")
-                            .font(.system(size: 6))
+                            .scaledFont(size: 6)
                             .foregroundColor(statusColor)
                             .accessibilityHidden(true)
                         Text(statusLabel)

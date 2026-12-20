@@ -74,7 +74,7 @@ struct GuidedSearchView: View {
                                 Label("\"None of these words\" needs at least one positive word, phrase or subject to exclude from.",
                                       systemImage: "info.circle")
                                     .font(.caption)
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.readableOrange)
                             }
                         }
                         .padding(.top, 6)
@@ -128,6 +128,7 @@ struct GuidedSearchView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.caption)
                         }
+                        .accessibilityLabel("Clear the After date")
                         .buttonStyle(.plain)
                         .help("Clear the After date")
                     }
@@ -148,6 +149,7 @@ struct GuidedSearchView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.caption)
                         }
+                        .accessibilityLabel("Clear the Before date")
                         .buttonStyle(.plain)
                         .help("Clear the Before date")
                     }

@@ -402,7 +402,7 @@ struct EvidenceDeskEditorView: View {
             if let posted = model.postedDocumentNumber {
                 Label(posted, systemImage: "number.square")
                     .font(.caption.monospaced())
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.readableGreen)
             }
         }
         .padding(.horizontal)
@@ -485,7 +485,7 @@ struct EvidenceDeskEditorView: View {
                     Text(entry.ratingCode)
                         .font(.caption.monospaced().weight(.bold))
                         .frame(width: 34)
-                        .foregroundStyle(entry.isRated ? Color.green : Color.orange)
+                        .foregroundStyle(entry.isRated ? Color.readableGreen : Color.readableOrange)
                 }
                 .padding(Spacing.xxSmall)
                 .background(AppColors.backgroundSecondary.opacity(0.5))
@@ -576,7 +576,7 @@ struct EvidenceDeskEditorView: View {
                         .onSubmit { onSave(model) }
                     Toggle(isOn: $g.acknowledged) {
                         Text("Acknowledged: this records an ABSENCE within the searched scope, not a conclusion")
-                            .font(.caption2).foregroundStyle(.orange)
+                            .font(.caption2).foregroundStyle(.readableOrange)
                     }
                     .toggleStyle(.switch)
                     .controlSize(.mini)
@@ -598,6 +598,7 @@ struct EvidenceDeskEditorView: View {
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { addGap() }
                 Button { addGap() } label: { Image(systemName: "plus.circle.fill") }
+                    .accessibilityLabel("Add gap")
                     .buttonStyle(.plain)
                     .disabled(newGap.trimmingCharacters(in: .whitespaces).isEmpty)
             }
@@ -618,7 +619,7 @@ struct EvidenceDeskEditorView: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             let blockers = model.postBlockers
             ForEach(blockers, id: \.self) { b in
-                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.orange)
+                Label(b, systemImage: "lock").font(Typography.caption1).foregroundStyle(.readableOrange)
             }
             HStack {
                 Button { showPostConfirm = true } label: {

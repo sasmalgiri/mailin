@@ -123,8 +123,8 @@ struct TopicClustersView: View {
         VStack(spacing: Spacing.medium) {
             Spacer()
             Image(systemName: "circle.hexagongrid.fill")
-                .font(.system(size: 48))
-                .foregroundColor(AppColors.secondary.opacity(0.4))
+                .scaledFont(size: 48)
+                .foregroundColor(AppColors.secondary)
             Text("Discover Email Topics")
                 .font(Typography.title3)
                 .fontWeight(.semibold)
@@ -159,7 +159,7 @@ struct TopicClustersView: View {
                 .foregroundColor(AppColors.secondary)
             Text("Using NLP sentence embeddings and k-means++ clustering")
                 .font(Typography.caption1)
-                .foregroundColor(AppColors.secondary.opacity(0.7))
+                .foregroundColor(AppColors.secondary)
             Spacer()
         }
     }
@@ -232,7 +232,7 @@ struct TopicClustersView: View {
             } label: {
                 HStack(spacing: 3) {
                     Image(systemName: "arrow.up.arrow.down")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                     Text("Sort")
                         .font(Typography.caption2)
                 }
@@ -322,7 +322,7 @@ struct TopicClustersView: View {
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundColor(cluster.color)
-                            .font(.system(size: 16))
+                            .scaledFont(size: 16)
                     }
                 }
 
@@ -348,7 +348,7 @@ struct TopicClustersView: View {
                 HStack {
                     HStack(spacing: 4) {
                         Image(systemName: "envelope.fill")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(AppColors.secondary)
                         Text("\(cluster.emailIDs.count) email\(cluster.emailIDs.count == 1 ? "" : "s")")
                             .font(Typography.caption1)

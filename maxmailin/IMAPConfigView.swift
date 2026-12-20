@@ -29,9 +29,10 @@ struct IMAPConfigView: View {
                 #if os(iOS)
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 22))
-                        .foregroundColor(AppColors.secondary.opacity(0.6))
+                        .scaledFont(size: 22)
+                        .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 #else
                 Button("Close") { dismiss() }
@@ -122,7 +123,7 @@ struct IMAPConfigView: View {
                         VStack(spacing: Spacing.small) {
                             HStack {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundColor(.readableGreen)
                                 Text("Fetched \(fetchedEmails.count) emails")
                                     .font(Typography.subheadline)
                                     .fontWeight(.semibold)
@@ -147,7 +148,7 @@ struct IMAPConfigView: View {
                     if !errorMessage.isEmpty {
                         HStack(spacing: 4) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 12))
+                                .scaledFont(size: 12)
                             Text(errorMessage)
                                 .font(Typography.caption1)
                         }

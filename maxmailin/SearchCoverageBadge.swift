@@ -76,7 +76,7 @@ struct SearchCoverageBadge: View {
         HStack(spacing: 6) {
             Image(systemName: "text.magnifyingglass")
                 .font(.caption2)
-                .foregroundStyle(.orange)
+                .foregroundStyle(.readableOrange)
 
             Text(label(partialCount: partialCount))
                 .font(.caption2)

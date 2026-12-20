@@ -119,7 +119,7 @@ struct ITAdminAnalysisView: View {
                     .overlay(alignment: .topLeading) {
                         Button { selectedEmailID = nil } label: {
                             Label("Back to List", systemImage: "chevron.left")
-                                .font(.system(size: 12, weight: .medium))
+                                .scaledFont(size: 12, weight: .medium)
                         }
                         .buttonStyle(.plain)
                         .padding(8)
@@ -315,8 +315,8 @@ struct ITAdminAnalysisView: View {
 
     private var toolBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "server.rack").font(.system(size: 12)).foregroundColor(.teal)
-            Text("IT Admin Analysis").font(.system(size: 12, weight: .semibold)).foregroundColor(.teal)
+            Image(systemName: "server.rack").scaledFont(size: 12).foregroundColor(.readableTeal)
+            Text("IT Admin Analysis").scaledFont(size: 12, weight: .semibold).foregroundColor(.readableTeal)
 
             Divider().frame(height: 14)
 
@@ -325,10 +325,10 @@ struct ITAdminAnalysisView: View {
                     activeTab = tab
                 } label: {
                     HStack(spacing: 3) {
-                        Image(systemName: tab.icon).font(.system(size: 9))
-                        Text(LocalizedStringKey(tab.rawValue)).font(.system(size: 9, weight: activeTab == tab ? .bold : .medium))
+                        Image(systemName: tab.icon).scaledFont(size: 9)
+                        Text(LocalizedStringKey(tab.rawValue)).scaledFont(size: 9, weight: activeTab == tab ? .bold : .medium)
                     }
-                    .foregroundColor(activeTab == tab ? .teal : .secondary)
+                    .foregroundColor(activeTab == tab ? .readableTeal : .secondary)
                     .padding(.horizontal, 6).padding(.vertical, 3)
                     .background(activeTab == tab ? Color.teal.opacity(0.1) : Color.clear)
                     .cornerRadius(4)
@@ -339,23 +339,23 @@ struct ITAdminAnalysisView: View {
             Spacer()
 
             TextField("Search emails...", text: $filterSearchText)
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .textFieldStyle(.roundedBorder)
                 .frame(width: 160)
 
             Button { computeAllThreatScores() } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "shield.checkered").font(.system(size: 9))
-                    Text("Threat Scan").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "shield.checkered").scaledFont(size: 9)
+                    Text("Threat Scan").scaledFont(size: 9, weight: .medium)
                 }
-                .foregroundColor(hasComputedThreats ? .green : .orange)
+                .foregroundColor(hasComputedThreats ? .readableGreen : .readableOrange)
             }
             .buttonStyle(.plain)
 
             Button { showExportSheet = true } label: {
                 HStack(spacing: 2) {
-                    Image(systemName: "square.and.arrow.up").font(.system(size: 9))
-                    Text("Export").font(.system(size: 9, weight: .medium))
+                    Image(systemName: "square.and.arrow.up").scaledFont(size: 9)
+                    Text("Export").scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(.secondary)
             }
@@ -373,9 +373,9 @@ struct ITAdminAnalysisView: View {
     private var emailListPane: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("EMAILS").font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
+                Text("EMAILS").scaledFont(size: 9, weight: .semibold).foregroundColor(.secondary)
                 Spacer()
-                Text("\(visibleEmails.count)").font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundColor(.teal)
+                Text("\(visibleEmails.count)").scaledFont(size: 9, weight: .bold, design: .monospaced).foregroundColor(.readableTeal)
             }
             .padding(.horizontal, 8).padding(.vertical, 4)
             .background(AppColors.backgroundSecondary.opacity(0.6))
@@ -404,19 +404,19 @@ struct ITAdminAnalysisView: View {
         return VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 4) {
                 authStatusIcon(authStatus)
-                Text(from).font(.system(size: 10, weight: .medium)).lineLimit(1)
+                Text(from).scaledFont(size: 10, weight: .medium).lineLimit(1)
                 Spacer()
                 if threat > 0 {
                     Text("Threat: \(threat)/10")
-                        .font(.system(size: 8, weight: .bold, design: .monospaced))
-                        .foregroundColor(threat >= 7 ? .red : threat >= 4 ? .orange : .yellow)
+                        .scaledFont(size: 8, weight: .bold, design: .monospaced)
+                        .foregroundColor(threat >= 7 ? .red : threat >= 4 ? .readableOrange : .readableYellow)
                         .padding(.horizontal, 4).padding(.vertical, 1)
                         .background(Capsule().fill((threat >= 7 ? Color.red : threat >= 4 ? .orange : .yellow).opacity(0.12)))
                         .help("Composite threat score based on phishing signals, authentication failures, and anomaly detection")
                 }
             }
             Text(email.headers["Subject"] ?? "(No Subject)")
-                .font(.system(size: 9)).foregroundColor(.secondary).lineLimit(1)
+                .scaledFont(size: 9).foregroundColor(.secondary).lineLimit(1)
         }
         .padding(.vertical, 2)
     }
@@ -449,13 +449,13 @@ struct ITAdminAnalysisView: View {
         } else {
             VStack(spacing: 12) {
                 Image(systemName: "server.rack")
-                    .font(.system(size: 36))
-                    .foregroundColor(.teal.opacity(0.3))
+                    .scaledFont(size: 36)
+                    .foregroundColor(.readableTeal.opacity(0.3))
                 Text("Select an email to analyze")
-                    .font(.system(size: 13, weight: .medium))
+                    .scaledFont(size: 13, weight: .medium)
                     .foregroundColor(.secondary)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("What you can do:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                    Text("What you can do:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     itGuideRow(icon: "envelope.badge.shield.half.filled", text: "Click an email to inspect its security headers and routing")
                     itGuideRow(icon: "shield.checkered", text: "View authentication results (SPF, DKIM, DMARC)")
                     itGuideRow(icon: "exclamationmark.triangle", text: "Check phishing risk scores and threat indicators")
@@ -492,7 +492,7 @@ struct ITAdminAnalysisView: View {
                     Divider()
                     sectionTitle("Raw Source (first 2000 chars)", icon: "doc.plaintext", color: .gray)
                     Text(String(email.rawSource.prefix(2000)))
-                        .font(.system(size: 9, design: .monospaced))
+                        .scaledFont(size: 9, design: .monospaced)
                         .foregroundColor(.secondary)
                         .textSelection(.enabled)
                         .padding(8)
@@ -507,11 +507,11 @@ struct ITAdminAnalysisView: View {
     private func headerRow(key: String, value: String, isImportant: Bool) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Text(key)
-                .font(.system(size: 10, weight: isImportant ? .semibold : .regular, design: .monospaced))
-                .foregroundColor(isImportant ? .teal : .secondary)
+                .scaledFont(size: 10, weight: isImportant ? .semibold : .regular, design: .monospaced)
+                .foregroundColor(isImportant ? .readableTeal : .secondary)
                 .frame(width: 140, alignment: .trailing)
             Text(value)
-                .font(.system(size: 10, design: .monospaced))
+                .scaledFont(size: 10, design: .monospaced)
                 .foregroundColor(.primary)
                 .textSelection(.enabled)
         }
@@ -542,10 +542,10 @@ struct ITAdminAnalysisView: View {
                 sectionTitle("Raw Authentication-Results", icon: "text.alignleft", color: .gray)
                 if authResults.isEmpty {
                     Text("No Authentication-Results header found")
-                        .font(.system(size: 10)).foregroundColor(.secondary)
+                        .scaledFont(size: 10).foregroundColor(.secondary)
                 } else {
                     Text(authResults)
-                        .font(.system(size: 9, design: .monospaced))
+                        .scaledFont(size: 9, design: .monospaced)
                         .foregroundColor(.secondary)
                         .textSelection(.enabled)
                         .padding(8)
@@ -557,7 +557,7 @@ struct ITAdminAnalysisView: View {
                     Divider()
                     sectionTitle("ARC Authentication", icon: "arrow.triangle.2.circlepath", color: .orange)
                     Text(arcResults)
-                        .font(.system(size: 9, design: .monospaced))
+                        .scaledFont(size: 9, design: .monospaced)
                         .textSelection(.enabled)
                         .padding(8)
                         .background(AppColors.backgroundSecondary.opacity(0.3))
@@ -583,18 +583,18 @@ struct ITAdminAnalysisView: View {
                     .fill(authColor(result).opacity(0.15))
                     .frame(width: 40, height: 40)
                 Image(systemName: icon)
-                    .font(.system(size: 16))
+                    .scaledFont(size: 16)
                     .foregroundColor(authColor(result))
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 11, weight: .semibold))
+                Text(title).scaledFont(size: 11, weight: .semibold)
                 HStack(spacing: 4) {
                     Text(result.isEmpty ? "Not Found" : result.uppercased())
-                        .font(.system(size: 10, weight: .bold))
+                        .scaledFont(size: 10, weight: .bold)
                         .foregroundColor(authColor(result))
                     if !detail.isEmpty {
-                        Text(detail).font(.system(size: 9)).foregroundColor(.secondary)
+                        Text(detail).scaledFont(size: 9).foregroundColor(.secondary)
                     }
                 }
             }
@@ -602,7 +602,7 @@ struct ITAdminAnalysisView: View {
             Spacer()
 
             Image(systemName: authIcon(result))
-                .font(.system(size: 18))
+                .scaledFont(size: 18)
                 .foregroundColor(authColor(result))
         }
         .padding(10)
@@ -621,11 +621,11 @@ struct ITAdminAnalysisView: View {
 
             HStack(spacing: 8) {
                 Image(systemName: hasTLS ? "lock.fill" : "lock.open")
-                    .font(.system(size: 14))
-                    .foregroundColor(hasTLS ? .green : .red)
+                    .scaledFont(size: 14)
+                    .foregroundColor(hasTLS ? .readableGreen : .red)
                 Text(hasTLS ? String(localized: "TLS encryption detected in transit") : String(localized: "No TLS encryption detected"))
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(hasTLS ? .green : .red)
+                    .scaledFont(size: 11, weight: .medium)
+                    .foregroundColor(hasTLS ? .readableGreen : .red)
             }
             .padding(8)
             .background(
@@ -644,7 +644,7 @@ struct ITAdminAnalysisView: View {
 
                 let hops = extractRoutingHops(email)
                 if hops.isEmpty {
-                    Text("No Received headers found").font(.system(size: 11)).foregroundColor(.secondary)
+                    Text("No Received headers found").scaledFont(size: 11).foregroundColor(.secondary)
                 } else {
                     ForEach(Array(hops.enumerated()), id: \.offset) { index, hop in
                         HStack(alignment: .top, spacing: 8) {
@@ -654,8 +654,8 @@ struct ITAdminAnalysisView: View {
                                         .fill(index == 0 ? Color.green : (index == hops.count - 1 ? Color.teal : Color.gray))
                                         .frame(width: 24, height: 24)
                                     Text("\(hops.count - index)")
-                                        .font(.system(size: 10, weight: .bold))
-                                        .foregroundColor(.white)
+                                        .scaledFont(size: 10, weight: .bold)
+                                        .readableText(on: index == 0 ? Color.green : (index == hops.count - 1 ? Color.teal : Color.gray))
                                 }
                                 if index < hops.count - 1 {
                                     Rectangle()
@@ -667,23 +667,23 @@ struct ITAdminAnalysisView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 if let from = hop.from {
                                     Text("From: \(from)")
-                                        .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                        .scaledFont(size: 10, weight: .medium, design: .monospaced)
                                 }
                                 if let by = hop.by {
                                     Text("By: \(by)")
-                                        .font(.system(size: 10, design: .monospaced))
-                                        .foregroundColor(.teal)
+                                        .scaledFont(size: 10, design: .monospaced)
+                                        .foregroundColor(.readableTeal)
                                 }
                                 if let proto = hop.proto {
                                     HStack(spacing: 4) {
-                                        Text("Protocol:").font(.system(size: 9)).foregroundColor(.secondary)
-                                        Text(proto).font(.system(size: 9, weight: .medium, design: .monospaced))
-                                            .foregroundColor(proto.lowercased().contains("tls") || proto.lowercased().contains("esmtps") ? .green : .orange)
+                                        Text("Protocol:").scaledFont(size: 9).foregroundColor(.secondary)
+                                        Text(proto).scaledFont(size: 9, weight: .medium, design: .monospaced)
+                                            .foregroundColor(proto.lowercased().contains("tls") || proto.lowercased().contains("esmtps") ? .readableGreen : .readableOrange)
                                     }
                                 }
                                 if let timestamp = hop.timestamp {
                                     Text(timestamp)
-                                        .font(.system(size: 9, design: .monospaced))
+                                        .scaledFont(size: 9, design: .monospaced)
                                         .foregroundColor(.secondary)
                                 }
                             }
@@ -698,14 +698,14 @@ struct ITAdminAnalysisView: View {
                 Divider()
                 sectionTitle("Return Path", icon: "arrow.uturn.backward", color: .orange)
                 Text(email.headers["Return-Path"] ?? "Not present")
-                    .font(.system(size: 10, design: .monospaced))
+                    .scaledFont(size: 10, design: .monospaced)
                     .textSelection(.enabled)
 
                 if let xOrigIP = email.headers["X-Originating-IP"] {
                     Divider()
                     sectionTitle("Originating IP", icon: "network", color: .red)
                     Text(xOrigIP)
-                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .scaledFont(size: 11, weight: .medium, design: .monospaced)
                         .foregroundColor(.red)
                         .textSelection(.enabled)
                 }
@@ -748,19 +748,19 @@ struct ITAdminAnalysisView: View {
                     ForEach(email.attachments, id: \.filename) { attachment in
                         HStack(spacing: 8) {
                             Image(systemName: attachmentIcon(for: attachment.mimeType))
-                                .font(.system(size: 14))
+                                .scaledFont(size: 14)
                                 .foregroundColor(.brown)
                                 .frame(width: 24)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(attachment.filename)
-                                    .font(.system(size: 11, weight: .medium))
+                                    .scaledFont(size: 11, weight: .medium)
                                 HStack(spacing: 8) {
                                     Text(attachment.mimeType)
-                                        .font(.system(size: 9, design: .monospaced))
+                                        .scaledFont(size: 9, design: .monospaced)
                                         .foregroundColor(.secondary)
                                     Text(formatBytes(attachment.size))
-                                        .font(.system(size: 9, weight: .medium))
-                                        .foregroundColor(.teal)
+                                        .scaledFont(size: 9, weight: .medium)
+                                        .foregroundColor(.readableTeal)
                                 }
                             }
                             Spacer()
@@ -774,7 +774,7 @@ struct ITAdminAnalysisView: View {
                 Divider()
                 sectionTitle("Full Content-Type Header", icon: "text.alignleft", color: .gray)
                 Text(contentType)
-                    .font(.system(size: 9, design: .monospaced))
+                    .scaledFont(size: 9, design: .monospaced)
                     .foregroundColor(.secondary)
                     .textSelection(.enabled)
             }
@@ -784,9 +784,9 @@ struct ITAdminAnalysisView: View {
 
     private func mimeInfoCard(_ title: String, value: String, icon: String) -> some View {
         VStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 14)).foregroundColor(.teal)
-            Text(title).font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
-            Text(value).font(.system(size: 9, design: .monospaced)).lineLimit(1)
+            Image(systemName: icon).scaledFont(size: 14).foregroundColor(.readableTeal)
+            Text(title).scaledFont(size: 9, weight: .semibold).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 9, design: .monospaced).lineLimit(1)
         }
         .frame(maxWidth: .infinity)
         .padding(8)
@@ -797,16 +797,16 @@ struct ITAdminAnalysisView: View {
     private func mimePartCard(_ title: String, available: Bool, size: Int, icon: String) -> some View {
         HStack(spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 14))
-                .foregroundColor(available ? .green : .secondary)
+                .scaledFont(size: 14)
+                .foregroundColor(available ? .readableGreen : .secondary)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: 11, weight: .medium))
+                Text(title).scaledFont(size: 11, weight: .medium)
                 Text(available ? formatBytes(size) : "Not available")
-                    .font(.system(size: 9)).foregroundColor(available ? .teal : .secondary)
+                    .scaledFont(size: 9).foregroundColor(available ? .readableTeal : .secondary)
             }
             Spacer()
             Image(systemName: available ? "checkmark.circle.fill" : "xmark.circle")
-                .foregroundColor(available ? .green : .secondary.opacity(0.5))
+                .foregroundColor(available ? .readableGreen : .secondary)
         }
         .padding(8)
         .background(AppColors.backgroundSecondary.opacity(0.3))
@@ -837,10 +837,10 @@ struct ITAdminAnalysisView: View {
                 if returnDomain != fromDomain && !returnDomain.isEmpty {
                     HStack(spacing: 6) {
                         Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Return-Path domain (\(returnDomain)) differs from From domain (\(fromDomain))")
-                            .font(.system(size: 10, weight: .medium))
-                            .foregroundColor(.orange)
+                            .scaledFont(size: 10, weight: .medium)
+                            .foregroundColor(.readableOrange)
                     }
                     .padding(8)
                     .background(Color.orange.opacity(0.1))
@@ -852,16 +852,16 @@ struct ITAdminAnalysisView: View {
                 sectionTitle("Custom Headers (X-Headers)", icon: "xmark.circle", color: .gray, tip: "Non-standard headers added by mail servers or apps — can reveal the email client used, spam scores, or internal routing info")
                 let xHeaders = email.headers.filter { $0.key.lowercased().hasPrefix("x-") }.sorted { $0.key < $1.key }
                 if xHeaders.isEmpty {
-                    Text("No X-Headers found").font(.system(size: 10)).foregroundColor(.secondary)
+                    Text("No X-Headers found").scaledFont(size: 10).foregroundColor(.secondary)
                 } else {
                     ForEach(xHeaders, id: \.key) { key, value in
                         HStack(alignment: .top, spacing: 8) {
                             Text(key)
-                                .font(.system(size: 9, weight: .medium, design: .monospaced))
-                                .foregroundColor(.teal)
+                                .scaledFont(size: 9, weight: .medium, design: .monospaced)
+                                .foregroundColor(.readableTeal)
                                 .frame(width: 180, alignment: .trailing)
                             Text(value)
-                                .font(.system(size: 9, design: .monospaced))
+                                .scaledFont(size: 9, design: .monospaced)
                                 .foregroundColor(.primary)
                                 .textSelection(.enabled)
                         }
@@ -872,7 +872,7 @@ struct ITAdminAnalysisView: View {
                     Divider()
                     sectionTitle("Mail Client", icon: "envelope.badge.person.crop", color: .blue)
                     Text(mailer)
-                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .scaledFont(size: 11, weight: .medium, design: .monospaced)
                         .textSelection(.enabled)
                 }
 
@@ -903,30 +903,30 @@ struct ITAdminAnalysisView: View {
 
             if !fromDomain.isEmpty && !neighbors.isEmpty {
                 Text("People associated with \(fromDomain):")
-                    .font(.system(size: 10, weight: .semibold)).foregroundColor(.cyan)
+                    .scaledFont(size: 10, weight: .semibold).foregroundColor(.readableCyan)
                 ForEach(neighbors.filter({ $0.type == .person }).prefix(8), id: \.id) { person in
                     HStack(spacing: 6) {
-                        Image(systemName: "person.circle").font(.system(size: 9)).foregroundColor(.blue)
-                        Text(person.label).font(.system(size: 10)).lineLimit(1)
+                        Image(systemName: "person.circle").scaledFont(size: 9).foregroundColor(.blue)
+                        Text(person.label).scaledFont(size: 10).lineLimit(1)
                         Spacer()
                         Text("\(Int(person.weight)) emails")
-                            .font(.system(size: 8)).foregroundColor(.secondary)
+                            .scaledFont(size: 8).foregroundColor(.secondary)
                     }
                 }
             } else if !fromDomain.isEmpty {
                 Text("No KG data for \(fromDomain)")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
             }
 
             if !topDomains.isEmpty {
                 Divider()
-                Text("Top Domains in Archive").font(.system(size: 10, weight: .semibold)).foregroundColor(.cyan)
+                Text("Top Domains in Archive").scaledFont(size: 10, weight: .semibold).foregroundColor(.readableCyan)
                 ForEach(topDomains.prefix(8), id: \.id) { domain in
                     HStack {
-                        Text(domain.label).font(.system(size: 10, design: .monospaced))
+                        Text(domain.label).scaledFont(size: 10, design: .monospaced)
                         Spacer()
                         Text("\(Int(domain.weight)) emails")
-                            .font(.system(size: 9)).foregroundColor(.teal)
+                            .scaledFont(size: 9).foregroundColor(.readableTeal)
                     }
                 }
             }
@@ -939,13 +939,13 @@ struct ITAdminAnalysisView: View {
     private func domainCard(_ title: String, domain: String, icon: String) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 14))
-                .foregroundColor(.teal)
+                .scaledFont(size: 14)
+                .foregroundColor(.readableTeal)
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text(title).scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 Text(domain.isEmpty ? "Not available" : domain)
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .scaledFont(size: 12, weight: .medium, design: .monospaced)
                     .foregroundColor(domain.isEmpty ? .secondary : .primary)
                     .textSelection(.enabled)
             }
@@ -967,12 +967,12 @@ struct ITAdminAnalysisView: View {
             if !securityFindings.isEmpty {
                 HStack(spacing: 8) {
                     Image(systemName: "shield.trianglebadge.exclamationmark.fill")
-                        .font(.system(size: 11)).foregroundColor(.red)
+                        .scaledFont(size: 11).foregroundColor(.red)
                     Text("\(securityFindings.count) security findings detected")
-                        .font(.system(size: 10, weight: .semibold)).foregroundColor(.red)
+                        .scaledFont(size: 10, weight: .semibold).foregroundColor(.red)
                     Spacer()
                     Text(securityFindings.first?.title ?? "")
-                        .font(.system(size: 9)).foregroundColor(.red.opacity(0.8)).lineLimit(1)
+                        .scaledFont(size: 9).foregroundColor(.red.opacity(0.8)).lineLimit(1)
                 }
                 .padding(.horizontal, 10).padding(.vertical, 5)
                 .background(Color.red.opacity(0.08))
@@ -1008,13 +1008,13 @@ struct ITAdminAnalysisView: View {
                 if isV3Loading {
                     HStack(spacing: 8) {
                         ProgressView().controlSize(.small)
-                        Text("Analyzing anomalies...").font(.system(size: 11)).foregroundColor(.secondary)
+                        Text("Analyzing anomalies...").scaledFont(size: 11).foregroundColor(.secondary)
                     }
                 } else if anomalies.isEmpty {
                     HStack(spacing: 8) {
-                        Image(systemName: "checkmark.shield.fill").foregroundColor(.green).font(.system(size: 16))
+                        Image(systemName: "checkmark.shield.fill").foregroundColor(.readableGreen).scaledFont(size: 16)
                         Text("No anomalies detected in your email archive.")
-                            .font(.system(size: 11)).foregroundColor(.secondary)
+                            .scaledFont(size: 11).foregroundColor(.secondary)
                     }
                     .padding(12)
                 } else {
@@ -1033,19 +1033,19 @@ struct ITAdminAnalysisView: View {
                         let items = grouped[type] ?? []
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(spacing: 6) {
-                                Image(systemName: type.icon).font(.system(size: 11)).foregroundColor(.orange)
-                                Text(LocalizedStringKey(type.rawValue)).font(.system(size: 12, weight: .semibold))
+                                Image(systemName: type.icon).scaledFont(size: 11).foregroundColor(.readableOrange)
+                                Text(LocalizedStringKey(type.rawValue)).scaledFont(size: 12, weight: .semibold)
                                 Spacer()
-                                Text("\(items.count)").font(.system(size: 10, weight: .bold)).foregroundColor(.orange)
+                                Text("\(items.count)").scaledFont(size: 10, weight: .bold).foregroundColor(.readableOrange)
                             }
-                            Text(type.description).font(.system(size: 9)).foregroundColor(.secondary)
+                            Text(type.description).scaledFont(size: 9).foregroundColor(.secondary)
 
                             ForEach(items.sorted(by: { $0.severity > $1.severity }).prefix(5)) { anomaly in
                                 anomalyRow(anomaly)
                             }
                             if items.count > 5 {
                                 Text("... and \(items.count - 5) more")
-                                    .font(.system(size: 9)).foregroundColor(.secondary).padding(.leading, 8)
+                                    .scaledFont(size: 9).foregroundColor(.secondary).padding(.leading, 8)
                             }
                         }
                         .padding(10)
@@ -1077,14 +1077,14 @@ struct ITAdminAnalysisView: View {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
                         ForEach(entities.prefix(12), id: \.name) { entity in
                             HStack(spacing: 4) {
-                                Text(entity.type).font(.system(size: 8, weight: .medium))
-                                    .foregroundColor(.white)
+                                Text(entity.type).scaledFont(size: 8, weight: .medium)
+                                    .readableText(on: entityColor(entity.type))
                                     .padding(.horizontal, 4).padding(.vertical, 1)
                                     .background(entityColor(entity.type))
                                     .cornerRadius(3)
-                                Text(entity.name).font(.system(size: 10)).lineLimit(1)
+                                Text(entity.name).scaledFont(size: 10).lineLimit(1)
                                 Spacer()
-                                Text("×\(entity.count)").font(.system(size: 9, weight: .bold)).foregroundColor(.secondary)
+                                Text("×\(entity.count)").scaledFont(size: 9, weight: .bold).foregroundColor(.secondary)
                             }
                             .padding(5)
                             .background(AppColors.backgroundSecondary.opacity(0.2))
@@ -1109,8 +1109,8 @@ struct ITAdminAnalysisView: View {
 
     private func anomalySummaryCard(_ title: String, value: String, color: Color) -> some View {
         VStack(spacing: 3) {
-            Text(value).font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(color)
-            Text(title).font(.system(size: 9, weight: .medium)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 18, weight: .bold, design: .rounded).foregroundColor(color)
+            Text(title).scaledFont(size: 9, weight: .medium).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(8)
@@ -1123,16 +1123,16 @@ struct ITAdminAnalysisView: View {
         return HStack(spacing: 6) {
             RoundedRectangle(cornerRadius: 2).fill(sevColor).frame(width: 3, height: 24)
             VStack(alignment: .leading, spacing: 1) {
-                Text(anomaly.title).font(.system(size: 10, weight: .medium)).lineLimit(1)
-                Text(anomaly.detail).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
+                Text(anomaly.title).scaledFont(size: 10, weight: .medium).lineLimit(1)
+                Text(anomaly.detail).scaledFont(size: 8).foregroundColor(.secondary).lineLimit(1)
             }
             Spacer()
             Text(String(format: "%.0f%%", anomaly.severity * 100))
-                .font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundColor(sevColor)
+                .scaledFont(size: 9, weight: .bold, design: .monospaced).foregroundColor(sevColor)
                 .help("Severity score from 0-100%. Above 70% = Critical, 40-70% = Medium, below 40% = Low")
             Text("\(anomaly.affectedEmails.count)")
-                .font(.system(size: 8)).foregroundColor(.secondary)
-            Image(systemName: "envelope").font(.system(size: 8)).foregroundColor(.secondary)
+                .scaledFont(size: 8).foregroundColor(.secondary)
+            Image(systemName: "envelope").scaledFont(size: 8).foregroundColor(.secondary)
         }
         .padding(5)
         .background(sevColor.opacity(0.04))
@@ -1142,15 +1142,15 @@ struct ITAdminAnalysisView: View {
     private func phishingRow(_ flag: EmailNLPEngine.PhishingFlag) -> some View {
         let color: Color = flag.riskLevel == .high ? .red : flag.riskLevel == .medium ? .orange : .yellow
         return HStack(spacing: 6) {
-            Image(systemName: "shield.slash.fill").font(.system(size: 10)).foregroundColor(color)
+            Image(systemName: "shield.slash.fill").scaledFont(size: 10).foregroundColor(color)
             VStack(alignment: .leading, spacing: 1) {
                 Text(flag.email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                    .font(.system(size: 10, weight: .medium)).lineLimit(1)
+                    .scaledFont(size: 10, weight: .medium).lineLimit(1)
                 Text(flag.reasons.prefix(2).joined(separator: " · "))
-                    .font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
+                    .scaledFont(size: 8).foregroundColor(.secondary).lineLimit(1)
             }
             Spacer()
-            Text(LocalizedStringKey(flag.riskLevel.rawValue)).font(.system(size: 9, weight: .bold)).foregroundColor(color)
+            Text(LocalizedStringKey(flag.riskLevel.rawValue)).scaledFont(size: 9, weight: .bold).foregroundColor(color)
         }
         .padding(6)
         .background(color.opacity(0.04))
@@ -1188,7 +1188,7 @@ struct ITAdminAnalysisView: View {
             VStack(alignment: .leading, spacing: 16) {
                 if let s = whole {
                     sectionTitle("Batch Email Analysis (\(s.total) emails — whole archive)", icon: "chart.bar", color: .teal)
-                    if let wholeNote { Text(wholeNote).font(.system(size: 9)).foregroundColor(.secondary) }
+                    if let wholeNote { Text(wholeNote).scaledFont(size: 9).foregroundColor(.secondary) }
                     HStack(spacing: 12) {
                         batchStatCard("SPF Pass", value: "\(s.spfPass)", total: s.total, color: .green)
                         batchStatCard("DKIM Pass", value: "\(s.dkimPass)", total: s.total, color: .green)
@@ -1199,31 +1199,31 @@ struct ITAdminAnalysisView: View {
                     sectionTitle("Top Sending Domains (\(s.domains.count) total)", icon: "globe", color: .blue)
                     ForEach(Array(s.domains.prefix(15)), id: \.0) { domain, count in
                         HStack {
-                            Text(domain).font(.system(size: 11, design: .monospaced))
+                            Text(domain).scaledFont(size: 11, design: .monospaced)
                             Spacer()
                             ProgressView(value: Double(count), total: Double(max(s.total, 1))).frame(width: 100).tint(.teal)
-                            Text("\(count)").font(.system(size: 11, weight: .bold, design: .monospaced)).frame(width: 60, alignment: .trailing)
+                            Text("\(count)").scaledFont(size: 11, weight: .bold, design: .monospaced).frame(width: 60, alignment: .trailing)
                         }
                     }
                     Divider()
                     sectionTitle("Mail Clients (\(s.clients.count) total)", icon: "envelope.badge.person.crop", color: .purple)
                     ForEach(Array(s.clients.prefix(10)), id: \.0) { client, count in
                         HStack {
-                            Text(client).font(.system(size: 10, design: .monospaced)).lineLimit(1)
+                            Text(client).scaledFont(size: 10, design: .monospaced).lineLimit(1)
                             Spacer()
-                            Text("\(count)").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.purple)
+                            Text("\(count)").scaledFont(size: 10, weight: .bold, design: .monospaced).foregroundColor(.purple)
                         }
                     }
                     Divider()
                     sectionTitle("Attachment Summary", icon: "paperclip", color: .brown)
                     HStack(spacing: 20) {
                         VStack {
-                            Text("\(s.emailsWithAttachments)").font(.system(size: 18, weight: .bold)).foregroundColor(.brown)
-                            Text("Emails with\nattachments").font(.system(size: 9)).foregroundColor(.secondary).multilineTextAlignment(.center)
+                            Text("\(s.emailsWithAttachments)").scaledFont(size: 18, weight: .bold).foregroundColor(.brown)
+                            Text("Emails with\nattachments").scaledFont(size: 9).foregroundColor(.secondary).multilineTextAlignment(.center)
                         }
                         VStack {
-                            Text("\(s.attachments)").font(.system(size: 18, weight: .bold)).foregroundColor(.brown)
-                            Text("Total\nattachments").font(.system(size: 9)).foregroundColor(.secondary).multilineTextAlignment(.center)
+                            Text("\(s.attachments)").scaledFont(size: 18, weight: .bold).foregroundColor(.brown)
+                            Text("Total\nattachments").scaledFont(size: 9).foregroundColor(.secondary).multilineTextAlignment(.center)
                         }
                     }
                     Divider()
@@ -1236,12 +1236,12 @@ struct ITAdminAnalysisView: View {
                     }
                     ForEach(s.highRisk, id: \.email.id) { item in
                         HStack(spacing: 6) {
-                            Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 9)).foregroundColor(.red)
+                            Image(systemName: "exclamationmark.triangle.fill").scaledFont(size: 9).foregroundColor(.red)
                             Text(item.email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                                .font(.system(size: 10, weight: .medium)).lineLimit(1)
-                            Text(item.email.headers["Subject"] ?? "").font(.system(size: 9)).foregroundColor(.secondary).lineLimit(1)
+                                .scaledFont(size: 10, weight: .medium).lineLimit(1)
+                            Text(item.email.headers["Subject"] ?? "").scaledFont(size: 9).foregroundColor(.secondary).lineLimit(1)
                             Spacer()
-                            Text("Score: \(item.score)").font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundColor(.red)
+                            Text("Score: \(item.score)").scaledFont(size: 9, weight: .bold, design: .monospaced).foregroundColor(.red)
                         }
                     }
                     Divider()
@@ -1249,7 +1249,7 @@ struct ITAdminAnalysisView: View {
                 } else {
                     ProgressView(wholeRunning ? String(localized: "Computing figures for the whole archive…") : "")
                         .frame(maxWidth: .infinity)
-                    if let wholeNote { Text(wholeNote).font(.system(size: 10)).foregroundColor(.secondary) }
+                    if let wholeNote { Text(wholeNote).scaledFont(size: 10).foregroundColor(.secondary) }
                 }
             }
             .padding(12)
@@ -1293,12 +1293,12 @@ struct ITAdminAnalysisView: View {
                 sectionTitle("Top Sending Domains", icon: "globe", color: .blue)
                 ForEach(Array(domainStats.prefix(15)), id: \.0) { domain, count in
                     HStack {
-                        Text(domain).font(.system(size: 11, design: .monospaced))
+                        Text(domain).scaledFont(size: 11, design: .monospaced)
                         Spacer()
                         ProgressView(value: Double(count), total: Double(workingSet.count))
                             .frame(width: 100)
                             .tint(.teal)
-                        Text("\(count)").font(.system(size: 11, weight: .bold, design: .monospaced)).frame(width: 40, alignment: .trailing)
+                        Text("\(count)").scaledFont(size: 11, weight: .bold, design: .monospaced).frame(width: 40, alignment: .trailing)
                     }
                 }
 
@@ -1307,9 +1307,9 @@ struct ITAdminAnalysisView: View {
                 sectionTitle("Mail Clients", icon: "envelope.badge.person.crop", color: .purple)
                 ForEach(Array(clientStats.prefix(10)), id: \.0) { client, count in
                     HStack {
-                        Text(client).font(.system(size: 10, design: .monospaced)).lineLimit(1)
+                        Text(client).scaledFont(size: 10, design: .monospaced).lineLimit(1)
                         Spacer()
-                        Text("\(count)").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.purple)
+                        Text("\(count)").scaledFont(size: 10, weight: .bold, design: .monospaced).foregroundColor(.purple)
                     }
                 }
 
@@ -1320,12 +1320,12 @@ struct ITAdminAnalysisView: View {
                 sectionTitle("Attachment Summary", icon: "paperclip", color: .brown)
                 HStack(spacing: 20) {
                     VStack {
-                        Text("\(attachmentEmails.count)").font(.system(size: 18, weight: .bold)).foregroundColor(.brown)
-                        Text("Emails with\nattachments").font(.system(size: 9)).foregroundColor(.secondary).multilineTextAlignment(.center)
+                        Text("\(attachmentEmails.count)").scaledFont(size: 18, weight: .bold).foregroundColor(.brown)
+                        Text("Emails with\nattachments").scaledFont(size: 9).foregroundColor(.secondary).multilineTextAlignment(.center)
                     }
                     VStack {
-                        Text("\(totalAttachments)").font(.system(size: 18, weight: .bold)).foregroundColor(.brown)
-                        Text("Total\nattachments").font(.system(size: 9)).foregroundColor(.secondary).multilineTextAlignment(.center)
+                        Text("\(totalAttachments)").scaledFont(size: 18, weight: .bold).foregroundColor(.brown)
+                        Text("Total\nattachments").scaledFont(size: 9).foregroundColor(.secondary).multilineTextAlignment(.center)
                     }
                 }
 
@@ -1351,26 +1351,26 @@ struct ITAdminAnalysisView: View {
     private var aiSecurityBriefSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles").font(.system(size: 12)).foregroundColor(.purple)
-                Text("AI Security Brief").font(.system(size: 12, weight: .semibold))
+                Image(systemName: "sparkles").scaledFont(size: 12).foregroundColor(.purple)
+                Text("AI Security Brief").scaledFont(size: 12, weight: .semibold)
                 Spacer()
                 if isGeneratingBrief {
                     ProgressView().controlSize(.small)
                 } else if aiSecurityBrief.isEmpty {
                     Button("Generate") { generateSecurityBrief() }
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.purple)
                         .buttonStyle(.plain)
                 }
             }
             if !aiSecurityBrief.isEmpty {
                 Text(aiSecurityBrief)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
                     .textSelection(.enabled)
             } else if !isGeneratingBrief {
                 Text("Generate an AI-powered security analysis of your email archive.")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
         .padding(10)
@@ -1396,17 +1396,17 @@ struct ITAdminAnalysisView: View {
 
             if high > 0 {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("High-Risk Emails").font(.system(size: 11, weight: .semibold)).foregroundColor(.red)
+                    Text("High-Risk Emails").scaledFont(size: 11, weight: .semibold).foregroundColor(.red)
                     let highRiskEmails = workingSet.filter { (threatScores[$0.id] ?? 0) >= 7 }
                     ForEach(highRiskEmails.prefix(10), id: \.id) { email in
                         HStack(spacing: 6) {
-                            Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 9)).foregroundColor(.red)
+                            Image(systemName: "exclamationmark.triangle.fill").scaledFont(size: 9).foregroundColor(.red)
                             Text(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                                .font(.system(size: 10, weight: .medium)).lineLimit(1)
-                            Text(email.headers["Subject"] ?? "").font(.system(size: 9)).foregroundColor(.secondary).lineLimit(1)
+                                .scaledFont(size: 10, weight: .medium).lineLimit(1)
+                            Text(email.headers["Subject"] ?? "").scaledFont(size: 9).foregroundColor(.secondary).lineLimit(1)
                             Spacer()
                             Text("Score: \(threatScores[email.id] ?? 0)")
-                                .font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundColor(.red)
+                                .scaledFont(size: 9, weight: .bold, design: .monospaced).foregroundColor(.red)
                         }
                     }
                 }
@@ -1418,9 +1418,9 @@ struct ITAdminAnalysisView: View {
 
     private func batchStatCard(_ title: String, value: String, total: Int, color: Color) -> some View {
         VStack(spacing: 4) {
-            Text(value).font(.system(size: 20, weight: .bold, design: .rounded)).foregroundColor(color)
-            Text("of \(total)").font(.system(size: 9)).foregroundColor(.secondary)
-            Text(title).font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 20, weight: .bold, design: .rounded).foregroundColor(color)
+            Text("of \(total)").scaledFont(size: 9).foregroundColor(.secondary)
+            Text(title).scaledFont(size: 9, weight: .semibold).foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(10)
@@ -1448,7 +1448,7 @@ struct ITAdminAnalysisView: View {
                 if let items = grouped[level], !items.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(level.rawValue.uppercased())
-                            .font(.system(size: 9, weight: .bold))
+                            .scaledFont(size: 9, weight: .bold)
                             .foregroundColor(threatLevelColor(level))
 
                         ForEach(items.prefix(8)) { threat in
@@ -1460,22 +1460,22 @@ struct ITAdminAnalysisView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     HStack(spacing: 4) {
                                         Text(threat.email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")
-                                            .font(.system(size: 10, weight: .medium)).lineLimit(1)
+                                            .scaledFont(size: 10, weight: .medium).lineLimit(1)
                                         Spacer()
                                         Text(String(format: "%.0f%%", threat.compositeScore * 100))
-                                            .font(.system(size: 9, weight: .bold, design: .monospaced))
+                                            .scaledFont(size: 9, weight: .bold, design: .monospaced)
                                             .foregroundColor(threatLevelColor(threat.threatLevel))
                                             .help("Severity score from 0-100%. Above 70% = Critical, 40-70% = Medium, below 40% = Low")
                                         if let vector = threat.attackVector {
                                             Text(LocalizedStringKey(vector.rawValue))
-                                                .font(.system(size: 7, weight: .bold))
-                                                .foregroundColor(.white)
+                                                .scaledFont(size: 7, weight: .bold)
+                                                .readableText(on: attackVectorColor(vector))
                                                 .padding(.horizontal, 4).padding(.vertical, 1)
                                                 .background(Capsule().fill(attackVectorColor(vector)))
                                         }
                                     }
                                     Text(threat.signals.prefix(2).map(\.detail).joined(separator: " | "))
-                                        .font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
+                                        .scaledFont(size: 8).foregroundColor(.secondary).lineLimit(1)
                                 }
                             }
                             .padding(5)
@@ -1506,31 +1506,31 @@ struct ITAdminAnalysisView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 4) {
                             Text(rep.domain)
-                                .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                .scaledFont(size: 11, weight: .medium, design: .monospaced)
                             Spacer()
                             Text(LocalizedStringKey(rep.category.rawValue))
-                                .font(.system(size: 8, weight: .bold))
-                                .foregroundColor(.white)
+                                .scaledFont(size: 8, weight: .bold)
+                                .readableText(on: domainCategoryColor(rep.category))
                                 .padding(.horizontal, 5).padding(.vertical, 1)
                                 .background(Capsule().fill(domainCategoryColor(rep.category)))
                             Text(String(format: "%.0f", rep.score * 100))
-                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .scaledFont(size: 10, weight: .bold, design: .monospaced)
                                 .foregroundColor(domainCategoryColor(rep.category))
                         }
                         HStack(spacing: 8) {
                             Text("\(rep.emailCount) emails")
-                                .font(.system(size: 8)).foregroundColor(.secondary)
+                                .scaledFont(size: 8).foregroundColor(.secondary)
                             Text("Auth: \(Int(rep.authenticationRate * 100))%")
-                                .font(.system(size: 8)).foregroundColor(rep.authenticationRate > 0.7 ? .green : .orange)
+                                .scaledFont(size: 8).foregroundColor(rep.authenticationRate > 0.7 ? .readableGreen : .readableOrange)
                                 .help("Percentage of emails from this domain that pass authentication checks")
                             if rep.phishingRate > 0 {
                                 Text("Phish: \(Int(rep.phishingRate * 100))%")
-                                    .font(.system(size: 8)).foregroundColor(.red)
+                                    .scaledFont(size: 8).foregroundColor(.red)
                             }
                         }
                         if !rep.riskFactors.isEmpty {
                             Text(rep.riskFactors.joined(separator: " | "))
-                                .font(.system(size: 7)).foregroundColor(.orange).lineLimit(1)
+                                .scaledFont(size: 7).foregroundColor(.readableOrange).lineLimit(1)
                         }
                     }
                 }
@@ -1554,32 +1554,32 @@ struct ITAdminAnalysisView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
                         Image(systemName: "person.crop.circle.badge.exclamationmark")
-                            .font(.system(size: 14)).foregroundColor(.red)
+                            .scaledFont(size: 14).foregroundColor(.red)
                         Text(indicator.accountEmail)
-                            .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                            .scaledFont(size: 11, weight: .semibold, design: .monospaced)
                         Spacer()
                         Text(String(format: "%.0f%% confidence", indicator.confidence * 100))
-                            .font(.system(size: 9, weight: .bold, design: .monospaced))
-                            .foregroundColor(indicator.confidence > 0.7 ? .red : .orange)
+                            .scaledFont(size: 9, weight: .bold, design: .monospaced)
+                            .foregroundColor(indicator.confidence > 0.7 ? .red : .readableOrange)
                     }
 
                     ForEach(indicator.indicators, id: \.self) { evidence in
                         HStack(spacing: 4) {
                             Image(systemName: "arrow.right.circle.fill")
-                                .font(.system(size: 7)).foregroundColor(.orange)
+                                .scaledFont(size: 7).foregroundColor(.readableOrange)
                             Text(evidence)
-                                .font(.system(size: 9)).foregroundColor(.secondary)
+                                .scaledFont(size: 9).foregroundColor(.secondary)
                         }
                     }
 
                     HStack(spacing: 8) {
                         Text("\(indicator.affectedEmails.count) affected emails")
-                            .font(.system(size: 8)).foregroundColor(.secondary)
+                            .scaledFont(size: 8).foregroundColor(.secondary)
                         if let window = indicator.timeWindow {
                             let formatter = DateFormatter()
                             let _ = formatter.dateStyle = .short
                             Text("\(formatter.string(from: window.first)) - \(formatter.string(from: window.last))")
-                                .font(.system(size: 8, design: .monospaced)).foregroundColor(.secondary)
+                                .scaledFont(size: 8, design: .monospaced).foregroundColor(.secondary)
                         }
                     }
                 }
@@ -1608,8 +1608,8 @@ struct ITAdminAnalysisView: View {
                                 .fill(securityEventColor(event.eventType))
                                 .frame(width: 24, height: 24)
                             Image(systemName: securityEventIcon(event.eventType))
-                                .font(.system(size: 10))
-                                .foregroundColor(.white)
+                                .scaledFont(size: 10)
+                                .readableText(on: securityEventColor(event.eventType))
                         }
                         Rectangle()
                             .fill(Color.gray.opacity(0.2))
@@ -1619,24 +1619,24 @@ struct ITAdminAnalysisView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 4) {
                             Text(LocalizedStringKey(event.eventType.rawValue))
-                                .font(.system(size: 10, weight: .semibold))
+                                .scaledFont(size: 10, weight: .semibold)
                                 .foregroundColor(securityEventColor(event.eventType))
                             Spacer()
                             Text(String(format: "Severity: %.0f%%", event.severity * 100))
-                                .font(.system(size: 8, weight: .bold, design: .monospaced))
-                                .foregroundColor(event.severity > 0.7 ? .red : event.severity > 0.4 ? .orange : .yellow)
+                                .scaledFont(size: 8, weight: .bold, design: .monospaced)
+                                .foregroundColor(event.severity > 0.7 ? .red : event.severity > 0.4 ? .readableOrange : .readableYellow)
                                 .help("Severity score from 0-100%. Above 70% = Critical, 40-70% = Medium, below 40% = Low")
                             let formatter = DateFormatter()
                             let _ = formatter.dateStyle = .short
                             let _ = formatter.timeStyle = .short
                             Text(formatter.string(from: event.timestamp))
-                                .font(.system(size: 8, design: .monospaced)).foregroundColor(.secondary)
+                                .scaledFont(size: 8, design: .monospaced).foregroundColor(.secondary)
                         }
                         Text(event.summary)
-                            .font(.system(size: 9)).foregroundColor(.secondary).lineLimit(2)
+                            .scaledFont(size: 9).foregroundColor(.secondary).lineLimit(2)
                         if !event.affectedEmails.isEmpty {
                             Text("\(event.affectedEmails.count) affected email(s)")
-                                .font(.system(size: 8)).foregroundColor(.secondary.opacity(0.7))
+                                .scaledFont(size: 8).foregroundColor(.secondary)
                         }
                     }
                     .padding(6)
@@ -1661,14 +1661,14 @@ struct ITAdminAnalysisView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(health.domain)
-                            .font(.system(size: 11, weight: .medium, design: .monospaced))
+                            .scaledFont(size: 11, weight: .medium, design: .monospaced)
                         Spacer()
                         Text(String(format: "%.0f%%", health.overallScore * 100))
-                            .font(.system(size: 10, weight: .bold, design: .monospaced))
-                            .foregroundColor(health.overallScore > 0.7 ? .green : health.overallScore > 0.4 ? .orange : .red)
+                            .scaledFont(size: 10, weight: .bold, design: .monospaced)
+                            .foregroundColor(health.overallScore > 0.7 ? .readableGreen : health.overallScore > 0.4 ? .readableOrange : .red)
                             .help("Percentage of emails from this domain that pass authentication checks")
                         Text("\(health.totalEmails) emails")
-                            .font(.system(size: 8)).foregroundColor(.secondary)
+                            .scaledFont(size: 8).foregroundColor(.secondary)
                     }
 
                     HStack(spacing: 12) {
@@ -1696,7 +1696,7 @@ struct ITAdminAnalysisView: View {
         let total = pass + fail
         let rate = total > 0 ? Double(pass) / Double(total) : 0
         return VStack(spacing: 2) {
-            Text(label).font(.system(size: 8, weight: .semibold)).foregroundColor(.secondary)
+            Text(label).scaledFont(size: 8, weight: .semibold).foregroundColor(.secondary)
             HStack(spacing: 2) {
                 if total > 0 {
                     RoundedRectangle(cornerRadius: 1)
@@ -1714,7 +1714,7 @@ struct ITAdminAnalysisView: View {
                 }
             }
             Text("\(pass)/\(total)")
-                .font(.system(size: 7, design: .monospaced))
+                .scaledFont(size: 7, design: .monospaced)
                 .foregroundColor(.secondary)
         }
     }
@@ -1781,12 +1781,12 @@ struct ITAdminAnalysisView: View {
 
     private func sectionTitle(_ title: String, icon: String, color: Color, tip: String? = nil) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 12, weight: .semibold)).foregroundColor(color)
-            Text(title).font(.system(size: 13, weight: .semibold))
+            Image(systemName: icon).scaledFont(size: 12, weight: .semibold).foregroundColor(color)
+            Text(title).scaledFont(size: 13, weight: .semibold)
             if tip != nil {
                 Image(systemName: "questionmark.circle")
-                    .font(.system(size: 10))
-                    .foregroundColor(.secondary.opacity(0.5))
+                    .scaledFont(size: 10)
+                    .foregroundColor(.secondary)
             }
         }
         .help(tip ?? "")
@@ -1794,8 +1794,8 @@ struct ITAdminAnalysisView: View {
 
     private func itGuideRow(icon: String, text: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 10)).foregroundColor(.teal)
-            Text(text).font(.system(size: 10)).foregroundColor(.primary.opacity(0.7))
+            Image(systemName: icon).scaledFont(size: 10).foregroundColor(.readableTeal)
+            Text(text).scaledFont(size: 10).foregroundColor(.secondary)
         }
     }
 
@@ -2019,7 +2019,7 @@ struct ITAdminAnalysisView: View {
             }
             if let itExportStatus {
                 Text(itExportStatus)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -2035,9 +2035,9 @@ struct ITAdminAnalysisView: View {
                 Text("DKIM pass rate: \(workingSet.count > 0 ? Int(Double(authStats.dkimPass) / Double(workingSet.count) * 100) : 0)%")
                 Text("DMARC pass rate: \(workingSet.count > 0 ? Int(Double(authStats.dmarcPass) / Double(workingSet.count) * 100) : 0)%")
                 Text("TLS encrypted: \(tlsCount)/\(workingSet.count)")
-                Text("High-risk emails: \(highRisk)").foregroundColor(highRisk > 0 ? .red : .green)
+                Text("High-risk emails: \(highRisk)").foregroundColor(highRisk > 0 ? .red : .readableGreen)
             }
-            .font(.system(size: 12))
+            .scaledFont(size: 12)
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Spacer()

@@ -203,7 +203,7 @@ struct CustodianPanelView: View {
             HStack(spacing: Spacing.small) {
                 let legalHoldCount = manager.legalHolds.count
                 Image(systemName: "lock.shield.fill")
-                    .foregroundColor(.orange)
+                    .foregroundColor(.readableOrange)
                     .accessibilityHidden(true)
                 Text("\(legalHoldCount) under legal hold")
                     .font(Typography.caption1)
@@ -343,7 +343,7 @@ struct CustodianPanelView: View {
                         Spacer()
                         if manager.isUnderLegalHold(email.id) {
                             Image(systemName: "lock.shield.fill")
-                                .foregroundColor(.orange)
+                                .foregroundColor(.readableOrange)
                                 .help("Under legal hold")
                                 .accessibilityLabel("Under legal hold")
                         }

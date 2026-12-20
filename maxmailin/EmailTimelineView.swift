@@ -340,7 +340,7 @@ struct EmailTimelineView: View {
 
                     if let selectedBucket {
                         RuleMark(x: .value("Selected", selectedBucket.id, unit: chartUnit))
-                            .foregroundStyle(Color.primary.opacity(0.3))
+                            .foregroundStyle(Color.secondary)
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     }
                 }
@@ -414,7 +414,7 @@ struct EmailTimelineView: View {
                                     .foregroundColor(hour.opacity > 0.5 ? .white : .primary)
                             )
                         Text(hourLabel(hour.id))
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(AppColors.secondary)
                     }
                     .accessibilityLabel("\(hourLabel(hour.id)): \(hour.count) emails")

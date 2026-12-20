@@ -314,7 +314,7 @@ struct KeywordMonitorView: View {
                     ForEach(keywords) { keyword in
                         keywordRow(keyword)
                             .contentShape(Rectangle())
-                            .onTapGesture {
+                            .accessibleTap {
                                 selectedKeywordID = keyword.id
                             }
                     }
@@ -369,7 +369,7 @@ struct KeywordMonitorView: View {
                         Text("Aa")
                             .font(Typography.caption2)
                             .fontWeight(.semibold)
-                            .foregroundColor(.white)
+                            .readableText(on: AppColors.warning)
                             .padding(.horizontal, Spacing.xxSmall)
                             .padding(.vertical, 1)
                             .background(AppColors.warning)

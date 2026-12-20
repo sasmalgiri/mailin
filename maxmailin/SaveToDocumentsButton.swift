@@ -75,12 +75,12 @@ struct SaveToDocumentsButton: View {
                 autoSavedChip
                     .lineLimit(1)
                     .font(Typography.caption2)
-                    .foregroundColor(savedNumber != nil ? .green : AppColors.secondary)
+                    .foregroundColor(savedNumber != nil ? .readableGreen : AppColors.secondary)
                     .help("This result is recorded to Documents automatically. Turn off in Settings ▸ Auto-save my work.")
             } else {
                 Button { Task { await performSave() } } label: {
                     if let n = savedNumber {
-                        Label("Saved \(n)", systemImage: "checkmark.circle.fill").foregroundColor(.green)
+                        Label("Saved \(n)", systemImage: "checkmark.circle.fill").foregroundColor(.readableGreen)
                     } else if saving {
                         Label("Saving…", systemImage: "square.and.arrow.down.on.square")
                     } else {

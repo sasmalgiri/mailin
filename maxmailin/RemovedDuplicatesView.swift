@@ -71,6 +71,7 @@ struct RemovedDuplicatesView: View {
                     .foregroundColor(AppColors.secondary)
                     .imageScale(.large)
             }
+            .accessibilityLabel("Close")
             .buttonStyle(.plain)
         }
         .padding(Spacing.medium)
@@ -98,6 +99,7 @@ struct RemovedDuplicatesView: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Clear search")
                 .buttonStyle(.plain)
             }
             Text("\(filteredFindings.count) of \(findings.count)")
@@ -138,14 +140,14 @@ struct RemovedDuplicatesView: View {
                 if let msgID = finding.messageID {
                     Text(msgID)
                         .font(Typography.caption2)
-                        .foregroundColor(AppColors.secondary.opacity(0.7))
+                        .foregroundColor(AppColors.secondary)
                         .lineLimit(1)
                 }
             }
             if !finding.preview.isEmpty {
                 Text(finding.preview)
                     .font(Typography.caption1)
-                    .foregroundColor(AppColors.secondary.opacity(0.7))
+                    .foregroundColor(AppColors.secondary)
                     .lineLimit(2)
             }
         }

@@ -145,7 +145,7 @@ struct CapabilityMatrixView: View {
         if !blocked.isEmpty {
             HStack(alignment: .top, spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.readableOrange)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(blocked.count) switched on but waiting on something else")
                         .font(.caption.weight(.semibold))
@@ -235,7 +235,7 @@ struct CapabilityMatrixView: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Image(systemName: isRunning ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isRunning ? .green : .secondary)
+                    .foregroundStyle(isRunning ? .readableGreen : .secondary)
                     .font(.caption)
                     .accessibilityHidden(true)
 
@@ -254,20 +254,20 @@ struct CapabilityMatrixView: View {
                     if let block, modules.switchPosition(capability) {
                         Label(block.explanation, systemImage: "exclamationmark.circle")
                             .font(.caption2)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.readableOrange)
                     }
 
                     if capability.isV3Engine, let trip = EngineGuard.lastTrip(capability) {
                         Label(String(localized: "Switched off automatically after an unexpected stop on \(trip.date.formatted(date: .abbreviated, time: .shortened)) (\(trip.appVersion))."),
                               systemImage: "exclamationmark.shield")
                             .font(.caption2)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.readableOrange)
                     }
 
                     if let warning = capability.warning, modules.switchPosition(capability) {
                         Label(warning, systemImage: "exclamationmark.triangle")
                             .font(.caption2)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.readableOrange)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

@@ -26,7 +26,7 @@ struct SearchMatchFieldChips: View {
                         // On the blue open-email row: white on a lighter capsule
                         // (navy on blue measured 2.3:1). Elsewhere 75 % primary,
                         // not system secondary grey (3.9:1 on its capsule).
-                        .foregroundStyle(prominence == .increased ? Color.white : Color.primary.opacity(0.75))
+                        .foregroundStyle(prominence == .increased ? Color.white : Color.secondary)
                         .padding(.horizontal, 5)
                         .padding(.vertical, 1)
                         .background(prominence == .increased ? Color.white.opacity(0.22) : Color.secondary.opacity(0.12),

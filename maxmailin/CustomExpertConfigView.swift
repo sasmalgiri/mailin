@@ -46,6 +46,7 @@ struct CustomExpertConfigView: View {
             } label: {
                 Image(systemName: "plus")
             }
+            .accessibilityLabel("Add custom expert")
             .buttonStyle(.borderless)
             .help("Add custom expert")
         }
@@ -56,7 +57,7 @@ struct CustomExpertConfigView: View {
         VStack(spacing: 12) {
             Spacer()
             Image(systemName: "brain.fill")
-                .font(.system(size: 40))
+                .scaledFont(size: 40)
                 .foregroundStyle(.secondary)
             Text("No Custom Experts")
                 .font(.title3)
@@ -128,6 +129,7 @@ private struct ExpertRow: View {
                 Image(systemName: "pencil")
                     .font(.caption)
             }
+            .accessibilityLabel("Edit expert")
             .buttonStyle(.borderless)
             .help("Edit expert")
 
@@ -138,6 +140,7 @@ private struct ExpertRow: View {
                     .font(.caption)
                     .foregroundColor(.red)
             }
+            .accessibilityLabel("Delete expert")
             .buttonStyle(.borderless)
             .help("Delete expert")
         }

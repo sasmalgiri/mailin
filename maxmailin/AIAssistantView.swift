@@ -245,10 +245,10 @@ struct AIAssistantView: View {
             if forensicManager.isEnabled {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "shield.checkered")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                     Text("Forensic Mode is on — all analysis runs on this device.")
                         .font(Typography.caption1)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                     Spacer()
                 }
                 .padding(.horizontal, Spacing.medium)
@@ -438,6 +438,7 @@ struct AIAssistantView: View {
                             Image(systemName: "stop.circle.fill")
                                 .foregroundColor(AppColors.error)
                         }
+                        .accessibilityLabel("Stop")
                         .buttonStyle(.borderless)
                     }
                     Button(action: exportConversation) {
@@ -476,6 +477,7 @@ struct AIAssistantView: View {
                     } label: {
                         Image(systemName: "chart.bar.xaxis")
                     }
+                    .accessibilityLabel("AI query metrics")
                     .buttonStyle(.borderless)
                     .help("AI query metrics — timing, citations and outcomes per engine")
                     TutorialHelpButton(showTutorial: $showTutorial)
@@ -558,7 +560,7 @@ struct AIAssistantView: View {
                         Text(remaining > 0 ? "\(remaining) free" : "Limit")
                             .font(.system(.caption2, design: .rounded))
                             .fontWeight(.semibold)
-                            .foregroundColor(remaining > 0 ? AppColors.secondary : .orange)
+                            .foregroundColor(remaining > 0 ? AppColors.secondary : .readableOrange)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 3)
                             .background(remaining > 0 ? AppColors.backgroundSecondary : Color.orange.opacity(0.12))
@@ -584,9 +586,9 @@ struct AIAssistantView: View {
                             .font(Typography.headline)
                         if foundationModelAvailable {
                             Text("Apple Intelligence")
-                                .font(.system(size: 9, weight: .semibold, design: .rounded))
+                                .scaledFont(size: 9, weight: .semibold, design: .rounded)
                                 .foregroundStyle(
-                                    LinearGradient(colors: [.purple, .blue, .cyan], startPoint: .leading, endPoint: .trailing)
+                                    LinearGradient(colors: [.purple, .blue, .readableCyan], startPoint: .leading, endPoint: .trailing)
                                 )
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
@@ -609,7 +611,7 @@ struct AIAssistantView: View {
                     Text(remaining > 0 ? "\(remaining) free left" : "Free limit reached")
                         .font(.system(.caption2, design: .rounded))
                         .fontWeight(.semibold)
-                        .foregroundColor(remaining > 0 ? AppColors.secondary : .orange)
+                        .foregroundColor(remaining > 0 ? AppColors.secondary : .readableOrange)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 3)
                         .background(remaining > 0 ? AppColors.backgroundSecondary : Color.orange.opacity(0.12))
@@ -635,6 +637,7 @@ struct AIAssistantView: View {
                 Button(action: exportConversation) {
                     Image(systemName: "square.and.arrow.up")
                 }
+                .accessibilityLabel("Export conversation")
                 .buttonStyle(.borderless)
                 .disabled(conversationHistory.isEmpty)
                 .help("Export conversation")
@@ -827,7 +830,7 @@ struct AIAssistantView: View {
                                 .foregroundColor(.primary)
                             Spacer()
                             Image(systemName: "arrow.up.circle.fill")
-                                .foregroundStyle(AppColors.primary.opacity(0.4))
+                                .foregroundStyle(AppColors.secondary)
                         }
                         .padding(.horizontal, Spacing.small)
                         .padding(.vertical, Spacing.xSmall)
@@ -937,8 +940,8 @@ struct AIAssistantView: View {
                         .cornerRadius(CornerRadius.large)
                     if let ts = timestamp {
                         Text(Self.chatTimestampFormatter.string(from: ts))
-                            .font(.system(size: 10))
-                            .foregroundColor(AppColors.secondary.opacity(0.6))
+                            .scaledFont(size: 10)
+                            .foregroundColor(AppColors.secondary)
                     }
                 }
                 .accessibilityLabel("Your question: \(Self.displayQuestion(query))")
@@ -977,9 +980,9 @@ struct AIAssistantView: View {
                             } label: {
                                 HStack(spacing: 3) {
                                     Image(systemName: "doc.on.doc")
-                                        .font(.system(size: 11))
+                                        .scaledFont(size: 11)
                                     Text("Copy")
-                                        .font(.system(size: 11, weight: .medium))
+                                        .scaledFont(size: 11, weight: .medium)
                                 }
                                 .foregroundColor(.blue)
                                 .padding(.horizontal, 6)
@@ -1006,12 +1009,13 @@ struct AIAssistantView: View {
                                 }
                             } label: {
                                 Image(systemName: "hand.thumbsup")
-                                    .font(.system(size: 11))
-                                    .foregroundColor(.green)
+                                    .scaledFont(size: 11)
+                                    .foregroundColor(.readableGreen)
                                     .padding(3)
                                     .background(Color.green.opacity(0.08))
                                     .cornerRadius(4)
                             }
+                            .accessibilityLabel("Good answer")
                             .buttonStyle(.plain)
                             .help("Good answer")
 
@@ -1029,12 +1033,13 @@ struct AIAssistantView: View {
                                 }
                             } label: {
                                 Image(systemName: "hand.thumbsdown")
-                                    .font(.system(size: 11))
-                                    .foregroundColor(.orange)
+                                    .scaledFont(size: 11)
+                                    .foregroundColor(.readableOrange)
                                     .padding(3)
                                     .background(Color.orange.opacity(0.08))
                                     .cornerRadius(4)
                             }
+                            .accessibilityLabel("Needs improvement")
                             .buttonStyle(.plain)
                             .help("Needs improvement")
 
@@ -1047,9 +1052,9 @@ struct AIAssistantView: View {
                             } label: {
                                 HStack(spacing: 3) {
                                     Image(systemName: "checkmark.shield")
-                                        .font(.system(size: 11))
+                                        .scaledFont(size: 11)
                                     Text("Sources")
-                                        .font(.system(size: 11, weight: .medium))
+                                        .scaledFont(size: 11, weight: .medium)
                                 }
                                 .foregroundColor(.purple)
                                 .padding(.horizontal, 6)
@@ -1088,8 +1093,8 @@ struct AIAssistantView: View {
 
                     if let ts = timestamp, !isStreaming {
                         Text(Self.chatTimestampFormatter.string(from: ts))
-                            .font(.system(size: 10))
-                            .foregroundColor(AppColors.secondary.opacity(0.6))
+                            .scaledFont(size: 10)
+                            .foregroundColor(AppColors.secondary)
                     }
                 }
                 Spacer(minLength: Spacing.xxLarge)
@@ -1098,12 +1103,12 @@ struct AIAssistantView: View {
         .overlay(alignment: .bottom) {
             if let toast = showActionToast {
                 Text(toast)
-                    .font(.system(size: 11, weight: .medium))
+                    .scaledFont(size: 11, weight: .medium)
                     .foregroundColor(.white)
                     .padding(.horizontal, Spacing.small)
                     .padding(.vertical, Spacing.xxSmall)
                     .background(Capsule().fill(Color.black.opacity(0.75)))
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .motionSafeTransition(.move(edge: .bottom).combined(with: .opacity))
                     .padding(.bottom, 4)
             }
         }
@@ -1188,12 +1193,12 @@ struct AIAssistantView: View {
                         } label: {
                             HStack(spacing: 4) {
                                 Image(systemName: "envelope.open.fill")
-                                    .font(.system(size: 9))
+                                    .scaledFont(size: 9)
                                 Text("\(pair.label): \(pair.email.headers["Subject"] ?? pair.email.headers["subject"] ?? "(No Subject)")")
-                                    .font(.system(size: 10, weight: .medium))
+                                    .scaledFont(size: 10, weight: .medium)
                                     .lineLimit(1)
                                 Image(systemName: "arrow.up.forward")
-                                    .font(.system(size: 8))
+                                    .scaledFont(size: 8)
                             }
                             .foregroundColor(.blue)
                             .padding(.horizontal, 6)
@@ -1226,11 +1231,11 @@ struct AIAssistantView: View {
         } label: {
             HStack(spacing: 3) {
                 Image(systemName: "envelope.open.fill")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                 Text("Open this email")
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                 Image(systemName: "arrow.up.forward")
-                    .font(.system(size: 8))
+                    .scaledFont(size: 8)
             }
             .foregroundColor(.blue)
             .padding(.horizontal, 6)
@@ -1341,10 +1346,10 @@ struct AIAssistantView: View {
         return VStack(alignment: .leading, spacing: Spacing.xxSmall) {
             HStack(spacing: Spacing.xxSmall) {
                 Image(systemName: "envelope.open")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(AppColors.secondary)
                 Text("\(matchedEmails.count) related email\(matchedEmails.count == 1 ? "" : "s") — tap to open")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(AppColors.secondary)
                 Spacer()
                 if matchedEmails.count > 5 {
@@ -1355,7 +1360,7 @@ struct AIAssistantView: View {
                         }
                     } label: {
                         Text(isExpanded ? "Show less" : "Show all \(matchedEmails.count)")
-                            .font(.system(size: 10, weight: .medium))
+                            .scaledFont(size: 10, weight: .medium)
                             .foregroundColor(.blue)
                     }
                     .buttonStyle(.plain)
@@ -1370,37 +1375,37 @@ struct AIAssistantView: View {
                 } label: {
                     HStack(spacing: Spacing.xSmall) {
                         Image(systemName: "envelope.fill")
-                            .font(.system(size: 11))
+                            .scaledFont(size: 11)
                             .foregroundColor(.blue)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(email.headers["Subject"] ?? email.headers["subject"] ?? "(No Subject)")
-                                .font(.system(size: 11, weight: .medium))
+                                .scaledFont(size: 11, weight: .medium)
                                 .lineLimit(1)
                             HStack(spacing: 4) {
                                 Text(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? email.headers["from"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "Unknown")
-                                    .font(.system(size: 10))
+                                    .scaledFont(size: 10)
                                     .foregroundColor(AppColors.secondary)
                                     .lineLimit(1)
                                 if !email.timestamp.isEmpty {
                                     Text("·")
-                                        .font(.system(size: 10))
-                                        .foregroundColor(AppColors.secondary.opacity(0.5))
+                                        .scaledFont(size: 10)
+                                        .foregroundColor(AppColors.secondary)
                                     Text(Self.formatShortDate(email.timestamp))
-                                        .font(.system(size: 10))
-                                        .foregroundColor(AppColors.secondary.opacity(0.7))
+                                        .scaledFont(size: 10)
+                                        .foregroundColor(AppColors.secondary)
                                 }
                             }
                             if !email.plainBody.isEmpty {
                                 Text(email.plainBody.prefix(80).replacingOccurrences(of: "\n", with: " "))
-                                    .font(.system(size: 10))
-                                    .foregroundColor(AppColors.secondary.opacity(0.6))
+                                    .scaledFont(size: 10)
+                                    .foregroundColor(AppColors.secondary)
                                     .lineLimit(1)
                             }
                         }
                         Spacer()
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 9))
-                            .foregroundColor(AppColors.secondary.opacity(0.5))
+                            .scaledFont(size: 9)
+                            .foregroundColor(AppColors.secondary)
                     }
                     .padding(.horizontal, Spacing.xSmall)
                     .padding(.vertical, Spacing.xxxSmall)
@@ -1488,7 +1493,7 @@ struct AIAssistantView: View {
     private func actionButton(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: icon)
-                .font(.system(size: 10, weight: .medium))
+                .scaledFont(size: 10, weight: .medium)
                 .foregroundColor(.blue)
                 .padding(.horizontal, Spacing.xSmall)
                 .padding(.vertical, 4)
@@ -1625,12 +1630,12 @@ struct AIAssistantView: View {
                                 .frame(width: 24, height: 24)
                         } else {
                             Image(systemName: "arrow.up.circle.fill")
-                                .font(.system(size: 28))
+                                .scaledFont(size: 28)
                         }
                     }
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(canSend ? Color.blue : AppColors.secondary.opacity(0.3))
+                .foregroundStyle(canSend ? Color.blue : AppColors.secondary)
                 .disabled(!canSend)
                 .keyboardShortcut(.return, modifiers: [])
                 .accessibilityLabel(isProcessing ? String(localized: "Processing query") : String(localized: "Send question"))
@@ -1648,15 +1653,15 @@ struct AIAssistantView: View {
                         PlatformClipboard.copyString(text)
                     } label: {
                         Label("Copy Conversation", systemImage: "doc.on.doc")
-                            .font(.system(size: 10))
-                            .foregroundColor(AppColors.secondary.opacity(0.6))
+                            .scaledFont(size: 10)
+                            .foregroundColor(AppColors.secondary)
                     }
                     .buttonStyle(.plain)
                 }
                 Spacer()
                 Text("AI can make mistakes. Always verify important information.")
-                    .font(.system(size: 10))
-                    .foregroundColor(AppColors.secondary.opacity(0.5))
+                    .scaledFont(size: 10)
+                    .foregroundColor(AppColors.secondary)
             }
             .padding(.horizontal, Spacing.medium)
             .padding(.bottom, 6)

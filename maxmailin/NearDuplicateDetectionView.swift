@@ -258,11 +258,11 @@ struct NearDuplicateDetectionView: View {
                     HStack(spacing: Spacing.xxSmall) {
                         Image(systemName: "star.fill")
                             .font(.caption2)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                         Text("Representative")
                             .font(Typography.caption2)
                             .fontWeight(.bold)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
                     }
                     emailSummaryRow(group.representative)
                 }

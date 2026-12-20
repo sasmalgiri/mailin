@@ -71,7 +71,7 @@ struct MatchEvidenceChips: View {
                     Text(Self.attributed(excerpt))
                         .font(.caption)
                         .lineLimit(2)
-                        .foregroundStyle(prominence == .increased ? Color.white : Color.primary.opacity(0.8))
+                        .foregroundStyle(prominence == .increased ? Color.white : Color.secondary)
                         .accessibilityLabel(String(localized: "Matched text: \(excerpt.text)"))
                 }
             }

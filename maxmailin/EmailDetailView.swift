@@ -340,7 +340,7 @@ struct EmailDetailView: View {
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
-                        .font(.system(size: 18))
+                        .scaledFont(size: 18)
                 }
                 .buttonStyle(.plain)
                 #endif
@@ -353,7 +353,7 @@ struct EmailDetailView: View {
                             step(forward: false)
                         } label: {
                             Image(systemName: "chevron.left")
-                                .font(.system(size: 11, weight: .semibold))
+                                .scaledFont(size: 11, weight: .semibold)
                                 .frame(width: Self.stepButtonSize, height: Self.stepButtonSize)
                                 .contentShape(Rectangle())
                         }
@@ -365,7 +365,7 @@ struct EmailDetailView: View {
 
                         if let idx = currentIndex {
                             Text(positionText(idx))
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                .scaledFont(size: 10, weight: .medium, design: .monospaced)
                                 .foregroundColor(AppColors.secondary)
                         }
 
@@ -373,7 +373,7 @@ struct EmailDetailView: View {
                             step(forward: true)
                         } label: {
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 11, weight: .semibold))
+                                .scaledFont(size: 11, weight: .semibold)
                                 .frame(width: Self.stepButtonSize, height: Self.stepButtonSize)
                                 .contentShape(Rectangle())
                         }
@@ -399,6 +399,7 @@ struct EmailDetailView: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(AppColors.secondary)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
                 .padding(.leading, 6)
                 #endif
@@ -417,11 +418,11 @@ struct EmailDetailView: View {
                 Button(action: action.3) {
                     HStack(spacing: 4) {
                         Image(systemName: action.0)
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                         Text(action.1)
-                            .font(.system(size: 11, weight: .medium))
+                            .scaledFont(size: 11, weight: .medium)
                     }
-                    .foregroundColor(AppColors.primary.opacity(0.8))
+                    .foregroundColor(AppColors.secondary)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(AppColors.secondary.opacity(0.06))
@@ -438,12 +439,13 @@ struct EmailDetailView: View {
     private func mailIconButton(icon: String, tooltip: String, color: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 12, weight: .medium))
+                .scaledFont(size: 12, weight: .medium)
                 .foregroundColor(color)
                 .frame(width: 26, height: 24)
                 .background(color.opacity(0.06))
                 .cornerRadius(5)
         }
+        .accessibilityLabel(tooltip)
         .buttonStyle(.plain)
         .help(tooltip)
     }
@@ -459,7 +461,7 @@ struct EmailDetailView: View {
     private var subjectView: some View {
         Text(highlightedBody(subjectLine))
             .font(.title2).fontWeight(.bold)
-            .transition(.opacity.combined(with: .move(edge: .top)))
+            .motionSafeTransition(.opacity.combined(with: .move(edge: .top)))
             .accessibilityAddTraits(.isHeader)
     }
 
@@ -866,7 +868,7 @@ struct EmailDetailView: View {
     private var evidenceTagBar: some View {
         HStack(spacing: Spacing.small) {
             Image(systemName: "shield.checkered")
-                .foregroundColor(.orange)
+                .foregroundColor(.readableOrange)
                 .font(.footnote)
 
             Text("Evidence:")
@@ -960,7 +962,7 @@ struct EmailDetailView: View {
                     Image(systemName: showForensicHeaders ? "chevron.down" : "chevron.right")
                         .font(.caption)
                     Image(systemName: "network")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                     Text("Forensic Header Analysis")
                         .font(Typography.headline)
                     Spacer()
@@ -1019,7 +1021,7 @@ struct EmailDetailView: View {
                 Text("\(indicators.count) notice")
                     .font(.caption2)
             }
-            .foregroundColor(.orange)
+            .foregroundColor(.readableOrange)
         }
     }
 
@@ -1033,11 +1035,11 @@ struct EmailDetailView: View {
             if indicators.isEmpty {
                 HStack(spacing: 4) {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                         .font(.caption)
                     Text("No spoofing indicators detected")
                         .font(Typography.caption1)
-                        .foregroundColor(.green)
+                        .foregroundColor(.readableGreen)
                 }
             } else {
                 ForEach(indicators) { indicator in
@@ -1096,7 +1098,7 @@ struct EmailDetailView: View {
                     }
                     Image(systemName: node.children.isEmpty ? "doc" : "folder")
                         .font(.caption2)
-                        .foregroundColor(node.children.isEmpty ? .secondary : .orange)
+                        .foregroundColor(node.children.isEmpty ? .secondary : .readableOrange)
                     Text(node.contentType)
                         .font(.system(.caption, design: .monospaced))
                     if let filename = node.filename {
@@ -1177,7 +1179,7 @@ struct EmailDetailView: View {
                 .foregroundColor(.secondary)
             Text(value)
                 .font(.system(.caption, design: .monospaced)).fontWeight(.semibold)
-                .foregroundColor(value == "pass" ? .green : value == "fail" ? .red : .orange)
+                .foregroundColor(value == "pass" ? .readableGreen : value == "fail" ? .red : .readableOrange)
                 .padding(.horizontal, 4)
                 .padding(.vertical, 1)
                 .background(
@@ -1204,7 +1206,7 @@ struct EmailDetailView: View {
                         Text("\(index + 1)")
                             .font(.system(.caption, design: .monospaced)).fontWeight(.bold)
                             .frame(width: 18)
-                            .foregroundColor(.orange)
+                            .foregroundColor(.readableOrange)
 
                         VStack(alignment: .leading, spacing: 1) {
                             if !hop.from.isEmpty {
@@ -1299,7 +1301,7 @@ struct EmailDetailView: View {
                 if RawSourceProvenance.label(for: shown.rawSource).isReconstructed {
                     Text("These hashes are of the reconstructed source, not of captured wire bytes.")
                         .font(.system(.caption2, design: .monospaced))
-                        .foregroundColor(.orange)
+                        .foregroundColor(.readableOrange)
                         .accessibilityIdentifier("detail.hashes.reconstructed")
                 }
             }
@@ -1325,6 +1327,7 @@ struct EmailDetailView: View {
                         .foregroundColor(AppColors.secondary)
                         .imageScale(.large)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(.plain)
             }
             .padding(Spacing.medium)

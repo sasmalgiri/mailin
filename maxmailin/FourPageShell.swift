@@ -203,7 +203,7 @@ struct FourPageShell: View {
     private var backForwardButtons: some View {
         HStack(spacing: 2) {
             Button { navigate(to: history.goBack()) } label: {
-                Image(systemName: "chevron.left").font(.system(size: 13, weight: .semibold))
+                Image(systemName: "chevron.left").scaledFont(size: 13, weight: .semibold)
             }
             .disabled(!history.canGoBack)
             .help("Back")
@@ -211,7 +211,7 @@ struct FourPageShell: View {
             .accessibilityIdentifier("nav.back")
             .keyboardShortcut("[", modifiers: .command)
             Button { navigate(to: history.goForward()) } label: {
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold))
+                Image(systemName: "chevron.right").scaledFont(size: 13, weight: .semibold)
             }
             .disabled(!history.canGoForward)
             .help("Forward")
