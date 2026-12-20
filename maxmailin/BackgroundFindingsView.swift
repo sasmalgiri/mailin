@@ -86,7 +86,7 @@ struct BackgroundFindingsView: View {
         VStack(spacing: Spacing.large) {
             Spacer()
             Image(systemName: "shield.lefthalf.filled.badge.checkmark")
-                .font(.system(size: 48))
+                .scaledFont(size: 48)
                 .foregroundStyle(.linearGradient(colors: [.readableGreen.opacity(0.5), .blue.opacity(0.5)], startPoint: .top, endPoint: .bottom))
             Text("No Findings Yet")
                 .font(.system(.title2, design: .rounded)).fontWeight(.bold)
@@ -144,7 +144,7 @@ struct BackgroundFindingsView: View {
             severityBadge("Low", count: low, color: .green)
             Spacer()
             Text("\(manager.lastRunFindings.count) total findings")
-                .font(.system(size: 11)).foregroundColor(.secondary)
+                .scaledFont(size: 11).foregroundColor(.secondary)
         }
         .padding(.horizontal, Spacing.medium)
     }
@@ -153,7 +153,7 @@ struct BackgroundFindingsView: View {
         HStack(spacing: 4) {
             Circle().fill(color).frame(width: 8, height: 8)
             Text("\(count) \(label)")
-                .font(.system(size: 11, weight: .medium))
+                .scaledFont(size: 11, weight: .medium)
                 .foregroundColor(count > 0 ? color : .secondary)
         }
     }
@@ -165,9 +165,9 @@ struct BackgroundFindingsView: View {
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: iconForCategory(category))
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                 Text("\(label) (\(count))")
-                    .font(.system(size: 11, weight: isSelected ? .semibold : .medium))
+                    .scaledFont(size: 11, weight: isSelected ? .semibold : .medium)
             }
             .foregroundColor(isSelected ? .white : .primary)
             .padding(.horizontal, 10)
@@ -197,30 +197,30 @@ struct BackgroundFindingsView: View {
                     .fill(severityColor(finding.severity).opacity(0.12))
                     .frame(width: 36, height: 36)
                 Image(systemName: iconForCategory(finding.category))
-                    .font(.system(size: 16))
+                    .scaledFont(size: 16)
                     .foregroundColor(severityColor(finding.severity))
             }
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
                     Text(finding.title)
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold)
                         .lineLimit(2)
                     Spacer()
                     severityLabel(finding.severity)
                 }
                 Text(finding.detail)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .lineLimit(3)
                 HStack(spacing: Spacing.xSmall) {
                     Text(displayName(for: finding.category))
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.secondary)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(AppColors.backgroundSecondary))
                     Text(finding.timestamp, style: .relative)
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(.secondary)
                 }
             }
@@ -234,7 +234,7 @@ struct BackgroundFindingsView: View {
     private func severityLabel(_ severity: Double) -> some View {
         let label = severity >= 0.7 ? "High" : severity >= 0.4 ? "Medium" : "Low"
         return Text(label)
-            .font(.system(size: 9, weight: .bold))
+            .scaledFont(size: 9, weight: .bold)
             .readableText(on: severityColor(severity))
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(Capsule().fill(severityColor(severity)))

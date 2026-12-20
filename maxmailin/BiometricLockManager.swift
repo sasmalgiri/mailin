@@ -286,7 +286,7 @@ struct BiometricLockView: View {
 
                 // Biometric icon
                 Image(systemName: manager.biometricType.icon)
-                    .font(.system(size: 48))
+                    .scaledFont(size: 48)
                     .foregroundColor(AppColors.primary)
                     .padding(.vertical, Spacing.small)
 

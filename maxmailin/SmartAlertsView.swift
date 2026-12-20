@@ -114,7 +114,7 @@ struct SmartAlertsView: View {
                     .fontWeight(.semibold)
                 Spacer()
                 Image(systemName: expandedAlertID == alert.id ? "chevron.up" : "chevron.down")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
                 Text(alert.severity.rawValue.uppercased())
                     .font(Typography.caption2)
@@ -144,20 +144,20 @@ struct SmartAlertsView: View {
         return ForEach(affected, id: \.id) { email in
             HStack(spacing: 6) {
                 Image(systemName: "envelope")
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(.secondary)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "Unknown")
-                        .font(.system(size: 10, weight: .medium))
+                        .scaledFont(size: 10, weight: .medium)
                         .lineLimit(1)
                     Text(email.headers["Subject"] ?? "(No Subject)")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
                 Spacer()
                 Text(email.headers["Date"]?.prefix(16) ?? "")
-                    .font(.system(size: 8, design: .monospaced))
+                    .scaledFont(size: 8, design: .monospaced)
                     .foregroundColor(.secondary)
             }
             .padding(.leading, 24)

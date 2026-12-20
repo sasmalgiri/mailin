@@ -57,7 +57,7 @@ struct CustomExpertConfigView: View {
         VStack(spacing: 12) {
             Spacer()
             Image(systemName: "brain.fill")
-                .font(.system(size: 40))
+                .scaledFont(size: 40)
                 .foregroundStyle(.secondary)
             Text("No Custom Experts")
                 .font(.title3)

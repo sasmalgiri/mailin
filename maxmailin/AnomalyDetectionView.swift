@@ -171,7 +171,7 @@ struct AnomalyDetectionView: View {
             HStack(spacing: 4) {
                 if let icon {
                     Image(systemName: icon)
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                 }
                 Text(label)
             }

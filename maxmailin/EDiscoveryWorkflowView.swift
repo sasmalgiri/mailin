@@ -613,7 +613,7 @@ struct EDiscoveryWorkflowView: View {
                                           : status == .skipped
                                             ? "arrow.right"
                                             : phase.icon)
-                                        .font(.system(size: 14, weight: .semibold))
+                                        .scaledFont(size: 14, weight: .semibold)
                                         .foregroundColor(isCurrent ? .white : status.color)
                                 }
 
@@ -679,7 +679,7 @@ struct EDiscoveryWorkflowView: View {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "arrow.down.circle.fill")
                         .foregroundColor(AppColors.primary)
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                     Text(phaseGuidanceHint(for: phase))
                         .font(Typography.caption1)
                         .foregroundColor(AppColors.primary)
@@ -949,7 +949,7 @@ struct EDiscoveryWorkflowView: View {
                 ForEach(Array(sourceFiles.sorted().enumerated()), id: \.offset) { _, file in
                     HStack(spacing: 4) {
                         Image(systemName: "doc.zipper")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(AppColors.secondary)
                         Text(file).font(Typography.caption1).lineLimit(1)
                     }
@@ -1669,7 +1669,7 @@ struct EDiscoveryWorkflowView: View {
             // Header
             HStack {
                 Image(systemName: "graduationcap.fill")
-                    .font(.system(size: 20))
+                    .scaledFont(size: 20)
                     .foregroundColor(AppColors.primary)
                 Text("How to Use E-Discovery")
                     .font(Typography.title2)
@@ -1833,7 +1833,7 @@ struct EDiscoveryWorkflowView: View {
                         .fill(color.opacity(0.15))
                         .frame(width: 28, height: 28)
                     Image(systemName: icon)
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(size: 12, weight: .semibold)
                         .foregroundColor(color)
                 }
                 Text("Phase \(number): \(title)")
@@ -1850,7 +1850,7 @@ struct EDiscoveryWorkflowView: View {
                     .foregroundColor(AppColors.secondary)
                 HStack(alignment: .top, spacing: 4) {
                     Image(systemName: "lightbulb.min")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(.readableYellow)
                     Text(tip)
                         .font(Typography.caption2)
@@ -1866,7 +1866,7 @@ struct EDiscoveryWorkflowView: View {
     private func tutorialTipRow(icon: String, text: String) -> some View {
         HStack(alignment: .top, spacing: Spacing.xSmall) {
             Image(systemName: icon)
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .foregroundColor(AppColors.primary)
                 .frame(width: 16)
             Text(text)

@@ -60,15 +60,15 @@ struct MenuBarSearchView: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     HStack {
                                         Text(summary.subject.isEmpty ? "(No Subject)" : summary.subject)
-                                            .font(.system(size: 12, weight: .medium))
+                                            .scaledFont(size: 12, weight: .medium)
                                             .lineLimit(1)
                                         Spacer()
                                         Text(summary.date, style: .date)
-                                            .font(.system(size: 10))
+                                            .scaledFont(size: 10)
                                             .foregroundColor(.secondary)
                                     }
                                     Text(summary.from)
-                                        .font(.system(size: 10))
+                                        .scaledFont(size: 10)
                                         .foregroundColor(.secondary)
                                         .lineLimit(1)
                                 }
@@ -88,11 +88,11 @@ struct MenuBarSearchView: View {
             Divider()
             HStack {
                 Text("Return opens the top result")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
                 Spacer()
                 Button("Open mailin") { activateApp() }
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .help("Bring the main mailin window forward")
             }
             .padding(8)

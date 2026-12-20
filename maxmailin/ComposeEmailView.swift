@@ -403,7 +403,7 @@ struct ComposeEmailView: View {
                     vm.showSMTPSettings.toggle()
                 } label: {
                     Image(systemName: vm.smtpServer.isEmpty ? "gearshape.circle" : "gearshape.circle.fill")
-                        .font(.system(size: 20))
+                        .scaledFont(size: 20)
                         .foregroundColor(vm.smtpServer.isEmpty ? AppColors.error : AppColors.secondary)
                 }
                 .accessibilityLabel("SMTP Settings")
@@ -417,7 +417,7 @@ struct ComposeEmailView: View {
                             .scaleEffect(0.7)
                     } else {
                         Image(systemName: "paperplane.circle.fill")
-                            .font(.system(size: 28))
+                            .scaledFont(size: 28)
                             .foregroundColor(vm.toField.trimmingCharacters(in: .whitespaces).isEmpty ? AppColors.secondary : AppColors.primary)
                     }
                 }
@@ -539,7 +539,7 @@ struct ComposeEmailView: View {
             if let error = vm.errorMessage {
                 HStack(spacing: 4) {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                     Text(error)
                         .font(Typography.caption1)
                 }
@@ -748,7 +748,7 @@ struct ComposeEmailView: View {
 
             HStack(spacing: 4) {
                 Image(systemName: "info.circle")
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                 Text("For Gmail, use an App Password (Google Account → Security → App Passwords)")
                     .font(Typography.caption2)
             }

@@ -437,15 +437,15 @@ struct PaywallView: View {
                             .fontWeight(selectedPeriod == period ? .semibold : .regular)
                         if period == .yearly, let savings = yearlySavingsLabel {
                             Text(savings)
-                                .font(.system(size: 9, weight: .bold))
+                                .scaledFont(size: 9, weight: .bold)
                                 .foregroundColor(.readableGreen)
                         } else if period == .lifetime {
                             Text("Best Value")
-                                .font(.system(size: 9, weight: .bold))
+                                .scaledFont(size: 9, weight: .bold)
                                 .foregroundColor(.purple)
                         } else {
                             Text(" ")
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -888,7 +888,7 @@ struct PlanBadgeButton: View {
                     Label(label, systemImage: tier == .free ? "arrow.up.circle.fill" : "checkmark.seal.fill")
                 }
             }
-            .font(.system(size: 12, weight: .semibold))
+            .scaledFont(size: 12, weight: .semibold)
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
         }
@@ -1013,7 +1013,7 @@ struct FeatureLockedBadge: View {
             Image(systemName: "lock.fill")
             Text(tierName)
         }
-        .font(.system(size: 9, weight: .semibold))
+        .scaledFont(size: 9, weight: .semibold)
         .foregroundColor(.white)
         .padding(.horizontal, 6)
         .padding(.vertical, 2)

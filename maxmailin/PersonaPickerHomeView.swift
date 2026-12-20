@@ -44,7 +44,7 @@ struct PersonaPickerHomeView: View {
     private var headerSection: some View {
         VStack(spacing: Spacing.xSmall) {
             Image(systemName: "envelope.badge.shield.half.filled")
-                .font(.system(size: 40))
+                .scaledFont(size: 40)
                 .foregroundStyle(
                     .linearGradient(colors: [.blue, .purple, .readableOrange],
                                     startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -78,14 +78,14 @@ struct PersonaPickerHomeView: View {
             } label: {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "rectangle.stack.person.crop")
-                        .font(.system(size: 14))
+                        .scaledFont(size: 14)
                         .foregroundColor(.secondary)
                     Text("Other workspaces")
                         .font(.system(.subheadline, design: .rounded))
                         .fontWeight(.semibold)
                         .foregroundColor(.primary)
                     Text("Forensic · Legal · IT · Journalist")
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .foregroundColor(.secondary)
                 }
             }
@@ -107,7 +107,7 @@ struct PersonaPickerHomeView: View {
                             )
                             .frame(width: 44, height: 44)
                         Image(systemName: persona.icon)
-                            .font(.system(size: 20))
+                            .scaledFont(size: 20)
                             .foregroundColor(.white)
                     }
                     VStack(alignment: .leading, spacing: 2) {
@@ -116,20 +116,20 @@ struct PersonaPickerHomeView: View {
                             .fontWeight(.bold)
                             .foregroundColor(.primary)
                         Text(persona.displayName)
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(.secondary)
                             .lineLimit(1)
                     }
                     Spacer()
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 16))
+                            .scaledFont(size: 16)
                             .foregroundColor(persona.accentColor)
                     }
                 }
 
                 Text(persona.tagline)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                     .foregroundColor(.secondary)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -140,11 +140,11 @@ struct PersonaPickerHomeView: View {
                     ForEach(featuresForPersona(persona), id: \.title) { feature in
                         HStack(spacing: 6) {
                             Image(systemName: feature.icon)
-                                .font(.system(size: 10))
+                                .scaledFont(size: 10)
                                 .foregroundColor(persona.accentColor)
                                 .frame(width: 14)
                             Text(feature.title)
-                                .font(.system(size: 10, weight: .medium))
+                                .scaledFont(size: 10, weight: .medium)
                                 .foregroundColor(.primary)
                                 .lineLimit(1)
                         }
@@ -170,13 +170,13 @@ struct PersonaPickerHomeView: View {
     private var currentPersonaBanner: some View {
         HStack(spacing: Spacing.small) {
             Image(systemName: personaManager.selectedPersona.icon)
-                .font(.system(size: 14))
+                .scaledFont(size: 14)
                 .foregroundColor(personaManager.selectedPersona.accentColor)
             Text("Current: **\(personaManager.selectedPersona.displayName)**")
-                .font(.system(size: 12))
+                .scaledFont(size: 12)
             Spacer()
             Text("Tap a card to switch")
-                .font(.system(size: 11))
+                .scaledFont(size: 11)
                 .foregroundColor(.secondary)
         }
         .padding(Spacing.small)
@@ -189,9 +189,9 @@ struct PersonaPickerHomeView: View {
     private var privacyTagline: some View {
         HStack(spacing: Spacing.xxSmall) {
             Image(systemName: "lock.shield.fill")
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
             Text("On-device by default · No account · No tracking")
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
         }
         .foregroundColor(.secondary)
         .padding(.bottom, Spacing.small)

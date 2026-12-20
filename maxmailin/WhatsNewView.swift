@@ -64,7 +64,7 @@ struct WhatsNewView: View {
                     .fontWeight(.bold)
                 if release.version == currentVersion {
                     Text("Current")
-                        .font(.system(size: 10, weight: .semibold))
+                        .scaledFont(size: 10, weight: .semibold)
                         .foregroundColor(.white)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
@@ -80,7 +80,7 @@ struct WhatsNewView: View {
             ForEach(release.items, id: \.title) { item in
                 HStack(alignment: .top, spacing: Spacing.small) {
                     Image(systemName: item.icon)
-                        .font(.system(size: 14))
+                        .scaledFont(size: 14)
                         .foregroundColor(item.color)
                         .frame(width: 24, height: 24)
                         .background(item.color.opacity(0.12))

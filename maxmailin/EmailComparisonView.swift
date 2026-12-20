@@ -110,7 +110,7 @@ struct EmailComparisonView: View {
             }
             if differs {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.readableOrange)
                     .accessibilityHidden(true)
             }
@@ -171,7 +171,7 @@ struct EmailComparisonView: View {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: isUnique ? "plus.circle.fill" : "doc.fill")
                         .foregroundColor(isUnique ? .readableGreen : AppColors.secondary)
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                     Text(att.filename)
                         .font(Typography.caption1)
                         .foregroundColor(isUnique ? .readableGreen : .primary)
@@ -187,7 +187,7 @@ struct EmailComparisonView: View {
                 HStack(spacing: Spacing.xSmall) {
                     Image(systemName: "minus.circle.fill")
                         .foregroundColor(AppColors.error)
-                        .font(.system(size: 12))
+                        .scaledFont(size: 12)
                     Text(name)
                         .font(Typography.caption1)
                         .foregroundColor(AppColors.error)

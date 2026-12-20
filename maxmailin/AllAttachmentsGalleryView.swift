@@ -180,7 +180,7 @@ struct AllAttachmentsGalleryView: View {
         VStack(spacing: 12) {
             Spacer()
             Image(systemName: "paperclip.circle")
-                .font(.system(size: 48))
+                .scaledFont(size: 48)
                 .foregroundColor(.secondary)
             Text("No attachments found")
                 .font(.headline)

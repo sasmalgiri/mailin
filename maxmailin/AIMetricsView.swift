@@ -417,7 +417,7 @@ struct AIMetricsView: View {
 
     private func badge(_ text: String, tint: Color) -> some View {
         Text(text)
-            .font(.system(size: 10, weight: .medium))
+            .scaledFont(size: 10, weight: .medium)
             .foregroundColor(tint)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)

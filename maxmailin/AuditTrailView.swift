@@ -374,7 +374,7 @@ struct AuditTrailView: View {
         VStack(spacing: Spacing.medium) {
             Spacer()
             Image(systemName: "clock.arrow.circlepath")
-                .font(.system(size: 40))
+                .scaledFont(size: 40)
                 .foregroundColor(AppColors.secondary)
             Text("No audit entries yet")
                 .font(Typography.headline)

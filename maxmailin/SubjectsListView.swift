@@ -81,14 +81,14 @@ struct SubjectsListView: View {
             HStack(spacing: Spacing.xSmall) {
                 Image(systemName: "magnifyingglass")
                     .foregroundColor(AppColors.secondary)
-                    .font(.system(size: 11))
+                    .scaledFont(size: 11)
                 TextField("Filter subjects...", text: $searchText)
                     .textFieldStyle(.plain)
                     .font(Typography.caption1)
                 if !searchText.isEmpty {
                     Button { searchText = "" } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .font(.system(size: 10))
+                            .scaledFont(size: 10)
                             .foregroundColor(AppColors.secondary)
                     }
                     .accessibilityLabel("Clear search")
@@ -114,7 +114,7 @@ struct SubjectsListView: View {
                 } label: {
                     HStack(spacing: 3) {
                         Image(systemName: "arrow.up.arrow.down")
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                         Text("Sort")
                             .font(Typography.caption2)
                     }
@@ -157,7 +157,7 @@ struct SubjectsListView: View {
         } label: {
             HStack(spacing: Spacing.xSmall) {
                 Image(systemName: isFiltered ? "envelope.open.fill" : "envelope")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(isFiltered ? AppColors.primary : AppColors.secondary)
                     .frame(width: 14)
                 VStack(alignment: .leading, spacing: 1) {

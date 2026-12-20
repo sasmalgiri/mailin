@@ -70,7 +70,7 @@ struct FeatureTutorialSheet: View {
     private var tutorialHeader: some View {
         HStack {
             Image(systemName: "graduationcap.fill")
-                .font(.system(size: 20))
+                .scaledFont(size: 20)
                 .foregroundColor(AppColors.primary)
             Text(tutorial.title)
                 .font(Typography.title2)
@@ -134,7 +134,7 @@ struct FeatureTutorialSheet: View {
                         .fill(step.color.opacity(0.15))
                         .frame(width: 28, height: 28)
                     Image(systemName: step.icon)
-                        .font(.system(size: 12, weight: .semibold))
+                        .scaledFont(size: 12, weight: .semibold)
                         .foregroundColor(step.color)
                 }
                 Text("Step \(number): \(step.title)")
@@ -151,7 +151,7 @@ struct FeatureTutorialSheet: View {
                     .foregroundColor(AppColors.secondary)
                 HStack(alignment: .top, spacing: 4) {
                     Image(systemName: "lightbulb.min")
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(.readableYellow)
                     Text(step.tip)
                         .font(Typography.caption2)
@@ -173,7 +173,7 @@ struct FeatureTutorialSheet: View {
             ForEach(tutorial.tips) { tip in
                 HStack(alignment: .top, spacing: Spacing.xSmall) {
                     Image(systemName: tip.icon)
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .foregroundColor(AppColors.primary)
                         .frame(width: 16)
                     Text(tip.text)

@@ -29,7 +29,7 @@ struct IMAPConfigView: View {
                 #if os(iOS)
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 22))
+                        .scaledFont(size: 22)
                         .foregroundColor(AppColors.secondary)
                 }
                 .accessibilityLabel("Close")
@@ -148,7 +148,7 @@ struct IMAPConfigView: View {
                     if !errorMessage.isEmpty {
                         HStack(spacing: 4) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 12))
+                                .scaledFont(size: 12)
                             Text(errorMessage)
                                 .font(Typography.caption1)
                         }

@@ -95,7 +95,7 @@ struct WelcomeHubView: View {
             Spacer().frame(height: Spacing.large)
 
             Image(systemName: "envelope.badge.shield.half.filled")
-                .font(.system(size: 56, weight: .light))
+                .scaledFont(size: 56, weight: .light)
                 .foregroundStyle(persona.accentColor.gradient)
                 .shadow(color: persona.accentColor.opacity(0.3), radius: 12, y: 4)
 

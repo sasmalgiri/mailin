@@ -660,7 +660,7 @@ struct EmailAnalyticsView: View {
                         ForEach(hours, id: \.self) { h in
                             Text("\(h)")
                                 #if os(iOS)
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 #else
                                 .font(Typography.caption2)
                                 #endif
@@ -671,7 +671,7 @@ struct EmailAnalyticsView: View {
                         HStack(spacing: 2) {
                             Text(days[day])
                                 #if os(iOS)
-                                .font(.system(size: 9))
+                                .scaledFont(size: 9)
                                 #else
                                 .font(Typography.caption2)
                                 #endif

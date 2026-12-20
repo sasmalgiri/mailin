@@ -193,7 +193,7 @@ struct LegalReviewWorkspaceView: View {
                     .overlay(alignment: .topLeading) {
                         Button { selectedEmailIDs.removeAll() } label: {
                             Label("Back to List", systemImage: "chevron.left")
-                                .font(.system(size: 12, weight: .medium))
+                                .scaledFont(size: 12, weight: .medium)
                         }
                         .buttonStyle(.plain)
                         .padding(8)
@@ -440,8 +440,8 @@ struct LegalReviewWorkspaceView: View {
     private var filterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                Image(systemName: "building.columns").font(.system(size: 10)).foregroundColor(.indigo)
-                Text("Legal Review").font(.system(size: 10, weight: .semibold)).foregroundColor(.indigo)
+                Image(systemName: "building.columns").scaledFont(size: 10).foregroundColor(.indigo)
+                Text("Legal Review").scaledFont(size: 10, weight: .semibold).foregroundColor(.indigo)
                 Divider().frame(height: 14)
 
                 privilegeFilterMenu
@@ -449,13 +449,13 @@ struct LegalReviewWorkspaceView: View {
                 issueTagFilterMenu
 
                 TextField("Search...", text: $filterSearchText)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 140)
 
                 if hasActiveFilters {
                     Button("Clear") { clearFilters() }
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.red)
                         .buttonStyle(.plain)
                 }
@@ -463,15 +463,15 @@ struct LegalReviewWorkspaceView: View {
                 Spacer()
 
                 Text("\(visibleEmails.count)/\(workingSet.count)")
-                    .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                    .scaledFont(size: 10, weight: .semibold, design: .monospaced)
                     .foregroundColor(.secondary)
 
                 Divider().frame(height: 14)
 
                 Button { showPrivilegeLog = true } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "doc.text.magnifyingglass").font(.system(size: 9))
-                        Text("Privilege Log").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "doc.text.magnifyingglass").scaledFont(size: 9)
+                        Text("Privilege Log").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.indigo)
                 }
@@ -479,8 +479,8 @@ struct LegalReviewWorkspaceView: View {
 
                 Button { showPDFExport = true } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "doc.text").font(.system(size: 9))
-                        Text("PDF Report").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "doc.text").scaledFont(size: 9)
+                        Text("PDF Report").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.indigo)
                 }
@@ -488,8 +488,8 @@ struct LegalReviewWorkspaceView: View {
 
                 Button { showDashboard = true } label: {
                     HStack(spacing: 2) {
-                        Image(systemName: "chart.bar").font(.system(size: 9))
-                        Text("Dashboard").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "chart.bar").scaledFont(size: 9)
+                        Text("Dashboard").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.secondary)
                 }
@@ -497,7 +497,7 @@ struct LegalReviewWorkspaceView: View {
 
                 Button { showCodingPanel.toggle() } label: {
                     Image(systemName: showCodingPanel ? "sidebar.trailing" : "sidebar.right")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(showCodingPanel ? .blue : .secondary)
                 }
                 .accessibilityLabel(showCodingPanel ? Text("Hide coding panel") : Text("Show coding panel"))
@@ -579,10 +579,10 @@ struct LegalReviewWorkspaceView: View {
 
     private func filterChip(_ title: String, active: Bool, detail: String?) -> some View {
         HStack(spacing: 2) {
-            Text(title).font(.system(size: 9, weight: active ? .semibold : .regular))
+            Text(title).scaledFont(size: 9, weight: active ? .semibold : .regular)
             if let d = detail {
                 Text(d)
-                    .font(.system(size: 8, weight: .bold))
+                    .scaledFont(size: 8, weight: .bold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 3)
                     .background(Capsule().fill(.indigo))
@@ -659,13 +659,13 @@ struct LegalReviewWorkspaceView: View {
                           ? "exclamationmark.shield.fill" : "checkmark.shield.fill")
                         .foregroundColor(aiSuggestions.values.contains(where: { $0 != .notPrivileged }) ? .readableOrange : .readableGreen)
                     Text(msg)
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .lineLimit(2)
                     Spacer()
                     Button {
                         withAnimation { scanResultMessage = nil }
                     } label: {
-                        Image(systemName: "xmark").font(.system(size: 8, weight: .bold))
+                        Image(systemName: "xmark").scaledFont(size: 8, weight: .bold)
                     }
                     .accessibilityLabel("Dismiss")
                     .buttonStyle(.plain)
@@ -723,7 +723,7 @@ struct LegalReviewWorkspaceView: View {
         HStack(spacing: Spacing.xSmall) {
             if selectedEmailIDs.count > 1 {
                 Text("\(selectedEmailIDs.count) selected")
-                    .font(.system(size: 10, weight: .semibold))
+                    .scaledFont(size: 10, weight: .semibold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Color.indigo).cornerRadius(3)
@@ -733,8 +733,8 @@ struct LegalReviewWorkspaceView: View {
                         for id in selectedEmailIDs { privilegeAssignments[id] = priv }
                     } label: {
                         HStack(spacing: 2) {
-                            Image(systemName: priv.icon).font(.system(size: 9))
-                            Text(LocalizedStringKey(priv.rawValue)).font(.system(size: 8))
+                            Image(systemName: priv.icon).scaledFont(size: 9)
+                            Text(LocalizedStringKey(priv.rawValue)).scaledFont(size: 8)
                         }
                         .foregroundColor(priv.color)
                     }
@@ -754,9 +754,9 @@ struct LegalReviewWorkspaceView: View {
                     if isRunningAIScan {
                         ProgressView().controlSize(.mini)
                     } else {
-                        Image(systemName: "sparkles").font(.system(size: 9))
+                        Image(systemName: "sparkles").scaledFont(size: 9)
                     }
-                    Text("AI Privilege Scan").font(.system(size: 9, weight: .medium))
+                    Text("AI Privilege Scan").scaledFont(size: 9, weight: .medium)
                 }
                 .foregroundColor(.purple)
             }
@@ -770,8 +770,8 @@ struct LegalReviewWorkspaceView: View {
 
     private var keyboardLegend: some View {
         HStack(spacing: 6) {
-            Image(systemName: "keyboard").font(.system(size: 9)).foregroundColor(.secondary)
-            Text("Quick Tag:").font(.system(size: 8)).foregroundColor(.secondary)
+            Image(systemName: "keyboard").scaledFont(size: 9).foregroundColor(.secondary)
+            Text("Quick Tag:").scaledFont(size: 8).foregroundColor(.secondary)
             legalKeyBadge("1", label: String(localized: "Attorney-Client"), color: .orange)
             legalKeyBadge("2", label: String(localized: "Work Product"), color: .blue)
             legalKeyBadge("3", label: String(localized: "Joint Defense"), color: .purple)
@@ -784,11 +784,11 @@ struct LegalReviewWorkspaceView: View {
     private func legalKeyBadge(_ key: String, label: String, color: Color) -> some View {
         HStack(spacing: 2) {
             Text(key)
-                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                .scaledFont(size: 8, weight: .bold, design: .monospaced)
                 .frame(width: 12, height: 12)
                 .background(color.opacity(0.15))
                 .cornerRadius(2)
-            Text(label).font(.system(size: 7))
+            Text(label).scaledFont(size: 7)
         }
         .foregroundColor(color)
     }
@@ -805,7 +805,7 @@ struct LegalReviewWorkspaceView: View {
             sortableHeader("DATE", key: .date, width: 80, alignment: .trailing)
             Text("BATES").frame(width: 80, alignment: .trailing)
         }
-        .font(.system(size: 9, weight: .semibold))
+        .scaledFont(size: 9, weight: .semibold)
         .foregroundColor(.secondary)
         .textCase(.uppercase)
         .padding(.horizontal, Spacing.xSmall).padding(.vertical, 4)
@@ -821,7 +821,7 @@ struct LegalReviewWorkspaceView: View {
                 Text(title)
                 if sortKey == key {
                     Image(systemName: sortAscending ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 7, weight: .bold))
+                        .scaledFont(size: 7, weight: .bold)
                 }
             }
             .frame(width: width, alignment: alignment)
@@ -839,42 +839,42 @@ struct LegalReviewWorkspaceView: View {
 
         return HStack(spacing: 0) {
             HStack(spacing: 3) {
-                Image(systemName: priv.icon).font(.system(size: 9)).foregroundColor(priv.color)
+                Image(systemName: priv.icon).scaledFont(size: 9).foregroundColor(priv.color)
                 Text(priv == .unreviewed ? "—" : priv.rawValue)
-                    .font(.system(size: 9, weight: priv == .unreviewed ? .regular : .semibold))
+                    .scaledFont(size: 9, weight: priv == .unreviewed ? .regular : .semibold)
                     .foregroundColor(priv.color)
             }
             .frame(width: 110, alignment: .leading)
 
             Text(resp == .unreviewed ? "—" : resp.rawValue)
-                .font(.system(size: 9, weight: resp == .unreviewed ? .regular : .medium))
+                .scaledFont(size: 9, weight: resp == .unreviewed ? .regular : .medium)
                 .foregroundColor(resp.color)
                 .frame(width: 95, alignment: .leading)
 
             if issues.isEmpty {
-                Text("—").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("—").scaledFont(size: 9).foregroundColor(.secondary)
                     .frame(width: 80, alignment: .leading)
             } else {
                 Text("\(issues.count)")
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(size: 9, weight: .bold)
                     .foregroundColor(.white)
                     .padding(.horizontal, 4)
                     .background(Capsule().fill(.indigo))
                     .frame(width: 80, alignment: .leading)
             }
 
-            Text(from).font(.system(size: 10)).lineLimit(1).frame(width: 130, alignment: .leading).padding(.leading, 4)
-            Text(subject).font(.system(size: 10)).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+            Text(from).scaledFont(size: 10).lineLimit(1).frame(width: 130, alignment: .leading).padding(.leading, 4)
+            Text(subject).scaledFont(size: 10).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
 
             Text(ForensicReviewView.formatDate(email.headers["Date"]))
-                .font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                .scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                 .frame(width: 80, alignment: .trailing)
 
             if let bates {
-                Text(bates).font(.system(size: 9, weight: .medium, design: .monospaced)).foregroundColor(.purple)
+                Text(bates).scaledFont(size: 9, weight: .medium, design: .monospaced).foregroundColor(.purple)
                     .frame(width: 80, alignment: .trailing).lineLimit(1)
             } else {
-                Text("—").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                Text("—").scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                     .frame(width: 80, alignment: .trailing)
             }
         }
@@ -901,10 +901,10 @@ struct LegalReviewWorkspaceView: View {
             Divider()
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("From: \(email.headers["From"] ?? "")").font(.system(size: 10, weight: .medium))
-                    Text("To: \(email.headers["To"] ?? "")").font(.system(size: 10))
+                    Text("From: \(email.headers["From"] ?? "")").scaledFont(size: 10, weight: .medium)
+                    Text("To: \(email.headers["To"] ?? "")").scaledFont(size: 10)
                     if let cc = email.headers["Cc"], !cc.isEmpty {
-                        Text("Cc: \(cc)").font(.system(size: 10)).foregroundColor(.secondary)
+                        Text("Cc: \(cc)").scaledFont(size: 10).foregroundColor(.secondary)
                     }
                 }
                 Spacer()
@@ -916,7 +916,7 @@ struct LegalReviewWorkspaceView: View {
             }
             Divider()
             Text(String(email.plainBody.prefix(800)))
-                .font(.system(size: 10))
+                .scaledFont(size: 10)
                 .foregroundColor(.secondary)
                 .lineLimit(12)
                 .fixedSize(horizontal: false, vertical: true)
@@ -969,27 +969,27 @@ struct LegalReviewWorkspaceView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Image(systemName: "building.columns").foregroundColor(.indigo)
-                Text("Privilege Coding").font(.system(size: 11, weight: .semibold))
+                Text("Privilege Coding").scaledFont(size: 11, weight: .semibold)
                 Spacer()
                 if let bates = batesManager.getBatesNumber(for: email.id) {
-                    Text(bates).font(.system(size: 10, weight: .medium, design: .monospaced)).foregroundColor(.purple)
+                    Text(bates).scaledFont(size: 10, weight: .medium, design: .monospaced).foregroundColor(.purple)
                 }
             }
             Text(email.headers["Subject"] ?? "(No Subject)")
-                .font(.system(size: 11, weight: .medium))
+                .scaledFont(size: 11, weight: .medium)
                 .lineLimit(2)
             HStack(spacing: 8) {
                 Text("From: \(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")")
-                    .font(.system(size: 10)).foregroundColor(.secondary)
+                    .scaledFont(size: 10).foregroundColor(.secondary)
                 Text(email.headers["Date"] ?? "")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
     }
 
     private func privilegeSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Privilege Designation — Is this email legally protected?").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Privilege Designation — Is this email legally protected?").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Classify whether this email is protected from disclosure. Attorney-Client = between lawyer and client. Work Product = prepared for litigation. Joint Defense = shared between allied legal teams.")
             let currentPriv = privilegeAssignments[email.id] ?? .unreviewed
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 4) {
@@ -998,8 +998,8 @@ struct LegalReviewWorkspaceView: View {
                         privilegeAssignments[email.id] = priv
                     } label: {
                         HStack(spacing: 3) {
-                            Image(systemName: priv.icon).font(.system(size: 10))
-                            Text(LocalizedStringKey(priv.rawValue)).font(.system(size: 9, weight: currentPriv == priv ? .bold : .regular))
+                            Image(systemName: priv.icon).scaledFont(size: 10)
+                            Text(LocalizedStringKey(priv.rawValue)).scaledFont(size: 9, weight: currentPriv == priv ? .bold : .regular)
                         }
                         .foregroundColor(currentPriv == priv ? .white : priv.color)
                         .frame(maxWidth: .infinity)
@@ -1020,8 +1020,8 @@ struct LegalReviewWorkspaceView: View {
                     auditTrail.append((Date(), email.id, "Privilege", old.rawValue, "Cleared"))
                 } label: {
                     HStack(spacing: 3) {
-                        Image(systemName: "xmark.circle").font(.system(size: 10))
-                        Text("Clear Designation").font(.system(size: 9, weight: .medium))
+                        Image(systemName: "xmark.circle").scaledFont(size: 10)
+                        Text("Clear Designation").scaledFont(size: 9, weight: .medium)
                     }
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity)
@@ -1039,7 +1039,7 @@ struct LegalReviewWorkspaceView: View {
 
     private func responsivenessSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Responsiveness — Is this email relevant to the case?").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Responsiveness — Is this email relevant to the case?").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Mark whether this document relates to the legal matter at hand. Responsive = relevant. Not Responsive = unrelated. Partially = contains some relevant content.")
             let currentResp = responsivenessAssignments[email.id] ?? .unreviewed
             HStack(spacing: 4) {
@@ -1048,7 +1048,7 @@ struct LegalReviewWorkspaceView: View {
                         responsivenessAssignments[email.id] = resp
                     } label: {
                         Text(LocalizedStringKey(resp.rawValue))
-                            .font(.system(size: 9, weight: currentResp == resp ? .bold : .regular))
+                            .scaledFont(size: 9, weight: currentResp == resp ? .bold : .regular)
                             .foregroundColor(currentResp == resp ? .white : resp.color)
                             .padding(.horizontal, 6).padding(.vertical, 4)
                             .background(
@@ -1064,7 +1064,7 @@ struct LegalReviewWorkspaceView: View {
 
     private func issueTagSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Issue Tags — Categorize by topic").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Issue Tags — Categorize by topic").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Tag this email with the legal issues or topics it relates to. You can select multiple tags and create your own custom tags.")
             let current = issueTagAssignments[email.id] ?? []
 
@@ -1074,7 +1074,7 @@ struct LegalReviewWorkspaceView: View {
                     ForEach(current.sorted(), id: \.self) { tag in
                         HStack(spacing: 2) {
                             Text(tag)
-                                .font(.system(size: 9, weight: .bold))
+                                .scaledFont(size: 9, weight: .bold)
                                 .foregroundColor(.white)
                             Button {
                                 var tags = issueTagAssignments[email.id] ?? []
@@ -1082,7 +1082,7 @@ struct LegalReviewWorkspaceView: View {
                                 issueTagAssignments[email.id] = tags
                             } label: {
                                 Image(systemName: "xmark.circle.fill")
-                                    .font(.system(size: 9))
+                                    .scaledFont(size: 9)
                                     .foregroundColor(.white.opacity(0.8))
                             }
                             .accessibilityLabel("Remove \"\(tag)\" tag from this email")
@@ -1101,8 +1101,8 @@ struct LegalReviewWorkspaceView: View {
                             issueTagAssignments[email.id] = []
                         } label: {
                             HStack(spacing: 2) {
-                                Image(systemName: "xmark.circle").font(.system(size: 9))
-                                Text("Clear All").font(.system(size: 9, weight: .medium))
+                                Image(systemName: "xmark.circle").scaledFont(size: 9)
+                                Text("Clear All").scaledFont(size: 9, weight: .medium)
                             }
                             .foregroundColor(.secondary)
                             .padding(.horizontal, 6).padding(.vertical, 3)
@@ -1126,7 +1126,7 @@ struct LegalReviewWorkspaceView: View {
                         issueTagAssignments[email.id] = tags
                     } label: {
                         Text(tag)
-                            .font(.system(size: 9, weight: current.contains(tag) ? .bold : .regular))
+                            .scaledFont(size: 9, weight: current.contains(tag) ? .bold : .regular)
                             .foregroundColor(current.contains(tag) ? .white : .indigo)
                             .padding(.horizontal, 6).padding(.vertical, 3)
                             .background(
@@ -1151,7 +1151,7 @@ struct LegalReviewWorkspaceView: View {
 
             HStack(spacing: 4) {
                 TextField("New issue tag...", text: $newIssueTag)
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .textFieldStyle(.roundedBorder)
                 Button {
                     if !newIssueTag.isEmpty && !definedIssueTags.contains(newIssueTag) {
@@ -1159,7 +1159,7 @@ struct LegalReviewWorkspaceView: View {
                         newIssueTag = ""
                     }
                 } label: {
-                    Image(systemName: "plus.circle.fill").font(.system(size: 12)).foregroundColor(.indigo)
+                    Image(systemName: "plus.circle.fill").scaledFont(size: 12).foregroundColor(.indigo)
                 }
                 .accessibilityLabel("Add issue tag")
                 .buttonStyle(.plain)
@@ -1170,13 +1170,13 @@ struct LegalReviewWorkspaceView: View {
 
     private func notesSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Reviewer Notes").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Reviewer Notes").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Type your observations or reasoning about this document. Notes are saved automatically.")
             TextEditor(text: Binding(
                 get: { legalNotes[email.id] ?? "" },
                 set: { legalNotes[email.id] = $0 }
             ))
-            .font(.system(size: 10))
+            .scaledFont(size: 10)
             .frame(minHeight: 60, maxHeight: 100)
             .overlay(
                 RoundedRectangle(cornerRadius: 4)
@@ -1187,30 +1187,30 @@ struct LegalReviewWorkspaceView: View {
 
     private func privilegeIndicators(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Auto-Detected Indicators").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Auto-Detected Indicators").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("The app automatically scanned this email and found these potential privilege signals — use them as hints when deciding the designation")
 
             if let flags = forensicManager.privilegeFlags[email.id], !flags.isEmpty {
                 ForEach(flags, id: \.self) { flag in
                     HStack(spacing: 4) {
-                        Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 8)).foregroundColor(.readableOrange)
-                        Text(flag).font(.system(size: 9)).foregroundColor(.readableOrange)
+                        Image(systemName: "exclamationmark.triangle.fill").scaledFont(size: 8).foregroundColor(.readableOrange)
+                        Text(flag).scaledFont(size: 9).foregroundColor(.readableOrange)
                     }
                 }
             } else {
                 Text("No privilege indicators detected")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             }
 
             let legalTerms = detectLegalTerms(in: email)
             if !legalTerms.isEmpty {
                 Divider()
-                Text("Legal Terms Found").font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
+                Text("Legal Terms Found").scaledFont(size: 9, weight: .semibold).foregroundColor(.secondary)
                     .help("Legal keywords automatically detected in this email — these may indicate privilege, litigation relevance, or compliance issues")
                 FlowLayout(spacing: 3) {
                     ForEach(legalTerms, id: \.self) { term in
                         Text(term)
-                            .font(.system(size: 8, weight: .medium))
+                            .scaledFont(size: 8, weight: .medium)
                             .foregroundColor(.indigo)
                             .padding(.horizontal, 4).padding(.vertical, 2)
                             .background(Color.indigo.opacity(0.1)).cornerRadius(3)
@@ -1231,12 +1231,12 @@ struct LegalReviewWorkspaceView: View {
             if !legalFindings.isEmpty {
                 HStack(spacing: 8) {
                     Image(systemName: "building.columns.fill")
-                        .font(.system(size: 11)).foregroundColor(.indigo)
+                        .scaledFont(size: 11).foregroundColor(.indigo)
                     Text("\(legalFindings.count) legal/compliance findings")
-                        .font(.system(size: 10, weight: .semibold)).foregroundColor(.indigo)
+                        .scaledFont(size: 10, weight: .semibold).foregroundColor(.indigo)
                     Spacer()
                     Text(legalFindings.first?.title ?? "")
-                        .font(.system(size: 9)).foregroundColor(.indigo.opacity(0.8)).lineLimit(1)
+                        .scaledFont(size: 9).foregroundColor(.indigo.opacity(0.8)).lineLimit(1)
                 }
                 .padding(.horizontal, 10).padding(.vertical, 5)
                 .background(Color.indigo.opacity(0.08))
@@ -1249,8 +1249,8 @@ struct LegalReviewWorkspaceView: View {
     private func aiPrivilegeSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: "sparkles").font(.system(size: 9)).foregroundColor(.purple)
-                Text("AI Privilege Analysis").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Image(systemName: "sparkles").scaledFont(size: 9).foregroundColor(.purple)
+                Text("AI Privilege Analysis").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 Spacer()
                 if isGeneratingPrivilege {
                     ProgressView().controlSize(.small)
@@ -1258,14 +1258,14 @@ struct LegalReviewWorkspaceView: View {
                     Button("Analyze") {
                         generatePrivilegeNarrative(for: email)
                     }
-                    .font(.system(size: 8, weight: .medium))
+                    .scaledFont(size: 8, weight: .medium)
                     .foregroundColor(.purple)
                     .buttonStyle(.plain)
                 }
             }
             if !aiPrivilegeNarrative.isEmpty {
                 Text(aiPrivilegeNarrative)
-                    .font(.system(size: 9))
+                    .scaledFont(size: 9)
                     .foregroundColor(.secondary)
                     .lineLimit(6)
                     .textSelection(.enabled)
@@ -1326,7 +1326,7 @@ struct LegalReviewWorkspaceView: View {
                     Text(legalExportStatus).foregroundColor(.secondary).padding(.top, 4)
                 }
             }
-            .font(.system(size: 12))
+            .scaledFont(size: 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
         }
@@ -1341,25 +1341,25 @@ struct LegalReviewWorkspaceView: View {
     private func piiWarningSection(_ email: MBOXParser.RawEmail) -> some View {
         let emailPII = piiFindings.filter { $0.emailID == email.id }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Personal Information (PII) Detection").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Personal Information (PII) Detection").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Personally Identifiable Information found in this email — names, phone numbers, addresses, SSNs, etc. that may need redaction before production")
             if emailPII.isEmpty {
                 HStack(spacing: 4) {
-                    Image(systemName: "checkmark.shield").font(.system(size: 9)).foregroundColor(.readableGreen)
-                    Text("No PII detected").font(.system(size: 9)).foregroundColor(.readableGreen)
+                    Image(systemName: "checkmark.shield").scaledFont(size: 9).foregroundColor(.readableGreen)
+                    Text("No PII detected").scaledFont(size: 9).foregroundColor(.readableGreen)
                 }
             } else {
                 ForEach(emailPII) { finding in
                     HStack(spacing: 4) {
-                        Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 8))
+                        Image(systemName: "exclamationmark.triangle.fill").scaledFont(size: 8)
                             .foregroundColor(finding.contextualRiskScore > 7 ? .red : .readableOrange)
-                        Text(LocalizedStringKey(finding.type.rawValue)).font(.system(size: 9, weight: .semibold))
+                        Text(LocalizedStringKey(finding.type.rawValue)).scaledFont(size: 9, weight: .semibold)
                             .foregroundColor(finding.contextualRiskScore > 7 ? .red : .readableOrange)
                         Text(finding.value.prefix(20) + (finding.value.count > 20 ? "..." : ""))
-                            .font(.system(size: 8, design: .monospaced)).foregroundColor(.secondary)
+                            .scaledFont(size: 8, design: .monospaced).foregroundColor(.secondary)
                         Spacer()
                         Text("Risk: \(String(format: "%.1f", finding.contextualRiskScore))/10")
-                            .font(.system(size: 8, weight: .bold)).foregroundColor(.red)
+                            .scaledFont(size: 8, weight: .bold).foregroundColor(.red)
                             .help("Contextual PII risk score from 0 to 10 — higher values indicate greater exposure risk")
                     }
                     .padding(3)
@@ -1380,29 +1380,29 @@ struct LegalReviewWorkspaceView: View {
         let personNeighbors = neighbors.filter { $0.type == .person }
 
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Relationship Cross-Reference").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Relationship Cross-Reference").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Shows this sender's connections to other people and organizations found across all emails — helps identify hidden relationships")
             if neighbors.isEmpty {
-                Text("No KG data for this sender").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("No KG data for this sender").scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 if !orgNeighbors.isEmpty {
                     HStack(spacing: 4) {
-                        Image(systemName: "building.2").font(.system(size: 8)).foregroundColor(.readableOrange)
-                        Text("Orgs:").font(.system(size: 9, weight: .medium)).foregroundColor(.readableOrange)
+                        Image(systemName: "building.2").scaledFont(size: 8).foregroundColor(.readableOrange)
+                        Text("Orgs:").scaledFont(size: 9, weight: .medium).foregroundColor(.readableOrange)
                         Text(orgNeighbors.map(\.label).joined(separator: ", "))
-                            .font(.system(size: 9)).foregroundColor(.secondary).lineLimit(2)
+                            .scaledFont(size: 9).foregroundColor(.secondary).lineLimit(2)
                     }
                 }
                 if !personNeighbors.isEmpty {
                     HStack(spacing: 4) {
-                        Image(systemName: "person.2").font(.system(size: 8)).foregroundColor(.blue)
-                        Text("Connected:").font(.system(size: 9, weight: .medium)).foregroundColor(.blue)
+                        Image(systemName: "person.2").scaledFont(size: 8).foregroundColor(.blue)
+                        Text("Connected:").scaledFont(size: 9, weight: .medium).foregroundColor(.blue)
                         Text(personNeighbors.prefix(5).map(\.label).joined(separator: ", "))
-                            .font(.system(size: 9)).foregroundColor(.secondary).lineLimit(2)
+                            .scaledFont(size: 9).foregroundColor(.secondary).lineLimit(2)
                     }
                 }
                 Text("\(neighbors.count) total connections")
-                    .font(.system(size: 8)).foregroundColor(.readableCyan)
+                    .scaledFont(size: 8).foregroundColor(.readableCyan)
             }
         }
         .padding(8)
@@ -1422,16 +1422,16 @@ struct LegalReviewWorkspaceView: View {
     private func anomalyBadgeSection(_ email: MBOXParser.RawEmail) -> some View {
         let emailAnomalies = anomalies.filter { $0.affectedEmails.contains(email.id) }
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Anomalies Detected").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Anomalies Detected").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Unusual patterns found in this email — unexpected sending times, format changes, or behavior that differs from the norm")
             if emailAnomalies.isEmpty {
-                Text("No anomalies for this email").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("No anomalies for this email").scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 FlowLayout(spacing: 4) {
                     ForEach(emailAnomalies) { anomaly in
                         HStack(spacing: 3) {
-                            Image(systemName: anomaly.type.icon).font(.system(size: 7))
-                            Text(LocalizedStringKey(anomaly.type.rawValue)).font(.system(size: 8, weight: .medium))
+                            Image(systemName: anomaly.type.icon).scaledFont(size: 7)
+                            Text(LocalizedStringKey(anomaly.type.rawValue)).scaledFont(size: 8, weight: .medium)
                         }
                         .foregroundColor(anomaly.severity > 0.7 ? .red : anomaly.severity > 0.4 ? .readableOrange : .readableYellow)
                         .padding(.horizontal, 5).padding(.vertical, 2)
@@ -1445,24 +1445,24 @@ struct LegalReviewWorkspaceView: View {
 
     private func metadataSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Email Headers (Metadata)").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Text("Email Headers (Metadata)").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 .help("Technical details about how the email was sent, routed, and delivered — useful for verifying authenticity")
             if let custodian = custodianManager.custodian(for: email.id) {
                 HStack {
-                    Text("Custodian:").font(.system(size: 10)).foregroundColor(.secondary)
-                    Text(custodian).font(.system(size: 10, weight: .medium))
+                    Text("Custodian:").scaledFont(size: 10).foregroundColor(.secondary)
+                    Text(custodian).scaledFont(size: 10, weight: .medium)
                 }
             }
             if custodianManager.isUnderLegalHold(email.id) {
                 HStack(spacing: 3) {
-                    Image(systemName: "lock.shield.fill").font(.system(size: 9)).foregroundColor(.readableOrange)
-                    Text("Under Legal Hold").font(.system(size: 10, weight: .medium)).foregroundColor(.readableOrange)
+                    Image(systemName: "lock.shield.fill").scaledFont(size: 9).foregroundColor(.readableOrange)
+                    Text("Under Legal Hold").scaledFont(size: 10, weight: .medium).foregroundColor(.readableOrange)
                 }
             }
             legalHoldBadge(email)
             HStack {
-                Text("Attachments:").font(.system(size: 10)).foregroundColor(.secondary)
-                Text("\(email.attachments.count)").font(.system(size: 10, weight: .medium))
+                Text("Attachments:").scaledFont(size: 10).foregroundColor(.secondary)
+                Text("\(email.attachments.count)").scaledFont(size: 10, weight: .medium)
             }
         }
     }
@@ -1473,13 +1473,13 @@ struct LegalReviewWorkspaceView: View {
         let classification = privilegeClassifications.first { $0.id == email.id }
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
-                Image(systemName: "brain").font(.system(size: 9)).foregroundColor(.readableTeal)
-                Text("AI Privilege Prediction").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Image(systemName: "brain").scaledFont(size: 9).foregroundColor(.readableTeal)
+                Text("AI Privilege Prediction").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     .help("The app's AI analyzed this email and predicts whether it's privileged — use this as a suggestion, but always verify with your own judgment")
                 Spacer()
                 if let cls = classification {
                     Text(LocalizedStringKey(cls.confidenceLevel.rawValue))
-                        .font(.system(size: 8, weight: .bold))
+                        .scaledFont(size: 8, weight: .bold)
                         .foregroundColor(cls.confidenceLevel == .high ? .readableGreen : cls.confidenceLevel == .medium ? .readableOrange : .red)
                         .padding(.horizontal, 5).padding(.vertical, 2)
                         .background((cls.confidenceLevel == .high ? Color.green : cls.confidenceLevel == .medium ? .orange : .red).opacity(0.1))
@@ -1491,10 +1491,10 @@ struct LegalReviewWorkspaceView: View {
                 HStack(spacing: 6) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(LocalizedStringKey(cls.classification.rawValue))
-                            .font(.system(size: 11, weight: .semibold))
+                            .scaledFont(size: 11, weight: .semibold)
                             .foregroundColor(privilegeTypeColor(cls.classification))
                         Text("Privilege Score: \(String(format: "%.0f%%", cls.score * 100))")
-                            .font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                            .scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                             .help("ML-computed privilege likelihood — percentage confidence that this email falls under the indicated privilege category")
                     }
                     Spacer()
@@ -1505,7 +1505,7 @@ struct LegalReviewWorkspaceView: View {
                         auditTrail.append((Date(), email.id, "Privilege", old.rawValue, mapped.rawValue))
                     } label: {
                         Text("Accept")
-                            .font(.system(size: 9, weight: .semibold))
+                            .scaledFont(size: 9, weight: .semibold)
                             .readableText(on: Color.teal)
                             .padding(.horizontal, 8).padding(.vertical, 3)
                             .background(Capsule().fill(.teal))
@@ -1519,14 +1519,14 @@ struct LegalReviewWorkspaceView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(cls.reasons.prefix(4), id: \.self) { reason in
                             HStack(spacing: 3) {
-                                Image(systemName: "arrow.right.circle.fill").font(.system(size: 7)).foregroundColor(.readableTeal)
-                                Text(reason).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1)
+                                Image(systemName: "arrow.right.circle.fill").scaledFont(size: 7).foregroundColor(.readableTeal)
+                                Text(reason).scaledFont(size: 8).foregroundColor(.secondary).lineLimit(1)
                             }
                         }
                     }
                 }
             } else {
-                Text("No classification available").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("No classification available").scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
         .padding(8)
@@ -1539,19 +1539,19 @@ struct LegalReviewWorkspaceView: View {
         if let hold = legalHoldDetections.first(where: { $0.id == email.id }) {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 4) {
-                    Image(systemName: "exclamationmark.lock.fill").font(.system(size: 9))
+                    Image(systemName: "exclamationmark.lock.fill").scaledFont(size: 9)
                         .foregroundColor(hold.severity > 0.85 ? .red : .readableOrange)
                     Text(LocalizedStringKey(hold.holdType.rawValue))
-                        .font(.system(size: 10, weight: .semibold))
+                        .scaledFont(size: 10, weight: .semibold)
                         .foregroundColor(hold.severity > 0.85 ? .red : .readableOrange)
                     Spacer()
                     Text("Severity: \(String(format: "%.0f%%", hold.severity * 100))")
-                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                        .scaledFont(size: 8, weight: .bold, design: .monospaced)
                         .foregroundColor(hold.severity > 0.85 ? .red : .readableOrange)
                         .help("Legal hold severity — higher percentages indicate stronger hold obligation signals")
                 }
                 Text(hold.snippet)
-                    .font(.system(size: 8))
+                    .scaledFont(size: 8)
                     .foregroundColor(.secondary)
                     .lineLimit(2)
             }
@@ -1566,36 +1566,36 @@ struct LegalReviewWorkspaceView: View {
         let custodian = custodianAnalyses.first { $0.email == senderAddr }
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Image(systemName: "person.text.rectangle").font(.system(size: 9)).foregroundColor(.indigo)
-                Text("Custodian Insights").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Image(systemName: "person.text.rectangle").scaledFont(size: 9).foregroundColor(.indigo)
+                Text("Custodian Insights").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     .help("A custodian is the person responsible for these documents. This section shows their communication patterns, key contacts, and legal topics.")
             }
             if let c = custodian {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack {
-                        Text(c.name).font(.system(size: 10, weight: .medium))
+                        Text(c.name).scaledFont(size: 10, weight: .medium)
                         Spacer()
-                        Text("\(c.emailCount) emails").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                        Text("\(c.emailCount) emails").scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                     }
                     HStack(spacing: 8) {
                         HStack(spacing: 2) {
-                            Text("Privileged:").font(.system(size: 9)).foregroundColor(.secondary)
-                            Text("\(c.privilegedCount)").font(.system(size: 9, weight: .bold)).foregroundColor(.readableOrange)
+                            Text("Privileged:").scaledFont(size: 9).foregroundColor(.secondary)
+                            Text("\(c.privilegedCount)").scaledFont(size: 9, weight: .bold).foregroundColor(.readableOrange)
                         }
                         HStack(spacing: 2) {
-                            Text("Privilege Rate:").font(.system(size: 9)).foregroundColor(.secondary)
+                            Text("Privilege Rate:").scaledFont(size: 9).foregroundColor(.secondary)
                             Text(String(format: "%.0f%%", c.privilegeRate * 100))
-                                .font(.system(size: 9, weight: .bold))
+                                .scaledFont(size: 9, weight: .bold)
                                 .foregroundColor(c.privilegeRate > 0.5 ? .red : c.privilegeRate > 0.2 ? .readableOrange : .readableGreen)
                                 .help("Percentage of this custodian's emails that contain privilege indicators")
                         }
                     }
                     if !c.topCorrespondents.isEmpty {
-                        Text("Top Correspondents").font(.system(size: 9, weight: .medium)).foregroundColor(.secondary)
+                        Text("Top Correspondents").scaledFont(size: 9, weight: .medium).foregroundColor(.secondary)
                         FlowLayout(spacing: 3) {
                             ForEach(c.topCorrespondents.prefix(4), id: \.name) { corr in
                                 Text("\(corr.name) (\(corr.count))")
-                                    .font(.system(size: 8))
+                                    .scaledFont(size: 8)
                                     .foregroundColor(.indigo)
                                     .padding(.horizontal, 4).padding(.vertical, 2)
                                     .background(Color.indigo.opacity(0.08))
@@ -1604,11 +1604,11 @@ struct LegalReviewWorkspaceView: View {
                         }
                     }
                     if !c.legalTopics.isEmpty {
-                        Text("Legal Topics").font(.system(size: 9, weight: .medium)).foregroundColor(.secondary)
+                        Text("Legal Topics").scaledFont(size: 9, weight: .medium).foregroundColor(.secondary)
                         FlowLayout(spacing: 3) {
                             ForEach(c.legalTopics.prefix(6), id: \.self) { topic in
                                 Text(topic)
-                                    .font(.system(size: 8))
+                                    .scaledFont(size: 8)
                                     .foregroundColor(.purple)
                                     .padding(.horizontal, 4).padding(.vertical, 2)
                                     .background(Color.purple.opacity(0.08))
@@ -1621,7 +1621,7 @@ struct LegalReviewWorkspaceView: View {
                 .background(Color.indigo.opacity(0.04))
                 .cornerRadius(4)
             } else {
-                Text("No custodian data for this sender").font(.system(size: 9)).foregroundColor(.secondary)
+                Text("No custodian data for this sender").scaledFont(size: 9).foregroundColor(.secondary)
             }
         }
         .padding(8)
@@ -1656,7 +1656,7 @@ struct LegalReviewWorkspaceView: View {
     private func aiSuggestionSection(_ email: MBOXParser.RawEmail) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("AI Suggestion").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("AI Suggestion").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 Spacer()
                 if isRunningAIScan {
                     ProgressView().controlSize(.mini)
@@ -1665,9 +1665,9 @@ struct LegalReviewWorkspaceView: View {
 
             if let suggestion = aiSuggestions[email.id] {
                 HStack(spacing: 6) {
-                    Image(systemName: "sparkles").font(.system(size: 10)).foregroundColor(.purple)
+                    Image(systemName: "sparkles").scaledFont(size: 10).foregroundColor(.purple)
                     Text("Suggested: **\(suggestion.rawValue)**")
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                     Spacer()
                     Button {
                         let old = privilegeAssignments[email.id] ?? .unreviewed
@@ -1675,7 +1675,7 @@ struct LegalReviewWorkspaceView: View {
                         auditTrail.append((Date(), email.id, "Privilege", old.rawValue, suggestion.rawValue))
                     } label: {
                         Text("Apply")
-                            .font(.system(size: 9, weight: .semibold))
+                            .scaledFont(size: 9, weight: .semibold)
                             .foregroundColor(.white)
                             .padding(.horizontal, 8).padding(.vertical, 3)
                             .background(Capsule().fill(.purple))
@@ -1691,15 +1691,15 @@ struct LegalReviewWorkspaceView: View {
                 let reason = aiSuggestionReason(for: email)
                 if !reason.isEmpty {
                     Text(reason)
-                        .font(.system(size: 9))
+                        .scaledFont(size: 9)
                         .foregroundColor(.secondary)
                         .padding(.horizontal, 6)
                 }
             } else {
                 HStack(spacing: 4) {
-                    Image(systemName: "sparkles").font(.system(size: 9)).foregroundColor(.secondary)
+                    Image(systemName: "sparkles").scaledFont(size: 9).foregroundColor(.secondary)
                     Text("Run AI Scan to get suggestions")
-                        .font(.system(size: 9)).foregroundColor(.secondary)
+                        .scaledFont(size: 9).foregroundColor(.secondary)
                 }
             }
         }
@@ -1726,29 +1726,29 @@ struct LegalReviewWorkspaceView: View {
 
         return VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Audit Trail — Change History").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("Audit Trail — Change History").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                     .help("A log of every change made to this document's classification — who changed what and when, for legal defensibility")
                 Spacer()
                 if !emailAudit.isEmpty {
                     Text("\(emailAudit.count) change\(emailAudit.count == 1 ? "" : "s")")
-                        .font(.system(size: 9, weight: .medium, design: .monospaced))
+                        .scaledFont(size: 9, weight: .medium, design: .monospaced)
                         .foregroundColor(.indigo)
                 }
             }
 
             if emailAudit.isEmpty {
                 Text("No changes recorded yet")
-                    .font(.system(size: 9)).foregroundColor(.secondary)
+                    .scaledFont(size: 9).foregroundColor(.secondary)
             } else {
                 ForEach(Array(emailAudit.suffix(5).reversed().enumerated()), id: \.offset) { _, entry in
                     HStack(spacing: 4) {
-                        Image(systemName: "pencil.circle").font(.system(size: 8)).foregroundColor(.indigo)
-                        Text(entry.field).font(.system(size: 9, weight: .medium))
-                        Text(entry.oldValue).font(.system(size: 8)).foregroundColor(.red).strikethrough()
-                        Image(systemName: "arrow.right").font(.system(size: 7)).foregroundColor(.secondary)
-                        Text(entry.newValue).font(.system(size: 8, weight: .semibold)).foregroundColor(.readableGreen)
+                        Image(systemName: "pencil.circle").scaledFont(size: 8).foregroundColor(.indigo)
+                        Text(entry.field).scaledFont(size: 9, weight: .medium)
+                        Text(entry.oldValue).scaledFont(size: 8).foregroundColor(.red).strikethrough()
+                        Image(systemName: "arrow.right").scaledFont(size: 7).foregroundColor(.secondary)
+                        Text(entry.newValue).scaledFont(size: 8, weight: .semibold).foregroundColor(.readableGreen)
                         Spacer()
-                        Text(entry.date, style: .time).font(.system(size: 7)).foregroundColor(.secondary)
+                        Text(entry.date, style: .time).scaledFont(size: 7).foregroundColor(.secondary)
                     }
                 }
             }
@@ -1758,15 +1758,15 @@ struct LegalReviewWorkspaceView: View {
     private var emptyPanel: some View {
         VStack(spacing: 12) {
             Image(systemName: "building.columns")
-                .font(.system(size: 32))
+                .scaledFont(size: 32)
                 .foregroundColor(.indigo.opacity(0.3))
 
             Text("Select a document to start reviewing")
-                .font(.system(size: 12, weight: .medium))
+                .scaledFont(size: 12, weight: .medium)
                 .foregroundColor(.secondary)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("How to review documents:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+                Text("How to review documents:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
                 legalGuideRow(icon: "1.circle.fill", text: "Click any email from the document list")
                 legalGuideRow(icon: "2.circle.fill", text: "Assign a privilege designation (e.g. Attorney-Client)")
                 legalGuideRow(icon: "3.circle.fill", text: "Mark if it's responsive to the case")
@@ -1776,7 +1776,7 @@ struct LegalReviewWorkspaceView: View {
             .background(RoundedRectangle(cornerRadius: 8).fill(Color.indigo.opacity(0.05)))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Keyboard shortcuts").font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
+                Text("Keyboard shortcuts").scaledFont(size: 9, weight: .semibold).foregroundColor(.secondary)
                 HStack(spacing: 8) {
                     legalMiniKey("1", desc: "Attorney-Client")
                     legalMiniKey("2", desc: "Work Product")
@@ -1795,17 +1795,17 @@ struct LegalReviewWorkspaceView: View {
 
     private func legalGuideRow(icon: String, text: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 10)).foregroundColor(.indigo)
-            Text(text).font(.system(size: 10)).foregroundColor(.secondary)
+            Image(systemName: icon).scaledFont(size: 10).foregroundColor(.indigo)
+            Text(text).scaledFont(size: 10).foregroundColor(.secondary)
         }
     }
 
     private func legalMiniKey(_ key: String, desc: String) -> some View {
         HStack(spacing: 3) {
-            Text(key).font(.system(size: 9, weight: .bold, design: .monospaced))
+            Text(key).scaledFont(size: 9, weight: .bold, design: .monospaced)
                 .frame(width: 14, height: 14)
                 .background(RoundedRectangle(cornerRadius: 3).fill(Color.secondary.opacity(0.12)))
-            Text(desc).font(.system(size: 8)).foregroundColor(.secondary)
+            Text(desc).scaledFont(size: 8).foregroundColor(.secondary)
         }
     }
 
@@ -1818,8 +1818,8 @@ struct LegalReviewWorkspaceView: View {
                     selectedEmailIDs.removeAll()
                 } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: "chevron.left").font(.system(size: 10, weight: .semibold))
-                        Text("Back to List").font(.system(size: 11, weight: .medium))
+                        Image(systemName: "chevron.left").scaledFont(size: 10, weight: .semibold)
+                        Text("Back to List").scaledFont(size: 11, weight: .medium)
                     }
                     .foregroundColor(.indigo)
                 }
@@ -1828,17 +1828,17 @@ struct LegalReviewWorkspaceView: View {
                 Divider().frame(height: 14)
 
                 Text(email.headers["Subject"] ?? "(No Subject)")
-                    .font(.system(size: 11, weight: .semibold))
+                    .scaledFont(size: 11, weight: .semibold)
                     .lineLimit(1)
 
                 Spacer()
 
                 if let bates = batesManager.getBatesNumber(for: email.id) {
-                    Text(bates).font(.system(size: 10, weight: .medium, design: .monospaced)).foregroundColor(.purple)
+                    Text(bates).scaledFont(size: 10, weight: .medium, design: .monospaced).foregroundColor(.purple)
                 }
 
                 Text(email.headers["Date"] ?? "")
-                    .font(.system(size: 10))
+                    .scaledFont(size: 10)
                     .foregroundColor(.secondary)
             }
             .padding(.horizontal, 10)
@@ -1851,17 +1851,17 @@ struct LegalReviewWorkspaceView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 4) {
-                            Text("From:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                            Text(email.headers["From"] ?? "").font(.system(size: 10)).lineLimit(2)
+                            Text("From:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
+                            Text(email.headers["From"] ?? "").scaledFont(size: 10).lineLimit(2)
                         }
                         HStack(spacing: 4) {
-                            Text("To:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                            Text(email.headers["To"] ?? "").font(.system(size: 10)).lineLimit(2)
+                            Text("To:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
+                            Text(email.headers["To"] ?? "").scaledFont(size: 10).lineLimit(2)
                         }
                         if let cc = email.headers["Cc"], !cc.isEmpty {
                             HStack(spacing: 4) {
-                                Text("Cc:").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                                Text(cc).font(.system(size: 10)).lineLimit(2)
+                                Text("Cc:").scaledFont(size: 10, weight: .semibold).foregroundColor(.secondary)
+                                Text(cc).scaledFont(size: 10).lineLimit(2)
                             }
                         }
                     }
@@ -1870,15 +1870,15 @@ struct LegalReviewWorkspaceView: View {
 
                     if !email.attachments.isEmpty {
                         HStack(spacing: 4) {
-                            Image(systemName: "paperclip").font(.system(size: 10)).foregroundColor(.secondary)
+                            Image(systemName: "paperclip").scaledFont(size: 10).foregroundColor(.secondary)
                             Text("\(email.attachments.count) attachment(s): \(email.attachments.map(\.filename).joined(separator: ", "))")
-                                .font(.system(size: 10)).foregroundColor(.secondary)
+                                .scaledFont(size: 10).foregroundColor(.secondary)
                         }
                         Divider()
                     }
 
                     Text(email.plainBody.isEmpty ? email.htmlBody : email.plainBody)
-                        .font(.system(size: 11))
+                        .scaledFont(size: 11)
                         .textSelection(.enabled)
                 }
                 .padding(12)
@@ -1899,7 +1899,7 @@ struct LegalReviewWorkspaceView: View {
             Divider()
             if let note = legalSaveError ?? legalExportStatus {
                 Text(note)
-                    .font(.system(size: 10, weight: .medium))
+                    .scaledFont(size: 10, weight: .medium)
                     .foregroundColor(legalSaveError != nil ? .readableOrange : .secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Spacing.small)
@@ -1911,7 +1911,7 @@ struct LegalReviewWorkspaceView: View {
                         .frame(width: 80)
                         .tint(progress >= 1.0 ? .green : .indigo)
                     Text("\(reviewed) of \(statsTotal) reviewed (\(progressPct)%)")
-                        .font(.system(size: 9, weight: .medium))
+                        .scaledFont(size: 9, weight: .medium)
                         .foregroundColor(.secondary)
                 }
                 .help("Your review progress — assign privilege designations to documents to mark them as reviewed")
@@ -1929,17 +1929,17 @@ struct LegalReviewWorkspaceView: View {
                 Divider().frame(height: 12)
 
                 Text("\(responsive) responsive")
-                    .font(.system(size: 9)).foregroundColor(.readableGreen)
+                    .scaledFont(size: 9).foregroundColor(.readableGreen)
                     .help("Documents marked as responsive (relevant) to the legal matter")
                 Text("\(privileged) privileged")
-                    .font(.system(size: 9)).foregroundColor(.readableOrange)
+                    .scaledFont(size: 9).foregroundColor(.readableOrange)
                     .help("Documents protected by legal privilege (attorney-client, work product, etc.)")
 
                 Spacer()
 
                 if visibleEmails.count != workingSet.count {   // WIN-01: of the review's working set
                     Text("Showing \(visibleEmails.count) of \(workingSet.count)")
-                        .font(.system(size: 9)).foregroundColor(.indigo)
+                        .scaledFont(size: 9).foregroundColor(.indigo)
                         .help("Filters are active — not all documents are shown")
                 }
             }
@@ -1951,8 +1951,8 @@ struct LegalReviewWorkspaceView: View {
     private func statusDot(_ color: Color, count: Int, label: String) -> some View {
         HStack(spacing: 2) {
             Circle().fill(color).frame(width: 6, height: 6)
-            Text("\(count)").font(.system(size: 8, weight: .bold, design: .monospaced))
-            Text(label).font(.system(size: 7))
+            Text("\(count)").scaledFont(size: 8, weight: .bold, design: .monospaced)
+            Text(label).scaledFont(size: 7)
         }
         .foregroundColor(count > 0 ? color : .secondary)
         .help("\(label): \(count) document\(count == 1 ? "" : "s") with this privilege designation")
@@ -1972,7 +1972,7 @@ struct LegalReviewWorkspaceView: View {
                 Text("Privilege Log").font(.title3).fontWeight(.bold)
                 Spacer()
                 Text("\(logEntries.count) entries")
-                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                    .scaledFont(size: 10, weight: .medium, design: .monospaced)
                     .foregroundColor(.secondary)
                 Button("Export") { exportPrivilegeLog() }
                     .buttonStyle(.borderedProminent).tint(.indigo)
@@ -1996,19 +1996,19 @@ struct LegalReviewWorkspaceView: View {
                             HStack {
                                 let priv = privilegeAssignments[email.id] ?? .unreviewed
                                 Image(systemName: priv.icon).foregroundColor(priv.color)
-                                Text(LocalizedStringKey(priv.rawValue)).font(.system(size: 11, weight: .semibold)).foregroundColor(priv.color)
+                                Text(LocalizedStringKey(priv.rawValue)).scaledFont(size: 11, weight: .semibold).foregroundColor(priv.color)
                                 Spacer()
                                 if let bates = batesManager.getBatesNumber(for: email.id) {
-                                    Text(bates).font(.system(size: 10, design: .monospaced)).foregroundColor(.purple)
+                                    Text(bates).scaledFont(size: 10, design: .monospaced).foregroundColor(.purple)
                                 }
                             }
-                            Text(email.headers["Subject"] ?? "(No Subject)").font(.system(size: 11))
+                            Text(email.headers["Subject"] ?? "(No Subject)").scaledFont(size: 11)
                             HStack {
-                                Text("From: \(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")").font(.system(size: 10)).foregroundColor(.secondary)
-                                Text(email.headers["Date"] ?? "").font(.system(size: 9)).foregroundColor(.secondary)
+                                Text("From: \(email.headers["From"]?.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? "?")").scaledFont(size: 10).foregroundColor(.secondary)
+                                Text(email.headers["Date"] ?? "").scaledFont(size: 9).foregroundColor(.secondary)
                             }
                             if let note = legalNotes[email.id], !note.isEmpty {
-                                Text("Basis: \(note)").font(.system(size: 10)).foregroundColor(.indigo).lineLimit(2)
+                                Text("Basis: \(note)").scaledFont(size: 10).foregroundColor(.indigo).lineLimit(2)
                             }
                         }
                         .padding(.vertical, 2)
@@ -2019,30 +2019,30 @@ struct LegalReviewWorkspaceView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
                             Text(LocalizedStringKey(entry.privilegeType.rawValue))
-                                .font(.system(size: 11, weight: .semibold))
+                                .scaledFont(size: 11, weight: .semibold)
                                 .foregroundColor(privilegeTypeColor(entry.privilegeType))
                             Spacer()
                             Text(entry.batesBegin)
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                .scaledFont(size: 10, weight: .medium, design: .monospaced)
                                 .foregroundColor(.purple)
                         }
-                        Text(entry.subject).font(.system(size: 11)).lineLimit(1)
+                        Text(entry.subject).scaledFont(size: 11).lineLimit(1)
                         HStack(spacing: 8) {
                             Text("From: \(entry.from.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? entry.from)")
-                                .font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
+                                .scaledFont(size: 10).foregroundColor(.secondary).lineLimit(1)
                             Text("To: \(entry.to.components(separatedBy: "<").first?.trimmingCharacters(in: .whitespaces) ?? entry.to)")
-                                .font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
+                                .scaledFont(size: 10).foregroundColor(.secondary).lineLimit(1)
                         }
                         if !entry.cc.isEmpty {
-                            Text("Cc: \(entry.cc)").font(.system(size: 9)).foregroundColor(.secondary).lineLimit(1)
+                            Text("Cc: \(entry.cc)").scaledFont(size: 9).foregroundColor(.secondary).lineLimit(1)
                         }
-                        Text(entry.date).font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                        Text(entry.date).scaledFont(size: 9, design: .monospaced).foregroundColor(.secondary)
                         Text(entry.description)
-                            .font(.system(size: 9))
+                            .scaledFont(size: 9)
                             .foregroundColor(.indigo)
                             .lineLimit(3)
                         if let note = legalNotes[entry.id], !note.isEmpty {
-                            Text("Reviewer Note: \(note)").font(.system(size: 9)).foregroundColor(.readableTeal).lineLimit(2)
+                            Text("Reviewer Note: \(note)").scaledFont(size: 9).foregroundColor(.readableTeal).lineLimit(2)
                         }
                     }
                     .padding(.vertical, 3)
@@ -2087,9 +2087,9 @@ struct LegalReviewWorkspaceView: View {
                     let pct = total > 0 ? Double(count) / Double(total) : 0
                     HStack {
                         Image(systemName: priv.icon).foregroundColor(priv.color).frame(width: 20)
-                        Text(LocalizedStringKey(priv.rawValue)).font(.system(size: 12)).frame(width: 120, alignment: .leading)
+                        Text(LocalizedStringKey(priv.rawValue)).scaledFont(size: 12).frame(width: 120, alignment: .leading)
                         ProgressView(value: pct).frame(width: 120).tint(priv.color)
-                        Text("\(count)").font(.system(size: 12, weight: .medium, design: .monospaced)).frame(width: 40, alignment: .trailing)
+                        Text("\(count)").scaledFont(size: 12, weight: .medium, design: .monospaced).frame(width: 40, alignment: .trailing)
                     }
                 }
             }
@@ -2128,8 +2128,8 @@ struct LegalReviewWorkspaceView: View {
 
     private func dashStat(_ title: String, value: String, color: Color) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(color)
-            Text(title).font(.system(size: 10)).foregroundColor(.secondary)
+            Text(value).scaledFont(size: 18, weight: .bold, design: .rounded).foregroundColor(color)
+            Text(title).scaledFont(size: 10).foregroundColor(.secondary)
         }
     }
 

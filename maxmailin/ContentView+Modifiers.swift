@@ -1168,7 +1168,7 @@ struct InvestigationReportConfigSheet: View {
                                     Text(showEmailSelector ? String(localized: "Hide Emails") : String(localized: "Choose Emails"))
                                         .font(Typography.caption1)
                                     Image(systemName: showEmailSelector ? "chevron.up" : "chevron.down")
-                                        .font(.system(size: 9))
+                                        .scaledFont(size: 9)
                                 }
                             }
                             .buttonStyle(CompactSecondaryButtonStyle())
@@ -1385,19 +1385,19 @@ struct InvestigationReportConfigSheet: View {
             HStack(spacing: 8) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .foregroundColor(isSelected ? AppColors.primary : AppColors.secondary)
-                    .font(.system(size: 14))
+                    .scaledFont(size: 14)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(from)
-                        .font(.system(size: 11, weight: .medium))
+                        .scaledFont(size: 11, weight: .medium)
                         .lineLimit(1)
                     Text(subject)
-                        .font(.system(size: 10))
+                        .scaledFont(size: 10)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
                 Spacer()
                 Text(email.headers["Date"]?.prefix(16) ?? "")
-                    .font(.system(size: 9, design: .monospaced))
+                    .scaledFont(size: 9, design: .monospaced)
                     .foregroundColor(.secondary)
             }
             .padding(.horizontal, Spacing.small)
