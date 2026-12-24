@@ -12,7 +12,7 @@ State: `not started → in progress → implemented → verified` (verified = na
 | ID | Item | State | Notes |
 |---|---|---|---|
 | V5-00 | Version 5.0 / build number chosen | open — set at release-candidate time | Owner: build number and whether Enterprise gets 5.0 at the same time. Set with UpdateTargetBuildSetting, not by hand. |
-| V5-01 | Published speed claims | decided 2026-12-24: remove now | `docs/index.html:474` ("213 MB … about 30 seconds") and `:847` ("millisecond-level page latency at million-message scale") are not backed by PERF-05 (it found no speed-up at 50 MB, and nothing was measured at 1 GB). Owner: take them down now, or keep them until P-stage numbers are in. |
+| V5-01 | Published speed claims | closed 2026-12-24: keep — both are measured | Correction: the claims are NOT unbacked. `docs/index.html:474` (213 MB / 56,699 in ~30 s) = FAST-06, Release, quiet Mac, 29.7 s (`FIVE_JOBS_TRACKER.md:411`); `:847` (ms page latency at 1M) = `V2_SCALE_RESULTS.md:145` (first page 43.2 ms, deep 36.8 ms, synthetic, v2 engine). PERF-05's "no speed-up" was about the overlap change only. P-05 re-measures both on the 5.0 candidate. |
 | V5-02 | BYOK data rule | decided 2026-12-24: imported files only; connected-account mail never goes to an AI provider; Anthropic + OpenAI | Owner: which archive data may go to a cloud provider (file imports only? connected Gmail too? `gmailRouteApproved=false` today), plus which providers and models. |
 | V5-03 | Hardware for 10M | decided 2026-12-24: stays waived; 5.0 states 10M was not measured | The 10M run was waived 2026-10-11 ("does not fit this laptop"). Owner: an external disk or a bigger machine, or keep it waived. |
 
@@ -34,7 +34,7 @@ State: `not started → in progress → implemented → verified` (verified = na
 | P-02 | `RealCorpusDuplicateTests` on the after head + 8-worker benchmark | not started | Test run |
 | P-03 | 10M tier (`MAILIN_SCALE_TIER=10m`) | waived (V5-03) | SCALE_RESULTS.md |
 | P-04 | Fix any regressions P-01…03 find | not started | Per-defect tests |
-| P-05 | Website / store text matches measured numbers only | not started | Owner signs off the text |
+| P-05 | Re-measure the two website claims (FAST-06 213 MB import; 1M page latency on the current engine) on the 5.0 candidate; text changes only if the numbers do | not started | Owner signs off the text |
 
 ## Stage C — BYOK AI (follows `docs/V4_ONLINE_IMPLEMENTATION.md:254-300`)
 
