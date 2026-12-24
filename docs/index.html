@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-itunes-app" content="app-id=6767245397">
-    <title>mailin · Open large email archives quickly, find what matters, export with verification · Mac, iPhone &amp; iPad</title>
-    <meta name="description" content="Open large email archives quickly (MBOX, PST, OST, EML, MSG, OLM, NSF). Keep your folders and attachments. Find what matters, even inside attachments. Handle duplicates safely. Export with verification. Then keep the archive growing with optional live-mail preservation. On your own Mac, iPhone and iPad — no mailin server, no tracking.">
+    <title>mailin · Email Archive Analyzer for Mac, iPhone &amp; iPad · Enterprise edition available</title>
+    <meta name="description" content="mailin is an email archive analyzer for Mac, iPhone and iPad. Open MBOX, PST, OST, EML, MSG, OLM and NSF archives, search messages and attachments, analyse senders, threads and timelines, find duplicates and export with verification, on your own device. mailin Enterprise is available for organisations.">
     <meta name="keywords" content="mbox viewer, pst viewer, gmail takeout, email archive, email analyzer, outlook mail app, imap mail archive, apple intelligence, on-device ai, private email app, offline email analyzer, no data collection, mac email analyzer, ipad email archive">
-    <meta property="og:title" content="mailin · Your mail archive and Live Mail, on your Mac, iPhone &amp; iPad">
-    <meta property="og:description" content="Open large archives, keep every folder, search messages and attachments, find duplicates safely, verify exports — and connect Outlook, Gmail, iCloud and IMAP with Live Mail. On your device; no mailin server.">
+    <meta property="og:title" content="mailin · Email Archive Analyzer for Mac, iPhone &amp; iPad">
+    <meta property="og:description" content="Open, search, analyse and verify large email archives on your own device. mailin for individuals and professionals; mailin Enterprise for organisations.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sasmalgiri.github.io/mailin/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="mailin · Mail archive + Live Mail for Mac, iPhone &amp; iPad">
-    <meta name="twitter:description" content="Open, keep, search, de-duplicate and verify-export your mail archives, and connect your live accounts. On your device; no tracking.">
+    <meta name="twitter:title" content="mailin · Email Archive Analyzer for Mac, iPhone &amp; iPad">
+    <meta name="twitter:description" content="Open, search, analyse and verify large email archives on your own device. mailin for individuals and professionals; mailin Enterprise for organisations.">
     <link rel="canonical" href="https://sasmalgiri.github.io/mailin/">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -137,6 +137,14 @@
         .cta-button.primary { background: #0071e3; color: #fff; }
         .cta-button.primary:hover { background: #0077ED; }
         .cta-button .icon { font-size: 22px; }
+        .editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; max-width: 900px; margin: 34px auto 0; text-align: left; }
+        .edition { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+        .edition.enterprise { border-color: rgba(138,180,255,0.55); background: rgba(10,132,255,0.10); }
+        .edition-name { font-size: 22px; font-weight: 700; color: #fff; }
+        .edition-for { font-size: 13px; font-weight: 600; color: #8ab4ff; text-transform: uppercase; letter-spacing: 0.04em; }
+        .edition p { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.5; margin: 0 0 8px; flex: 1; }
+        .edition .cta-button { align-self: flex-start; }
+        .edition-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
         .hero-note { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,0.55); }
         .hero-stats {
             display: flex; justify-content: center; gap: 48px; margin-top: 56px;
@@ -445,14 +453,27 @@
 <header class="hero">
     <div class="hero-inner">
         <div class="hero-icon"><img src="app-icon.png" alt="mailin app icon"></div>
-        <div class="hero-pill">Mac · iPhone · iPad — version 4.0.1, now on the App Store</div>
-        <h1>Open large email archives quickly. <span class="gradient">Find what matters. Export with&nbsp;verification.</span></h1>
-        <p class="tagline">Keep your folders and attachments, handle duplicates safely, and keep the archive growing with optional live-mail preservation. All on your own device, with no mailin server.</p>
-        <div class="cta-row">
-            <a href="https://apps.apple.com/app/mailin/id6767245397" class="cta-button primary"><span class="icon">⬇</span> Download on the App Store</a>
-            <a href="#jobs" class="cta-button"><span class="icon">✓</span> See what it does</a>
+        <div class="hero-pill">Email Archive Analyzer · Mac · iPhone · iPad · version 4.0.1</div>
+        <h1>The email archive analyzer <span class="gradient">for Mac, iPhone and&nbsp;iPad.</span></h1>
+        <p class="tagline">Open MBOX, PST, OST, EML, MSG, OLM and NSF archives, search messages and attachments, analyse senders, threads and timelines, find duplicates, and export with verification. All on your own device.</p>
+        <div class="editions">
+            <div class="edition">
+                <div class="edition-name">mailin</div>
+                <div class="edition-for">For individuals and professionals</div>
+                <p>Free tier, then Personal or Professional. One purchase covers Mac, iPhone and iPad.</p>
+                <a href="https://apps.apple.com/app/mailin/id6767245397" class="cta-button primary"><span class="icon">⬇</span> Download on the App Store</a>
+            </div>
+            <div class="edition enterprise">
+                <div class="edition-name">mailin Enterprise</div>
+                <div class="edition-for">For organisations</div>
+                <p>One-time purchase per licence, assigned to users or devices and deployable with MDM.</p>
+                <div class="edition-ctas">
+                    <a href="https://apps.apple.com/app/mailin-enterprise/id6839052987" class="cta-button primary"><span class="icon">⬇</span> Enterprise on the App Store</a>
+                    <a href="enterprise/" class="cta-button">Deployment details</a>
+                </div>
+            </div>
         </div>
-        <p class="hero-note">Free to download · free tier always available · one purchase covers Mac, iPhone and iPad</p>
+        <p class="hero-note">Free to download · free tier always available · no mailin server, no tracking</p>
     </div>
 </header>
 
