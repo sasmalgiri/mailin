@@ -109,7 +109,17 @@ struct mailinApp: App {
                 // A1/A2: the four-page frame. For a Page-1-only install this
                 // renders ContentView with no added chrome; a switcher appears
                 // only once a second page is enabled.
-                FourPageShell()
+                // 5.0 test isolation: the unit-test host does not open the
+                // owner's archive in its window (`LaunchJobs.runsAtLaunch`);
+                // every launch modifier below still runs.
+                Group {
+                    if LaunchJobs.runsAtLaunch(environment: ProcessInfo.processInfo.environment,
+                                               arguments: ProcessInfo.processInfo.arguments) {
+                        FourPageShell()
+                    } else {
+                        Color.clear
+                    }
+                }
                     .environment(appState)
                     .environment(modules)
                     .environmentObject(storeManager)
@@ -192,7 +202,10 @@ struct mailinApp: App {
                         // if the user has switched all of them off there is
                         // nothing for the background pass to produce.
                         // §3-S6: a Safe Mode launch runs no background work.
+                        // 5.0: not in the unit-test host either (`LaunchJobs.runsAtLaunch`).
                         if SafeMode.shared.allowsBackgroundWork,
+                           LaunchJobs.runsAtLaunch(environment: ProcessInfo.processInfo.environment,
+                                                   arguments: ProcessInfo.processInfo.arguments),
                            modules.isEnabled(.aiInsights),
                            [Capability.anomalyDetection, .smartAutoTagger,
                             .topicClusters, .threadSummarizer, .smartAlerts,
@@ -287,9 +300,13 @@ struct mailinApp: App {
                         // runs through ONE inventory, gated by its owning page
                         // and registered in `modules.jobs` while it runs
                         // (§3.3 R2/R6). See `LaunchJobs.inventory`.
-                        LaunchJobs.run(modules: modules,
-                                       storageActive: storageState == .active,
-                                       storageStateLabel: storageState.rawValue)
+                        // 5.0: not in the unit-test host (see `runsAtLaunch`).
+                        if LaunchJobs.runsAtLaunch(environment: ProcessInfo.processInfo.environment,
+                                                   arguments: ProcessInfo.processInfo.arguments) {
+                            LaunchJobs.run(modules: modules,
+                                           storageActive: storageState == .active,
+                                           storageStateLabel: storageState.rawValue)
+                        }
 
                         // Self-test exercises the v2 storage + search +
                         // import pipeline against the bundled sample once

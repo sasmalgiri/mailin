@@ -31,6 +31,19 @@ enum CapabilityWiring {
     /// Called by the app right after its launch `applyAll`.
     @MainActor static func markLaunchArmingDone() { launchArmingDone = true }
 
+    /// An attachment-reading switch turned on: start the text pass shortly after, so the launch-time
+    /// start (which registers the job in "Running now") is not raced; a running job ignores the kick.
+    /// 5.0: never in the unit-test host (`LaunchJobs.runsAtLaunch`) — it would read the owner's archive
+    /// while the tests measure the process.
+    static func kickAttachmentIndexSoon() {
+        guard LaunchJobs.runsAtLaunch(environment: ProcessInfo.processInfo.environment,
+                                      arguments: ProcessInfo.processInfo.arguments) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(5))
+            AttachmentTextIndexJob.shared.kickIfNeeded()
+        }
+    }
+
     /// Test seam. The launch arming runs when the host app's window appears,
     /// which can be after the first app-hosted test has started. A test that
     /// sets these process-wide flags itself (`SearchChunkPolicy.isEnabled`,
@@ -90,25 +103,20 @@ enum CapabilityWiring {
             // at launch for every capability. The person is asked when they turn the switch on
             // (ModuleRegistry.set) or when a recording is about to be recognised (AttachmentSpeech.transcribe).
             AttachmentSpeech.isEnabled = isOn
-            if isOn {
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(5))
-                    AttachmentTextIndexJob.shared.kickIfNeeded()
-                }
-            }
+            if isOn { kickAttachmentIndexSoon() }
         case .notesODSReader:
             // GAP-NSF: read by ParserFactory at import time; affects the next .nsf import only.
             NotesODSPolicy.isEnabled = isOn
         case .protectedMessageDecrypt:
             // §13.8 step 5: read by AttachmentTextIndexJob; locked S/MIME rows are retried on the next pass.
             ProtectedContentPolicy.decryptSMIME = isOn
-            if isOn { Task { @MainActor in try? await Task.sleep(for: .seconds(5)); AttachmentTextIndexJob.shared.kickIfNeeded() } }
+            if isOn { kickAttachmentIndexSoon() }
         case .attachmentOCR:
             // E1: read by AttachmentTextIndexJob, which runs without a view.
             AttachmentOCR.isEnabled = isOn
             // Turned on mid-session: start the pass shortly after, so the launch-time start (which
             // registers the job in "Running now") is not raced; a running job ignores the kick.
-            if isOn { Task { @MainActor in try? await Task.sleep(for: .seconds(5)); AttachmentTextIndexJob.shared.kickIfNeeded() } }
+            if isOn { kickAttachmentIndexSoon() }
         case .v31ShortcutsActions:
             // S1–S4: intents run without a view, so they read a pushed flag.
             ShortcutsPolicy.actionsEnabled = isOn

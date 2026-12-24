@@ -71,17 +71,30 @@ Gate run on the candidate (Debug-Connected, My Mac): WhatsNewGate, InterfaceLoca
 RelationshipGraphAccessibility, TextServicesCommands, V2Cutover, ConnectedFiveJobs, ConnectedFiveJobsFixPass —
 250 run, 248 passed, 1 owner-bound skip (COMP14 S/MIME keychain), **1 open: `testOPEN02_pstStreams…`**.
 
-**OPEN-02 finding (not a reader regression):** the app test measures the process-wide heap inside the app test
-host, and the host opens the owner's real archive during the run (484 FTS shard opens / 384 evictions, first page
-shown) — three runs gave three different curves (max live +51 / +391 / +457 MB). The same stream with no host,
-`PSTStreamMemoryTests` (package, new), holds **17 MB flat on every batch** of the same 204 MB file. No package
-source that the PST stream uses changed since 4.0.1 (8e864a6). Open for 5.1: make the unit-test host open no real
-archive (test isolation), then the app test measures the reader again.
+**OPEN-02 finding and fix (2026-12-24, owner "fix and ship"):** the app test measures the process-wide heap
+inside the app test host, and the host was working on the owner's real archive (138,109 emails) during the run:
+launch jobs (store ↔ index reconcile, attachment text, fidelity repair — 484 FTS shard opens), the daily AI Insights
+background analysis, the window's archive load, and the attachment-text kicks from capability arming. Three runs
+gave max live +51 / +391 / +457 MB. The same stream with no host (`PSTStreamMemoryTests`, package, new) holds
+17 MB flat. **Fix:** `LaunchJobs.runsAtLaunch(environment:arguments:)` — false only in the unit-test host (XCTest
+variable present, not a `--uitest` launch); it gates the launch jobs, the background-analysis schedule, the window's
+`FourPageShell` (an empty view in that host; every launch modifier still runs) and `CapabilityWiring.kickAttachmentIndexSoon`.
+Real launches and UI-test launches are unchanged. The PST test's "kept growing" check now reads the level of the last
+three batches (a one-batch spike that is freed again is not retention; a leak still ends highest). After: live heap
+16–29 MB flat. `ProfessionalGatingTests/testLaunchJobsSkipOnlyTheUnitTestHost` (only this method of that class run).
+
+**Gate on the candidate (Debug-Connected, My Mac, 2026-12-24 16:59):** WhatsNewGate, InterfaceLocalization,
+AIScaffold, V3Lint, RelationshipGraphAccessibility, TextServicesCommands, V2Cutover, ConnectedFiveJobs,
+ConnectedFiveJobsFixPass, CapabilityMatrix, V2Search, V3Compatibility + the LaunchJobs test — **356 run, 354 passed,
+0 failed, 2 owner-bound skips** (COMP14 S/MIME keychain; Release preflight). OPEN-02 PST/NSF also pass alone (2 of
+3 runs; the third failed only on the one-batch spike fixed above). Note: their footprint checks are process-wide and
+can still be disturbed by memory freed by earlier tests in a batch run (seen once: footprint −82…+92 MB). Mac + iOS
+builds green, no new warnings.
 
 ### Owner steps before submission
 1. Real-device walk: Mac, iPhone, iPad — Larger Text, VoiceOver on the graph, Reduce Motion, Edit ▸ Undo after
    moving to Trash, the Mac Edit menu's four submenus, iPad three columns (A-04).
-2. Decide on OPEN-02: accept the engine test as the evidence for 5.0, or hold for the test-isolation fix.
+2. (done) OPEN-02: fixed — owner chose "fix and ship" 2026-12-24.
 3. Archive Release + Release-Connected in Organizer; run `Scripts/verify-no-network.sh` on the offline build and
    `Scripts/check-connected-release.sh` on the connected one; upload 1005.
 4. App Store Connect: What's New text (same five notes), screenshots unchanged unless the iPad three-column layout

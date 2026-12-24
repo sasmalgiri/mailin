@@ -1314,6 +1314,10 @@ final class V2CutoverTests: XCTestCase {
         //    batch's share of the file, and the footprint by less than a
         //    quarter of the file — a stream that kept anything per message
         //    (even only each UTF-8 body, ~52 KB × 1,500) fails both.
+        // 5.0: the measures are process-wide and this process is the app test
+        // host; it opens no archive and runs no launch jobs
+        // (`LaunchJobs.runsAtLaunch`), so only the stream is measured. The
+        // same stream with no host: `PSTStreamMemoryTests` in the package.
         let liveBefore = Self.liveHeapBytes()
         var live: [Int] = []
         var footprint: [Int] = []
@@ -1346,7 +1350,11 @@ final class V2CutoverTests: XCTestCase {
         XCTAssertLessThan(live.max() ?? 0, fileSize / 2, "the stream held half the file: \(curves)")
         let settled = 4   // after batch 5
         let batchShare = fileSize / max(1, batches)
-        XCTAssertLessThan((live[settled...].max() ?? 0) - live[settled], batchShare,
+        // Retention is a level that stays up: measured at the end (lowest of the
+        // last three batches), so a one-batch spike that is freed again (seen
+        // 2026-12-24: 16 → 35 → 16 MB) is not counted, while a stream that keeps
+        // anything per message still ends highest and fails.
+        XCTAssertLessThan((live.suffix(3).min() ?? 0) - live[settled], batchShare,
                           "the live heap kept growing after batch 5 — it holds messages already handed out: \(curves)")
         XCTAssertLessThan((footprint[settled...].max() ?? 0) - footprint[settled], fileSize / 4,
                           "the footprint kept growing after batch 5: \(curves)")

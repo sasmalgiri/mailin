@@ -47,6 +47,19 @@ enum LaunchJobs {
 
     static func jobs(for module: AppModule) -> [Job] { inventory.filter { $0.owner == module } }
 
+    /// 5.0 test isolation: the unit-test host is this app, launched with the
+    /// owner's real archive. Its launch jobs walk that whole archive (store ↔
+    /// index reconcile, attachment text, fidelity repair) while the tests run,
+    /// in the same process the memory tests measure (OPEN-02 found 484 index
+    /// shard opens during one test). The same rule keeps the daily background
+    /// analysis unscheduled and the window's archive closed in that host.
+    /// Tests that need a job call it directly.
+    /// A real launch never carries the XCTest variable; a UI-test launch
+    /// (`--uitest`) is its own app process and keeps every job.
+    nonisolated static func runsAtLaunch(environment: [String: String], arguments: [String]) -> Bool {
+        environment["XCTestConfigurationFilePath"] == nil || UITestLaunch.isHonoured(arguments: arguments)
+    }
+
     /// Kick every launch job whose owner is enabled. `storageActive` gates the
     /// jobs that need the SQLite store to be the authority.
     static func run(modules: ModuleRegistry, storageActive: Bool, storageStateLabel: String) {

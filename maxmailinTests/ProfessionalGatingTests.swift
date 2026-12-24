@@ -149,6 +149,30 @@ final class ProfessionalGatingTests: XCTestCase {
         XCTAssertEqual(HMACChainAuditLog.shared.entries.count, chainBefore, "no audit-chain launch entry on a Page-1-only launch (§3.3 R6)")
     }
 
+    /// 5.0 test isolation: launch jobs run on every real and UI-test launch,
+    /// never in the unit-test host — and this test host really skipped them.
+    func testLaunchJobsSkipOnlyTheUnitTestHost() throws {
+        XCTAssertTrue(LaunchJobs.runsAtLaunch(environment: [:], arguments: ["mailin"]), "a real launch")
+        XCTAssertFalse(LaunchJobs.runsAtLaunch(environment: ["XCTestConfigurationFilePath": "/x.xctestconfiguration"],
+                                               arguments: ["mailin"]), "the unit-test host")
+        #if DEBUG
+        XCTAssertTrue(LaunchJobs.runsAtLaunch(environment: ["XCTestConfigurationFilePath": "/x"],
+                                              arguments: ["mailin", "--uitest"]), "a UI-test launch keeps its jobs")
+        #endif
+        XCTAssertFalse(LaunchJobs.runsAtLaunch(environment: ProcessInfo.processInfo.environment,
+                                               arguments: ProcessInfo.processInfo.arguments))
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let app = try String(contentsOf: root.appendingPathComponent("maxmailin/mailinApp.swift"), encoding: .utf8)
+        let call = try XCTUnwrap(app.range(of: "LaunchJobs.run(modules:"))
+        XCTAssertTrue(app[..<call.lowerBound].suffix(300).contains("LaunchJobs.runsAtLaunch("), "the launch call is guarded")
+        let schedule = try XCTUnwrap(app.range(of: "BackgroundAnalysisManager.shared.scheduleBackgroundAnalysis()"))
+        XCTAssertTrue(app[..<schedule.lowerBound].suffix(600).contains("LaunchJobs.runsAtLaunch("),
+                      "the daily background analysis is not scheduled in the unit-test host")
+        let shell = try XCTUnwrap(app.range(of: "FourPageShell()"))
+        XCTAssertTrue(app[..<shell.lowerBound].suffix(400).contains("LaunchJobs.runsAtLaunch("),
+                      "the unit-test host's window does not open the archive")
+    }
+
     func testInventoryOwnsEveryProfessionalJob() {
         let professional = LaunchJobs.jobs(for: .professional).map(\.id)
         XCTAssertEqual(Set(professional), ["workflow.seed", "audit.launch"])
