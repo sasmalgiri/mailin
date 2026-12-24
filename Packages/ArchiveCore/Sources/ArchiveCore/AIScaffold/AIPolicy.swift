@@ -31,22 +31,43 @@ public final class AIPolicy: @unchecked Sendable {
 
     private let lock = NSLock()
     private let runtimeShipped: Bool
+    /// 5.0 C-01: the organisation's hard off (the app's managed
+    /// `disableCloudAI`). Read on every check, so a profile pushed while the
+    /// app runs takes effect without a relaunch.
+    private var organizationHardOff: @Sendable () -> Bool
     private var enabled = false
     private var tasks: [TaskToken: @Sendable () -> Void] = [:]
     private var cancelledCount = 0
 
     /// `runtimeShipped` is injectable so the rules behind it can be tested;
     /// the app always uses the real (false) value.
-    public init(runtimeShipped: Bool = AIProductionTransport.liveInferenceShipped) {
+    public init(runtimeShipped: Bool = AIProductionTransport.liveInferenceShipped,
+                organizationHardOff: @escaping @Sendable () -> Bool = { false }) {
         self.runtimeShipped = runtimeShipped
+        self.organizationHardOff = organizationHardOff
     }
 
     public var isRuntimeShipped: Bool { runtimeShipped }
     public var isCloudAIEnabled: Bool { lock.withLock { enabled } }
     public var cancelledTasks: Int { lock.withLock { cancelledCount } }
+    public var isDisabledByOrganization: Bool { lock.withLock { organizationHardOff }() }
 
-    /// Off cancels every registered AI task; Mail is unaffected.
+    /// The app installs its managed-configuration reader at launch, then
+    /// applies it (which also runs whenever the managed configuration changes).
+    public func setOrganizationHardOff(_ provider: @escaping @Sendable () -> Bool) {
+        lock.withLock { organizationHardOff = provider }
+        applyOrganizationPolicy()
+    }
+
+    /// Under a hard off: switch AI off and cancel every registered AI task.
+    public func applyOrganizationPolicy() {
+        if isDisabledByOrganization { setCloudAIEnabled(false) }
+    }
+
+    /// Off cancels every registered AI task; Mail is unaffected. On is ignored
+    /// under the organisation's hard off.
     public func setCloudAIEnabled(_ on: Bool) {
+        let on = on && !isDisabledByOrganization
         let doomed: [@Sendable () -> Void] = lock.withLock {
             enabled = on
             guard !on else { return [] }
@@ -60,7 +81,8 @@ public final class AIPolicy: @unchecked Sendable {
 
     /// Registers in-flight AI work; nil (nothing registered) when it could not run.
     public func register(cancel: @escaping @Sendable () -> Void) -> TaskToken? {
-        lock.withLock {
+        guard !isDisabledByOrganization else { return nil }
+        return lock.withLock {
             guard runtimeShipped, enabled else { return nil }
             let token = TaskToken(id: UUID())
             tasks[token] = cancel
@@ -73,6 +95,7 @@ public final class AIPolicy: @unchecked Sendable {
     /// nil = may proceed to the next check. Pure policy: no I/O.
     public func refusal(for request: AIRequest) -> AIFailure? {
         guard runtimeShipped else { return .runtimeNotShipped }
+        guard !isDisabledByOrganization else { return .disabledByOrganization }
         guard lock.withLock({ enabled }) else { return .aiDisabled }
         return Self.destinationRefusal(request)
     }

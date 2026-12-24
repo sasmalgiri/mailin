@@ -29,6 +29,19 @@ enum AIScaffoldRuntime {
     /// The key-profile settings stay hidden (not reachable) until a runtime exists.
     static var showsKeyProfileSettings: Bool { liveInferenceAvailable }
 
+    /// 5.0 C-01: the organisation's managed `disableCloudAI` is a hard off in
+    /// the shared AI policy. The policy reads it on every check; a change to
+    /// the managed configuration while the app runs also cancels running AI work.
+    static func installOrganizationPolicy() {
+        AIPolicy.shared.setOrganizationHardOff { ManagedConfig.disableCloudAI }
+        guard organizationObserver == nil else { return }
+        organizationObserver = NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification, object: nil, queue: nil
+        ) { _ in AIPolicy.shared.applyOrganizationPolicy() }
+    }
+
+    nonisolated(unsafe) private static var organizationObserver: NSObjectProtocol?
+
     /// The coordinator the app would use: the production (unavailable)
     /// transport, the shared independent AI policy, the real Keychain store,
     /// and a consent queue no screen drives. Every `submit` is refused.

@@ -8083,7 +8083,10 @@ final class AIScaffoldTests: XCTestCase {
         var offenders: [String] = []
         for file in swiftSources("maxmailin") + swiftSources("Packages/ArchiveCore/Sources")
             where !file.path.contains("/AIScaffold/") && file.lastPathComponent != "AIScaffoldRuntime.swift" {
+            // 5.0 C-01: the one allowed reference is the launch call that installs
+            // the organisation's hard off — it can only restrict AI, never start it.
             let text = try String(contentsOf: file, encoding: .utf8)
+                .replacingOccurrences(of: "AIScaffoldRuntime.installOrganizationPolicy()", with: "")
             for symbol in scaffoldSymbols where text.contains(symbol) { offenders.append("\(file.lastPathComponent): \(symbol)") }
         }
         XCTAssertEqual(offenders, [], "a production caller of the AI scaffold exists")
@@ -8122,6 +8125,25 @@ final class AIScaffoldTests: XCTestCase {
         XCTAssertEqual(AIPolicy.destinationRefusal(request(profile("imap.example.org"))), .mailHostRefused)
         XCTAssertNotEqual(AIKeyProfileStore.service, "com.ecosanskriti.mailin.connected-account", "AI never reads a mail credential")
         XCTAssertNotEqual(AIKeyProfileStore.service, "com.ecosanskriti.mailin", "nor the legacy global item")
+    }
+
+    /// 5.0 C-01: the app's managed `disableCloudAI` reaches the shared AI
+    /// policy — before this, only the legacy (compiled-out) cloud path read it.
+    func testC01_managedDisableCloudAI_hardOffInSharedAIPolicy() {
+        let defaults = UserDefaults.standard
+        let saved = defaults.dictionary(forKey: ManagedConfig.managedDefaultsKey)
+        defer {
+            defaults.set(saved, forKey: ManagedConfig.managedDefaultsKey)
+            AIScaffoldRuntime.installOrganizationPolicy()
+        }
+        defaults.set(["disableCloudAI": false], forKey: ManagedConfig.managedDefaultsKey)
+        AIScaffoldRuntime.installOrganizationPolicy()
+        XCTAssertFalse(AIPolicy.shared.isDisabledByOrganization)
+
+        defaults.set(["disableCloudAI": true], forKey: ManagedConfig.managedDefaultsKey)
+        XCTAssertTrue(AIPolicy.shared.isDisabledByOrganization, "read live, no relaunch")
+        AIPolicy.shared.setCloudAIEnabled(true)
+        XCTAssertFalse(AIPolicy.shared.isCloudAIEnabled, "the person cannot opt in")
     }
 
     // MARK: SCAF-02 / B02

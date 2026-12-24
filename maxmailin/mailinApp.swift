@@ -88,6 +88,8 @@ struct mailinApp: App {
         // Enterprise: the person's role guards permanent deletion and legal
         // holds in the archive itself (OrgPolicy).
         OrgPolicy.installStoreGate()
+        // 5.0 C-01: the managed cloud-AI hard off reaches the AI policy.
+        AIScaffoldRuntime.installOrganizationPolicy()
         DiagnosticsCenter.start()
         // §3-S4: the continued-processing handler must be registered exactly
         // once, before launch finishes (a second registration terminates).

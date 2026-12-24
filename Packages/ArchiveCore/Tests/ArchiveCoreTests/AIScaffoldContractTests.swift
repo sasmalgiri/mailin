@@ -172,6 +172,33 @@ final class AIScaffoldContractTests: XCTestCase {
         XCTAssertNotEqual(AIKeyProfileStore.service, "com.ecosanskriti.mailin")
     }
 
+    /// 5.0 C-01: the organisation's managed `disableCloudAI` is a hard off for
+    /// the policy itself — it refuses, nothing registers, enabling is ignored,
+    /// and turning it on mid-run cancels registered work.
+    func testC01_organizationHardOff_refusesEverything_andCancelsRunningWork() {
+        final class Flag: @unchecked Sendable { var on = false }
+        let org = Flag()
+        let policy = AIPolicy(runtimeShipped: true, organizationHardOff: { org.on })
+        policy.setCloudAIEnabled(true)
+        let cancelled = AIOnce<Bool>()
+        XCTAssertNotNil(policy.register { cancelled.resolve(true) })
+        XCTAssertNil(policy.refusal(for: request(profile())))
+
+        org.on = true
+        policy.applyOrganizationPolicy()
+        XCTAssertEqual(cancelled.resolved, true, "hard off cancels running AI work")
+        XCTAssertFalse(policy.isCloudAIEnabled)
+        XCTAssertEqual(policy.refusal(for: request(profile())), .disabledByOrganization)
+        policy.setCloudAIEnabled(true)
+        XCTAssertFalse(policy.isCloudAIEnabled, "the person cannot opt in under a hard off")
+        XCTAssertNil(policy.register {}, "nothing registers under a hard off")
+        XCTAssertEqual(policy.refusal(for: request(profile())), .disabledByOrganization)
+
+        // The unshipped runtime still answers first in production.
+        let production = AIPolicy(organizationHardOff: { true })
+        XCTAssertEqual(production.refusal(for: request(profile())), .runtimeNotShipped)
+    }
+
     // MARK: SCAF-03 — consent, eligibility, cancellation, budgets, ledger
 
     func testSCAF03_deniedPendingCancelledRevokedConsent_zeroTransportCalls() async throws {

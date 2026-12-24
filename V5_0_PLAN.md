@@ -11,10 +11,10 @@ State: `not started → in progress → implemented → verified` (verified = na
 
 | ID | Item | State | Notes |
 |---|---|---|---|
-| V5-00 | Version 5.0 / build number chosen | not started | Owner: build number and whether Enterprise gets 5.0 at the same time. Set with UpdateTargetBuildSetting, not by hand. |
-| V5-01 | Published speed claims | not started | `docs/index.html:474` ("213 MB … about 30 seconds") and `:847` ("millisecond-level page latency at million-message scale") are not backed by PERF-05 (it found no speed-up at 50 MB, and nothing was measured at 1 GB). Owner: take them down now, or keep them until P-stage numbers are in. |
-| V5-02 | BYOK data rule | not started | Owner: which archive data may go to a cloud provider (file imports only? connected Gmail too? `gmailRouteApproved=false` today), plus which providers and models. |
-| V5-03 | Hardware for 10M | not started | The 10M run was waived 2026-10-11 ("does not fit this laptop"). Owner: an external disk or a bigger machine, or keep it waived. |
+| V5-00 | Version 5.0 / build number chosen | open — set at release-candidate time | Owner: build number and whether Enterprise gets 5.0 at the same time. Set with UpdateTargetBuildSetting, not by hand. |
+| V5-01 | Published speed claims | decided 2026-12-24: remove now | `docs/index.html:474` ("213 MB … about 30 seconds") and `:847` ("millisecond-level page latency at million-message scale") are not backed by PERF-05 (it found no speed-up at 50 MB, and nothing was measured at 1 GB). Owner: take them down now, or keep them until P-stage numbers are in. |
+| V5-02 | BYOK data rule | decided 2026-12-24: imported files only; connected-account mail never goes to an AI provider; Anthropic + OpenAI | Owner: which archive data may go to a cloud provider (file imports only? connected Gmail too? `gmailRouteApproved=false` today), plus which providers and models. |
+| V5-03 | Hardware for 10M | decided 2026-12-24: stays waived; 5.0 states 10M was not measured | The 10M run was waived 2026-10-11 ("does not fit this laptop"). Owner: an external disk or a bigger machine, or keep it waived. |
 
 ## Stage A — 4.0 carry-overs
 
@@ -32,7 +32,7 @@ State: `not started → in progress → implemented → verified` (verified = na
 |---|---|---|---|
 | P-01 | Finish PERF-05: 1 GiB rows before/after, attachment-heavy, OST, existing-archive (`~/mailin-perf/perf05/run-all.sh` steps 4–6). Use `.noindex` paths and stop Spotlight first. | not started | Logs + SCALE_RESULTS.md |
 | P-02 | `RealCorpusDuplicateTests` on the after head + 8-worker benchmark | not started | Test run |
-| P-03 | 10M tier (`MAILIN_SCALE_TIER=10m`) | blocked on V5-03 | SCALE_RESULTS.md |
+| P-03 | 10M tier (`MAILIN_SCALE_TIER=10m`) | waived (V5-03) | SCALE_RESULTS.md |
 | P-04 | Fix any regressions P-01…03 find | not started | Per-defect tests |
 | P-05 | Website / store text matches measured numbers only | not started | Owner signs off the text |
 
@@ -45,7 +45,7 @@ has no transport (`liveInferenceShipped = false`).
 
 | ID | Item | State | Test / evidence |
 |---|---|---|---|
-| C-01 | `AIPolicy` reads MDM `disableCloudAI` (today only the old path does) | not started | Fails today: policy allows when MDM disables |
+| C-01 | `AIPolicy` reads MDM `disableCloudAI` (today only the old path does) | implemented | `testC01_organizationHardOff_…` (package, 15/15) + `AIScaffoldTests.testC01_managedDisableCloudAI_…` (app, 6/6) |
 | C-02 | Real transport per provider in AIScaffold, with streaming, errors and cancel; current model IDs | not started | URLProtocol-stubbed contract tests |
 | C-03 | One coordinator: every AI caller goes through AIScaffold; the old `CloudAIManager` is switched off, not deleted (rule 14) | not started | Lint: no `URLSession` AI calls outside the transport |
 | C-04 | Payload = counts/facts computed in code + cited snippets from the full index (no 500/2,000-char cuts or 20-email limit); the model only narrates | not started | AI answer-quality tests (counts in the answer = counts in code) |

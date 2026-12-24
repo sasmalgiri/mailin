@@ -253,6 +253,9 @@ public enum AIFailure: Error, Sendable, Hashable, Codable {
     /// The production transport refuses every request in this release.
     case transportUnavailable
     case aiDisabled
+    /// The organisation's managed `disableCloudAI` is on (5.0 C-01): a hard off
+    /// the person cannot override.
+    case disabledByOrganization
     case notEntitled
     case invalidEndpoint
     /// AI never uses a mail host (§13.1, SCAF-01).
