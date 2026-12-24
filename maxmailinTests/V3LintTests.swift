@@ -508,3 +508,52 @@ struct RelationshipGraphAccessibilityTests {
         #expect(!text.contains("(follow-up)"))
     }
 }
+
+#if os(macOS)
+import AppKit
+
+/// 5.0 A-02 (Apple-standards follow-up from 048028b): Edit keeps the archive's
+/// ⌘F and gets back the system Spelling and Grammar, Substitutions,
+/// Transformations and Speech submenus.
+@Suite("Edit menu text services")
+struct TextServicesCommandsTests {
+
+    @Test("The four system submenus, each action one a text view answers")
+    func systemSubmenus() {
+        let titles = TextServicesCommands.submenus.map { String(localized: $0.title) }
+        #expect(titles == ["Spelling and Grammar", "Substitutions", "Transformations", "Speech"])
+        let items = TextServicesCommands.submenus.flatMap(\.items)
+        #expect(items.count == 8)
+        for item in items {
+            #expect(NSTextView.instancesRespond(to: item.action), "\(item.action)")
+        }
+        let shortcuts = items.compactMap(\.shortcut).map { "\($0.key.character)" }
+        #expect(shortcuts == [":", ";"], "the system's ⌘: and ⌘;")
+        #expect(!shortcuts.contains("f"), "⌘F stays with the archive search")
+    }
+
+    @Test("Every title is translated in the 10 languages")
+    func translated() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("maxmailin/Localizable.xcstrings"))
+        let catalog = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let strings = try #require(catalog["strings"] as? [String: Any])
+        let keys = TextServicesCommands.submenus.flatMap { [$0.title.key] + $0.items.map(\.title.key) }
+        for key in keys {
+            let locs = (strings[key] as? [String: Any])?["localizations"] as? [String: Any] ?? [:]
+            for lang in ["de", "es", "fr", "hi", "it", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"] {
+                #expect(locs[lang] != nil, "\(key) in \(lang)")
+            }
+        }
+    }
+
+    @Test("The Edit menu's text group shows them")
+    func wiredIntoEditMenu() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let app = try String(contentsOf: root.appendingPathComponent("maxmailin/mailinApp.swift"), encoding: .utf8)
+        let group = try #require(app.range(of: "CommandGroup(replacing: .textEditing)"))
+        let body = String(app[group.lowerBound...].prefix(2_000))
+        #expect(body.contains("TextServicesCommands.menus"))
+    }
+}
+#endif

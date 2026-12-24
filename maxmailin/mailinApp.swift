@@ -552,6 +552,12 @@ struct mailinApp: App {
             }
             .menuShortcut(MenuShortcutPolicy.selectAll)   // IPAD-10: iPadOS owns ⌘A
             .disabled(!appState.hasParsedEmails)
+
+            #if os(macOS)
+            // 5.0 A-02: the system text submenus this replacement removed.
+            Divider()
+            TextServicesCommands.menus
+            #endif
         }
 
         CommandGroup(replacing: .printItem) {

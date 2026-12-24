@@ -21,7 +21,7 @@ State: `not started → in progress → implemented → verified` (verified = na
 | ID | Item | State | Test / evidence |
 |---|---|---|---|
 | A-01 | Relationship graph: every node is an accessibility element (232de91 follow-up) | implemented — VoiceOver listen-through owed in A-04 | `RelationshipGraphAccessibilityTests` 2/2 + V3LintTests 4/4; existing translated strings reused (no new keys) |
-| A-02 | Edit ▸ Find / Spelling: restore the system groups without a second ⌘F (archive search keeps ⌘F; ⌥⌘F is Live Mail Forward) | not started | Menu lint test in V3LintTests |
+| A-02 | Edit ▸ Find / Spelling: restore the system groups without a second ⌘F (archive search keeps ⌘F; ⌥⌘F is Live Mail Forward) | implemented (Mac) — click-through owed in A-04 | `TextServicesCommandsTests` 3/3, V3Lint 4/4, InterfaceLocalization 8/8; Spelling and Grammar (⌘: ⌘;), Substitutions, Transformations, Speech via responder-chain actions; system Find submenu stays out (its ⌘F). 12 keys × 10 languages (`~/mailin-loc-work/keys-a02.py`). |
 | A-03 | Multiple windows: split app-wide `AppStateManager` sheet/panel state into per-window state, then enable it | not started | Two-window test: a sheet in window 1 doesn't appear in window 2 |
 | A-04 | Real-device check (Mac, iPhone, iPad) of the 2026-12-18…20 Apple-standards fixes | not started | Owner-present walk, results written here |
 | A-05 | Gmail OAuth: re-apply 03530d1 (sign-in mode `oauth`) | blocked — owner | Google verification hasn't been applied for (console says Testing). Owner follows `docs/V4_PROVIDER_REGISTRATION.md` §1.5–1.7. Re-apply only after approval, then do the live sign-in and run T47. |
