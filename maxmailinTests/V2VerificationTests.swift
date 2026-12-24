@@ -5429,6 +5429,31 @@ final class WhatsNewGateTests: XCTestCase {
         XCTAssertFalse(WhatsNewView.shouldShow(current: "3.0.2", lastSeen: "3.0.2"))
     }
 
+    /// 5.0: the update shows its notes once, and every 5.0 note is in all ten languages.
+    func testFivePointOhNotesShowOnceAndAreTranslated() throws {
+        XCTAssertTrue(WhatsNewView.shouldShow(current: "5.0", lastSeen: "4.0.1"))
+        XCTAssertFalse(WhatsNewView.shouldShow(current: "5.0", lastSeen: "5.0"))
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let view = try String(contentsOf: root.appendingPathComponent("maxmailin/WhatsNewView.swift"), encoding: .utf8)
+        let start = try XCTUnwrap(view.range(of: "private let releaseItems50")).upperBound
+        let end = try XCTUnwrap(view.range(of: "private let releaseNotes")).lowerBound
+        let body = String(view[start..<end])
+        let rx = try NSRegularExpression(pattern: #"String\(localized: "((?:[^"\\]|\\.)*)"\)"#)
+        let keys = rx.matches(in: body, range: NSRange(body.startIndex..., in: body)).compactMap {
+            Range($0.range(at: 1), in: body).map { String(body[$0]) }
+        }
+        XCTAssertEqual(keys.count, 10, "five notes, title and text each")
+        let data = try Data(contentsOf: root.appendingPathComponent("maxmailin/Localizable.xcstrings"))
+        let strings = try XCTUnwrap((try JSONSerialization.jsonObject(with: data) as? [String: Any])?["strings"] as? [String: Any])
+        for key in keys {
+            let locs = (strings[key] as? [String: Any])?["localizations"] as? [String: Any]
+            XCTAssertEqual(locs?.count ?? 0, 10, key)
+        }
+        // Nothing about cloud AI or multiple windows: both moved to 5.1.
+        XCTAssertFalse(body.contains("AI"))
+        XCTAssertFalse(body.lowercased().contains("window"))
+    }
+
     /// D-6 (owner 2026-11-16): the 4.0 notes explain the search operators and say
     /// Spotlight summaries are now off by default — in every edition, 10 languages.
     func testD6_fourPointOhNotesExplainOperatorsAndSpotlight() throws {
@@ -8081,8 +8106,15 @@ final class AIScaffoldTests: XCTestCase {
 
         // Reachability: no production file outside the scaffold names it.
         var offenders: [String] = []
+        // 5.0: the BYOK transport target (AIConnectivity) is built and tested in the
+        // package but deferred to 5.1 — it is not in the library product, so no app
+        // build links it. If it is ever linked, this exclusion stops holding.
+        let manifest = try String(contentsOf: repo.appendingPathComponent("Packages/ArchiveCore/Package.swift"), encoding: .utf8)
+        let product = try XCTUnwrap(manifest.range(of: #"products: \[[^\n]*\]"#, options: .regularExpression))
+        XCTAssertFalse(manifest[product].contains("AIConnectivity"), "AIConnectivity is linked: its callers must be checked here")
         for file in swiftSources("maxmailin") + swiftSources("Packages/ArchiveCore/Sources")
-            where !file.path.contains("/AIScaffold/") && file.lastPathComponent != "AIScaffoldRuntime.swift" {
+            where !file.path.contains("/AIScaffold/") && !file.path.contains("/AIConnectivity/")
+                && file.lastPathComponent != "AIScaffoldRuntime.swift" {
             // 5.0 C-01: the one allowed reference is the launch call that installs
             // the organisation's hard off — it can only restrict AI, never start it.
             let text = try String(contentsOf: file, encoding: .utf8)

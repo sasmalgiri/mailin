@@ -2,9 +2,9 @@
 
 ## v5.0 scope (owner decision 2026-12-24) — read first
 
-5.0 = 4.0 carry-overs (graph accessibility, Find/Spelling, multi-window, device check, Gmail OAuth once Google
-verifies), BYOK AI switched on (off by default, online toggle, counts in code / model narrates, MDM off-switch),
-and measured performance (PERF-05 1 GiB rows, 10M if hardware allows; no speed claim without a measurement).
+5.0 = the December Apple-standards pass + graph accessibility (A-01) + the Mac Edit menu (A-02); version 5.0 (1005).
+Owner 2026-12-24 "leave the ai": BYOK AI (C-03…C-09) and multiple windows (A-03) moved to 5.1 — AI stays off as in
+4.0; the dormant AIConnectivity target is NOT in the library product. Gmail OAuth still waits on Google.
 Plan and tracker: [`V5_0_PLAN.md`](V5_0_PLAN.md). Branch `v5`. All rules below still apply.
 
 ## v4.0 scope (owner decision 2026-11-09) — read first

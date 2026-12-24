@@ -160,7 +160,23 @@ private let releaseItems40: [ReleaseItem] = {
     return items
 }()
 
+/// 5.0 (owner 2026-12-24: AI and multiple windows move to 5.1): the Apple-standards
+/// pass of 2026-12-18…20 and the 5.0 items A-01 / A-02 — every edition.
+private let releaseItems50: [ReleaseItem] = {
+    var items: [ReleaseItem] = []
+    items.append(ReleaseItem(icon: "textformat.size", title: String(localized: "Text Follows Your Size Setting"), description: String(localized: "Every screen now uses the text size you choose in System Settings, and text stays readable against its background."), color: .blue))
+    items.append(ReleaseItem(icon: "accessibility", title: String(localized: "Better with VoiceOver and Voice Control"), description: String(localized: "Every button has a spoken name, list rows can be opened by voice, and each contact in the relationship graph can be reached on its own. With Reduce Motion on, panels fade instead of sliding."), color: .purple))
+    items.append(ReleaseItem(icon: "arrow.uturn.backward", title: String(localized: "Undo a Move to Trash"), description: String(localized: "Edit ▸ Undo puts an email you just moved to the Trash back where it was."), color: .green))
+    #if os(macOS)
+    items.append(ReleaseItem(icon: "character.cursor.ibeam", title: String(localized: "The Full Edit Menu"), description: String(localized: "Spelling and Grammar, Substitutions, Transformations and Speech are back in the Edit menu for any text you type. ⌘F still searches your archive, and ⌘? opens Help."), color: .gray))
+    #else
+    items.append(ReleaseItem(icon: "rectangle.split.3x1", title: String(localized: "Three Columns on iPad"), description: String(localized: "On iPad the archive uses the standard three-column layout: folders, the message list and the open email side by side."), color: .orange))
+    #endif
+    return items
+}()
+
 private let releaseNotes: [ReleaseNote] = [
+    ReleaseNote(version: "5.0", date: "December 2026", items: releaseItems50),
     // 4.0.1 (HANG-01): the AI Insights background analysis no longer holds up the window.
     ReleaseNote(version: "4.0.1", date: "November 2026", items: [
         ReleaseItem(icon: "gauge.with.dots.needle.bottom.50percent", title: String(localized: "Stays Responsive During Analysis"), description: String(localized: "With AI Insights on, mailin checks your newest mail in the background when it opens. That check no longer holds up the window: you can browse, search and read while it runs."), color: .green),

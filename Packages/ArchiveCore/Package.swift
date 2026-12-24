@@ -11,7 +11,7 @@ let package = Package(
     platforms: [.macOS(.v14), .iOS(.v17)],
     // V4-02/V4-03: MailConnectivity ships in the SAME library product, so the
     // app can `import MailConnectivity` without a project-file change.
-    products: [.library(name: "ArchiveCore", targets: ["ArchiveCore", "MailConnectivity", "AIConnectivity"])],
+    products: [.library(name: "ArchiveCore", targets: ["ArchiveCore", "MailConnectivity"])],
     targets: [
         // §3-P1: Swift 6 language mode — full data-race checking is an error,
         // not a warning, for the archive engine.
@@ -43,7 +43,8 @@ let package = Package(
                 swiftSettings: [.unsafeFlags(["-enable-testing"]), .swiftLanguageMode(.v6)]),
         // 5.0 C-02: the bring-your-own-key AI transport — the ONLY place AI
         // networking lives. Separate from MailConnectivity: AI never borrows a
-        // mail host, session or credential (AIPolicy).
+        // mail host, session or credential (AIPolicy). Deferred to 5.1 (owner
+        // 2026-12-24): NOT in the library product, so no app build links it.
         .target(name: "AIConnectivity",
                 dependencies: ["ArchiveCore"],
                 path: "Sources/AIConnectivity",
