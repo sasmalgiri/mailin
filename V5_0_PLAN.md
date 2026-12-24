@@ -46,7 +46,7 @@ has no transport (`liveInferenceShipped = false`).
 | ID | Item | State | Test / evidence |
 |---|---|---|---|
 | C-01 | `AIPolicy` reads MDM `disableCloudAI` (today only the old path does) | implemented | `testC01_organizationHardOff_…` (package, 15/15) + `AIScaffoldTests.testC01_managedDisableCloudAI_…` (app, 6/6) |
-| C-02 | Real transport per provider in AIScaffold, with streaming, errors and cancel; current model IDs | not started | URLProtocol-stubbed contract tests |
+| C-02 | Real transport per provider, with streaming, errors and cancel | implemented — not yet wired (production transport stays `Unavailable` until C-05…C-07) | New package target `AIConnectivity` (the only AI networking; AIScaffold stays network-free per SCAF-02): `HTTPAITransport` (Anthropic Messages, OpenAI Chat Completions; SSE; redirects refused; ephemeral session; key in header only) + `AIPromptPayload` (what the consent sheet shows = what is sent). `HTTPAITransportTests` 11/11 (stub URLProtocol, incl. coordinator end-to-end and org hard-off), AIScaffoldContractTests 15/15, app build green. |
 | C-03 | One coordinator: every AI caller goes through AIScaffold; the old `CloudAIManager` is switched off, not deleted (rule 14) | not started | Lint: no `URLSession` AI calls outside the transport |
 | C-04 | Payload = counts/facts computed in code + cited snippets from the full index (no 500/2,000-char cuts or 20-email limit); the model only narrates | not started | AI answer-quality tests (counts in the answer = counts in code) |
 | C-05 | Settings: key profiles in the Keychain (this device only), migration of old `cloudAI_*` keys | not started | Key never appears in logs/text (SCAF-03) |
