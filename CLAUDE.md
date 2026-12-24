@@ -1,5 +1,12 @@
 # mailin — instructions for every coding session
 
+## v5.0 scope (owner decision 2026-12-24) — read first
+
+5.0 = 4.0 carry-overs (graph accessibility, Find/Spelling, multi-window, device check, Gmail OAuth once Google
+verifies), BYOK AI switched on (off by default, online toggle, counts in code / model narrates, MDM off-switch),
+and measured performance (PERF-05 1 GiB rows, 10M if hardware allows; no speed claim without a measurement).
+Plan and tracker: [`V5_0_PLAN.md`](V5_0_PLAN.md). Branch `v5`. All rules below still apply.
+
 ## v4.0 scope (owner decision 2026-11-09) — read first
 
 The owner extended the release to **v4.0** with `Mailin_V4_Online_Mail_Audit_and_Implementation_Plan_2026-11-09-3.md`

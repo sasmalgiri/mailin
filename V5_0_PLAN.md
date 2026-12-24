@@ -1,0 +1,61 @@
+# mailin 5.0 — plan and tracker
+
+Owner decision 2026-12-24: 5.0 = **(1) 4.0 carry-overs, (2) BYOK AI switched on, (3) measured performance.**
+Branch `v5` (from v3-architecture c17771b). Current build settings: 4.0.1 (1004).
+Every CLAUDE.md rule still applies (offline-first, new engines default OFF, 10 languages, test per change,
+five-jobs + touched-class tests only, no hand pbxproj edits).
+
+State: `not started → in progress → implemented → verified` (verified = named test ran on the candidate).
+
+## Stage 0 — facts and owner decisions (before code)
+
+| ID | Item | State | Notes |
+|---|---|---|---|
+| V5-00 | Version 5.0 / build number chosen | not started | Owner: build number and whether Enterprise gets 5.0 at the same time. Set with UpdateTargetBuildSetting, not by hand. |
+| V5-01 | Published speed claims | not started | `docs/index.html:474` ("213 MB … about 30 seconds") and `:847` ("millisecond-level page latency at million-message scale") are not backed by PERF-05 (it found no speed-up at 50 MB, and nothing was measured at 1 GB). Owner: take them down now, or keep them until P-stage numbers are in. |
+| V5-02 | BYOK data rule | not started | Owner: which archive data may go to a cloud provider (file imports only? connected Gmail too? `gmailRouteApproved=false` today), plus which providers and models. |
+| V5-03 | Hardware for 10M | not started | The 10M run was waived 2026-10-11 ("does not fit this laptop"). Owner: an external disk or a bigger machine, or keep it waived. |
+
+## Stage A — 4.0 carry-overs
+
+| ID | Item | State | Test / evidence |
+|---|---|---|---|
+| A-01 | Relationship graph: every node is an accessibility element (232de91 follow-up) | not started | VoiceOver audit + unit test: element count matches node count |
+| A-02 | Edit ▸ Find / Spelling: restore the system groups without a second ⌘F (archive search keeps ⌘F; ⌥⌘F is Live Mail Forward) | not started | Menu lint test in V3LintTests |
+| A-03 | Multiple windows: split app-wide `AppStateManager` sheet/panel state into per-window state, then enable it | not started | Two-window test: a sheet in window 1 doesn't appear in window 2 |
+| A-04 | Real-device check (Mac, iPhone, iPad) of the 2026-12-18…20 Apple-standards fixes | not started | Owner-present walk, results written here |
+| A-05 | Gmail OAuth: re-apply 03530d1 (sign-in mode `oauth`) | blocked — owner | Google verification hasn't been applied for (console says Testing). Owner follows `docs/V4_PROVIDER_REGISTRATION.md` §1.5–1.7. Re-apply only after approval, then do the live sign-in and run T47. |
+
+## Stage P — performance, measured before anything is claimed
+
+| ID | Item | State | Test / evidence |
+|---|---|---|---|
+| P-01 | Finish PERF-05: 1 GiB rows before/after, attachment-heavy, OST, existing-archive (`~/mailin-perf/perf05/run-all.sh` steps 4–6). Use `.noindex` paths and stop Spotlight first. | not started | Logs + SCALE_RESULTS.md |
+| P-02 | `RealCorpusDuplicateTests` on the after head + 8-worker benchmark | not started | Test run |
+| P-03 | 10M tier (`MAILIN_SCALE_TIER=10m`) | blocked on V5-03 | SCALE_RESULTS.md |
+| P-04 | Fix any regressions P-01…03 find | not started | Per-defect tests |
+| P-05 | Website / store text matches measured numbers only | not started | Owner signs off the text |
+
+## Stage C — BYOK AI (follows `docs/V4_ONLINE_IMPLEMENTATION.md:254-300`)
+
+Today: an old `CloudAIManager` (`CloudAIProvider.swift`, compiled out by `MAILIN_CLOUD_AI`) does real
+OpenAI/Anthropic calls, but it sends email excerpts and has the model find the patterns, which breaks
+"counts in code, model narrates". The new `ArchiveCore/AIScaffold` (policy, consent, budget, Keychain profiles)
+has no transport (`liveInferenceShipped = false`).
+
+| ID | Item | State | Test / evidence |
+|---|---|---|---|
+| C-01 | `AIPolicy` reads MDM `disableCloudAI` (today only the old path does) | not started | Fails today: policy allows when MDM disables |
+| C-02 | Real transport per provider in AIScaffold, with streaming, errors and cancel; current model IDs | not started | URLProtocol-stubbed contract tests |
+| C-03 | One coordinator: every AI caller goes through AIScaffold; the old `CloudAIManager` is switched off, not deleted (rule 14) | not started | Lint: no `URLSession` AI calls outside the transport |
+| C-04 | Payload = counts/facts computed in code + cited snippets from the full index (no 500/2,000-char cuts or 20-email limit); the model only narrates | not started | AI answer-quality tests (counts in the answer = counts in code) |
+| C-05 | Settings: key profiles in the Keychain (this device only), migration of old `cloudAI_*` keys | not started | Key never appears in logs/text (SCAF-03) |
+| C-06 | Consent sheet shows provider, model, exact payload, counts and estimated cost; budget and usage ledger | not started | Consent-refusal tests |
+| C-07 | Online toggle OFF by default; `maturity: .preview` capability; crash trips it off | not started | Default-off test |
+| C-08 | Privacy page, App Privacy answers, store text, NETWORK_AND_PRIVACY_MATRIX; 10 languages | not started | Loc check |
+| C-09 | Paid live test with an owner-authorised key; rerun B01–B06 on the candidate | blocked — owner | Owner provides the key |
+
+## Order of work
+
+V5-00…03 decisions → C-01 (small, safety) → A-01 → A-02 → P-01/P-02 (they run unattended while code work goes on)
+→ C-02…C-08 → A-03 → P-04/P-05 → A-04, C-09, A-05 (owner-present) → release candidate.
