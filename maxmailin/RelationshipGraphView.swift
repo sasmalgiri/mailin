@@ -39,6 +39,25 @@ class GraphLayout {
         var weight: Int  // email count between them
     }
 
+    /// 5.0 A-01: one VoiceOver / Voice Control element per drawn node — the
+    /// Canvas draws them, so they get synthetic elements with these texts.
+    struct NodeAccessibility: Equatable {
+        let id: String
+        let label: String
+        let value: String
+        let isCenter: Bool
+    }
+
+    func accessibilityNodes() -> [NodeAccessibility] {
+        nodes.map { node in
+            let name = node.isCenterNode ? String(localized: "You") : node.name
+            return NodeAccessibility(id: node.id,
+                                     label: String(localized: "\(name), \(node.emailCount) emails"),
+                                     value: String(localized: "\(node.sentCount) sent, \(node.receivedCount) received"),
+                                     isCenter: node.isCenterNode)
+        }
+    }
+
     typealias ContactTally = (name: String, count: Int, sent: Int, received: Int, lastDate: Date?, sentiment: Double, sentimentCount: Int)
 
     /// Per-contact and per-edge tallies; fed batch by batch (§3-A15) or with
@@ -561,11 +580,30 @@ struct RelationshipGraphView: View {
                 graphSize = newSize
             }
             .contentShape(Rectangle())
-            .onTapGesture { location in   // lint:allow graph taps by position; nodes need their own accessibility elements (follow-up)
+            .onTapGesture { location in   // lint:allow pointer taps by position; each node is its own accessibility element below
                 handleTap(at: location)
             }
-            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Contact network graph with \(graphLayout.nodes.count) nodes")
+            .accessibilityChildren {
+                // 5.0 A-01: each drawn node as an element at its place on the
+                // graph; activating it selects the contact like a tap does.
+                ZStack {
+                    let positions = Dictionary(uniqueKeysWithValues: graphLayout.nodes.map { ($0.id, $0.position) })
+                    ForEach(graphLayout.accessibilityNodes(), id: \.id) { node in
+                        Circle()
+                            .frame(width: 36, height: 36)
+                            .position(positions[node.id] ?? .zero)
+                            .accessibilityLabel(node.label)
+                            .accessibilityValue(node.value)
+                            .accessibilityAddTraits(node.isCenter ? [] : .isButton)
+                            .accessibilityAddTraits(node.id == selectedNodeID ? .isSelected : [])
+                            .accessibilityAction {
+                                selectedNodeID = node.isCenter ? nil : node.id
+                            }
+                    }
+                }
+                .frame(width: size.width, height: size.height)
+            }
         }
         #if os(macOS)
         .frame(minHeight: 350)

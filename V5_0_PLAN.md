@@ -20,7 +20,7 @@ State: `not started → in progress → implemented → verified` (verified = na
 
 | ID | Item | State | Test / evidence |
 |---|---|---|---|
-| A-01 | Relationship graph: every node is an accessibility element (232de91 follow-up) | not started | VoiceOver audit + unit test: element count matches node count |
+| A-01 | Relationship graph: every node is an accessibility element (232de91 follow-up) | implemented — VoiceOver listen-through owed in A-04 | `RelationshipGraphAccessibilityTests` 2/2 + V3LintTests 4/4; existing translated strings reused (no new keys) |
 | A-02 | Edit ▸ Find / Spelling: restore the system groups without a second ⌘F (archive search keeps ⌘F; ⌥⌘F is Live Mail Forward) | not started | Menu lint test in V3LintTests |
 | A-03 | Multiple windows: split app-wide `AppStateManager` sheet/panel state into per-window state, then enable it | not started | Two-window test: a sheet in window 1 doesn't appear in window 2 |
 | A-04 | Real-device check (Mac, iPhone, iPad) of the 2026-12-18…20 Apple-standards fixes | not started | Owner-present walk, results written here |

@@ -469,3 +469,42 @@ struct PlatformConventionTests {
         #expect(!text.contains(#".keyboardShortcut("?", modifiers: [.command])"#))
     }
 }
+
+/// 5.0 A-01 (Apple-standards follow-up from 232de91): every node the
+/// relationship graph draws is its own accessibility element.
+@Suite("Relationship graph nodes are accessibility elements")
+struct RelationshipGraphAccessibilityTests {
+
+    @Test("One element per node, with the name, count, sent and received")
+    @MainActor
+    func oneElementPerNode() {
+        let layout = GraphLayout()
+        var me = GraphLayout.GraphNode(id: "me@example.com", name: "Me", emailCount: 5, sentiment: 0, position: .zero)
+        me.isCenterNode = true
+        var ann = GraphLayout.GraphNode(id: "ann@example.com", name: "Ann Lee", emailCount: 3, sentiment: 0, position: .zero)
+        ann.sentCount = 2
+        ann.receivedCount = 1
+        let bob = GraphLayout.GraphNode(id: "bob@example.com", name: "Bob", emailCount: 2, sentiment: 0, position: .zero)
+        layout.nodes = [me, ann, bob]
+
+        let elements = layout.accessibilityNodes()
+        #expect(elements.map(\.id) == layout.nodes.map(\.id))
+        #expect(elements.filter(\.isCenter).map(\.id) == ["me@example.com"])
+        #expect(elements[1].label == String(localized: "Ann Lee, 3 emails"))
+        #expect(elements[1].value == String(localized: "2 sent, 1 received"))
+        #expect(elements[0].label.hasPrefix(String(localized: "You")))
+    }
+
+    @Test("The canvas exposes the node elements instead of hiding its children")
+    func canvasUsesNodeElements() throws {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("maxmailin/RelationshipGraphView.swift")
+        let text = try String(contentsOf: file, encoding: .utf8)
+        let canvas = try #require(text.range(of: "private var graphCanvas"))
+        let body = String(text[canvas.lowerBound...].prefix(6_000))
+        #expect(body.contains(".accessibilityChildren"))
+        #expect(body.contains("graphLayout.accessibilityNodes()"))
+        #expect(!body.contains(".accessibilityElement(children: .ignore)"))
+        #expect(!text.contains("(follow-up)"))
+    }
+}
